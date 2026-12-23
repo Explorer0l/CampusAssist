@@ -31,8 +31,10 @@ TOPICS = (
 
 TOPIC_BY_ID = {topic.id: topic for topic in TOPICS}
 
-# The label for questions that fit none of the 15 topics. The model never learns it: these
-# questions only show us whether the chatbot knows when not to answer.
+# Two labels for questions that fit none of the 15 topics. The model learns from the first kind, so
+# that it doesn't look for a topic in every question. It never sees the second kind: these questions
+# show us whether the chatbot knows when not to answer.
+OTHER = "other"
 OFF_TOPIC = "off_topic"
 
 
@@ -47,7 +49,7 @@ def _simplify(label: str) -> str:
     return re.sub(r"[^a-z]", "", label.lower().replace("&", "and"))
 
 
-_LABELS = {_simplify(OFF_TOPIC): OFF_TOPIC}
+_LABELS = {_simplify(OTHER): OTHER, _simplify(OFF_TOPIC): OFF_TOPIC}
 for _topic in TOPICS:
     _LABELS[_simplify(_topic.id)] = _topic.id
     _LABELS[_simplify(_topic.name)] = _topic.id

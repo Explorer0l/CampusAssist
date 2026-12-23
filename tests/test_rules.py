@@ -2,7 +2,7 @@ import pytest
 
 from campusassist import config
 from campusassist.questions import read_questions
-from campusassist.rules import match_rule
+from campusassist.rules import fits_any_topic, match_rule, points_back
 
 
 @pytest.mark.parametrize(
@@ -107,6 +107,14 @@ def test_greetings(message):
     assert match_rule(message) == "greeting"
 
 
+@pytest.mark.parametrize(
+    "message",
+    ["Who are you?", "what are you", "Are you a robot?", "are you ai", "Is this a bot?", "How do you work?", "Who made you?"],
+)
+def test_questions_about_the_chatbot(message):
+    assert match_rule(message) == "about"
+
+
 @pytest.mark.parametrize("message", ["thanks", "Thank you so much!", "ok thanks", "okay", "bye"])
 def test_thanks(message):
     assert match_rule(message) == "thanks"
@@ -119,6 +127,8 @@ def test_thanks(message):
         "Can I talk to someone about my fees?",
         "Who should I contact about my student pass?",
         "Can I talk to a counsellor online?",
+        "Are you open on Sunday?",
+        "What are you allowed to bring to an exam?",
         "Thanks, and when does the library open?",
         "",
         "???",
@@ -127,6 +137,37 @@ def test_thanks(message):
 )
 def test_other_messages_go_to_the_classifier(message):
     assert match_rule(message) is None
+
+
+@pytest.mark.parametrize("message", ["How much is it?", "Where?", "How do I apply?", "When does it close?"])
+def test_these_questions_only_make_sense_after_a_reply(message):
+    assert fits_any_topic(message)
+
+
+@pytest.mark.parametrize("message", ["And at night?", "Can I cook there?", "What about visitors?", "Is it far?"])
+def test_these_questions_may_go_on_from_the_last_reply(message):
+    assert points_back(message)
+
+
+@pytest.mark.parametrize("message", ["Is there a gym?", "When does the library open?", "How do I pay my fees?"])
+def test_these_questions_stand_alone(message):
+    assert not points_back(message)
+    assert not fits_any_topic(message)
+
+
+@pytest.mark.parametrize("message", ["Where is the IT office?", "where is the it office", "How do I contact IT?"])
+def test_the_it_office_is_not_the_word_it(message):
+    assert not points_back(message)
+    assert not fits_any_topic(message)
+
+
+def test_in_capitals_it_is_an_ordinary_word():
+    assert fits_any_topic("HOW MUCH IS IT?")
+    assert points_back("CAN I COOK WITH IT?")
+
+
+def test_a_number_can_say_what_a_question_is_about():
+    assert not fits_any_topic("When does week 1 start?")
 
 
 def test_no_rule_takes_a_question_away_from_the_classifier():

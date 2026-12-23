@@ -98,10 +98,14 @@
 
   <template id="exchange">
     <article class="exchange">
-      <p class="said"></p>
+      <div class="talk"><p class="said"></p></div>
       <p class="waiting">Finding the answer</p>
       <aside class="side" aria-live="off"></aside>
     </article>
+  </template>
+
+  <template id="answer">
+    <p class="answer"></p>
   </template>
 
   <template id="topic-card">
@@ -110,7 +114,6 @@
       <div class="topic-name"><span class="tile">{{ icon("library") }}</span><h2></h2></div>
       <p class="text"></p>
       <ul class="facts"></ul>
-      <p class="draft">Draft: nobody has checked this answer against the official page yet.</p>
       <div class="official">
         <a class="dark button" target="_blank" rel="noopener">Open the official page{{ icon("out") }}</a>
         <p class="checked">{{ icon("tick") }}<span></span></p>

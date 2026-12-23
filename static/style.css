@@ -630,6 +630,7 @@ button {
   position: relative;
   flex: 1;
   padding-inline: var(--edge);
+  overflow-anchor: none; /* a new reply stays where it begins, also when it is longer than the window */
 }
 
 /* Rows: what the student said, the reply, the arms of a signpost, the side column on a phone, the ground */
@@ -653,17 +654,36 @@ button {
   grid-row: 2;
 }
 
-.exchange > .said {
+/* The student speaks on the right, and the chatbot answers on the left. */
+
+.exchange > .talk {
   grid-row: 1;
-  justify-self: end;
-  max-width: 85%;
+  display: grid;
+  gap: 16px;
   margin-bottom: 16px;
+}
+
+.talk p {
+  max-width: 85%;
   padding: 11px 18px;
+  overflow-wrap: anywhere;
+}
+
+.talk .said {
+  justify-self: end;
   border-radius: 18px 18px 5px 18px;
   background: var(--ink);
   color: #fff;
-  overflow-wrap: anywhere;
   text-wrap: wrap;
+}
+
+.talk .answer {
+  justify-self: start;
+  padding: 13px 20px 14px;
+  border-radius: 20px 20px 20px 5px;
+  background: #fff;
+  font-size: 1.1875rem;
+  line-height: 1.45;
 }
 
 .waiting {
@@ -934,15 +954,6 @@ button {
   height: 8px;
   border-radius: 50%;
   background: var(--line);
-}
-
-.draft {
-  margin-top: 20px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: #fff0cc;
-  font-size: 0.9375rem;
-  line-height: 1.4;
 }
 
 .official {

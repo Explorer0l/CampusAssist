@@ -3,12 +3,14 @@
 import pytest
 
 from campusassist import config
-from campusassist.answers import load_answers, load_contacts
+from campusassist.answers import Fact, load_answers, load_contacts
 from campusassist.csvfiles import DataError
-from campusassist.questions import fingerprint, near_copies, read_questions, split_off_topic
+from campusassist.questions import fingerprint, near_copies, read_questions, split_off_topic, unknown_facts
 from campusassist.topics import OFF_TOPIC, TOPICS, find_label
+from evaluate import read_student_questions
 
 ANSWER_COLUMNS = "topic,fact_1,fact_2,fact_3,fact_4,fact_5,contact,link,written_by,checked_by\n"
+DETAIL_COLUMNS = "topic,fact,source,written_by,checked_by\n"
 CONTACT_COLUMNS = "used_for,name,phone,details,link\n"
 STAFF = "staff,Helpdesk,03-1234,,\n"
 CRISIS = "crisis,Helpline,999,,\n"
@@ -16,8 +18,8 @@ CRISIS = "crisis,Helpline,999,,\n"
 
 @pytest.fixture
 def csv_file(tmp_path):
-    def write(text, encoding="utf-8"):
-        path = tmp_path / "file.csv"
+    def write(text, encoding="utf-8", name="file.csv"):
+        path = tmp_path / name
         path.write_bytes(text.encode(encoding))
         return path
 
@@ -51,7 +53,9 @@ def test_reads_files_from_sheets_and_excel(csv_file, encoding, separator):
     rows = [["Question", "Topic", "Author"], ["Où est la clinique?", "Clinic", "Ali"]]
     path = csv_file("\r\n".join(separator.join(row) for row in rows), encoding)
     table, problems = read_questions(path)
-    assert table.to_dict("records") == [{"question": "Où est la clinique?", "topic": "clinic", "author": "Ali"}]
+    assert table.to_dict("records") == [
+        {"question": "Où est la clinique?", "topic": "clinic", "fact": "", "author": "Ali"}
+    ]
     assert problems == []
 
 
@@ -117,10 +121,11 @@ def test_off_topic_halves_share_no_questions():
     assert not set(tuning) & set(testing)
 
 
-def test_fingerprint_notices_a_changed_topic():
+@pytest.mark.parametrize(("column", "value"), [("topic", "fees"), ("fact", "Deadline")])
+def test_fingerprint_notices_a_change(column, value):
     table, _ = read_questions(config.SAMPLE_QUESTIONS)
     changed = table.copy()
-    changed.loc[0, "topic"] = "fees"
+    changed.loc[0, column] = value
     assert fingerprint(table) == fingerprint(table.copy())
     assert fingerprint(table) != fingerprint(changed)
 
@@ -128,9 +133,9 @@ def test_fingerprint_notices_a_changed_topic():
 def test_an_answer_counts_once_someone_else_checked_it(csv_file):
     path = csv_file(
         ANSWER_COLUMNS
-        + "fees,One,Two,Three,,,Finance Office,https://example.edu,Adinka,Meiirzhan\n"
-        + "library,One,Two,Three,,,Desk,https://example.edu,Adinka,adinka\n"
-        + "parcels,One,,,,,,,Adinka,\n"
+        + "fees,One: A.,Two: B.,Three: C.,,,Finance Office,https://example.edu,Adinka,Meiirzhan\n"
+        + "library,One: A.,Two: B.,Three: C.,,,Desk,https://example.edu,Adinka,adinka\n"
+        + "parcels,One: A.,,,,,,,Adinka,\n"
     )
     answers = load_answers(path)
     assert len(answers) == 15
@@ -145,13 +150,57 @@ def test_an_answer_counts_once_someone_else_checked_it(csv_file):
     assert answers["clinic"].problems() == ["not written yet"]
 
 
+ONE_ANSWER = ANSWER_COLUMNS + "fees,Cost: It is free.,,,,,,,Adinka,\n"
+
+
+def test_details_are_more_facts_about_a_topic(csv_file):
+    rows = "Fees,Cards: Use Visa: it works.,,Adinka,Meiirzhan\nclinic,Dentist: Go to town.,,Adinka,Adinka\n"
+    answers = load_answers(csv_file(ONE_ANSWER), csv_file(DETAIL_COLUMNS + rows, name="details.csv"))
+    assert answers["fees"].all_facts == (
+        Fact("Cost", "It is free.", checked=False),
+        Fact("Cards", "Use Visa: it works.", checked=True),
+    )
+    assert answers["clinic"].details == (Fact("Dentist", "Go to town.", checked=False),)
+
+
+@pytest.mark.parametrize(
+    ("row", "message"),
+    [
+        ("sports,Cards: Use Visa.,,,\n", 'details.csv, row 2: "sports" is not one of our topics'),
+        ("fees,Use Visa.,,,\n", "details.csv, row 2: begin the fact with a label"),
+        ("fees,,a page,,\n", "details.csv, row 2: begin the fact with a label"),
+        ("fees,Cost: It is expensive.,,,\n", "Fees has two facts with the same label: Cost"),
+    ],
+)
+def test_wrong_details_are_refused(csv_file, row, message):
+    with pytest.raises(DataError, match=message):
+        load_answers(csv_file(ONE_ANSWER), csv_file(DETAIL_COLUMNS + row, name="details.csv"))
+
+
+def test_finds_questions_that_name_an_unknown_fact(csv_file):
+    answers = load_answers(csv_file(ONE_ANSWER))
+    rows = "How much?,fees,Cost\nHow long?,fees,\nBy card?,fees,Cards\nIs it free?,clinic,Cost\n"
+    table, _ = read_questions(csv_file("question,topic,fact\n" + rows, name="questions.csv"))
+    assert unknown_facts(table, answers).tolist() == [False, False, True, True]
+
+
+def test_the_final_test_does_not_start_with_an_unknown_fact(csv_file):
+    answers = load_answers(csv_file(ONE_ANSWER))
+    path = csv_file("question,topic,fact\nHow much?,fees,Cost\nHow long?,fees,\n", name="student_questions.csv")
+    assert len(read_student_questions(path, answers)) == 2
+    path = csv_file("question,topic,fact\nHow much?,fees,Costs\n", name="student_questions.csv")
+    with pytest.raises(DataError, match='"How much[?]": fees has no fact called "Costs"'):
+        read_student_questions(path, answers)
+
+
 @pytest.mark.parametrize(
     ("rows", "message"),
     [
         ("sports,,,,,,,,,\n", "not one of our topics"),
         ("off_topic,,,,,,,,,\n", "not one of our topics"),
         ("fees,,,,,,,,,\nFees,,,,,,,,,\n", "two answers for fees"),
-        ("fees,One,,,,,,javascript:alert(1),,\n", "must start with https://"),
+        ("fees,One: A.,,,,,,javascript:alert(1),,\n", "must start with https://"),
+        ("fees,It is free.,,,,,,,,\n", "begin the fact with a label"),
     ],
 )
 def test_wrong_answers_are_refused(csv_file, rows, message):
@@ -175,8 +224,10 @@ def test_the_chatbot_does_not_start_without_its_contacts(csv_file, rows, message
 
 
 def test_our_own_files_can_be_read():
-    assert len(load_answers(config.ANSWERS)) == 15
+    answers = load_answers(config.ANSWERS, config.DETAILS)
+    assert [topic for topic, answer in answers.items() if len(answer.facts) < 3] == []
     names = [contact.name for contact in load_contacts(config.CONTACTS)["crisis"]]
     assert "XMUM Counselling Centre" in names
     assert "Befrienders KL" in names
-    read_questions(config.PRACTICE_QUESTIONS)
+    questions, _ = read_questions(config.PRACTICE_QUESTIONS)
+    assert questions.loc[unknown_facts(questions, answers), "question"].tolist() == []

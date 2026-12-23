@@ -1,4 +1,4 @@
-"""Fixed rules that run before the classifier: crisis, talk to a person, greeting and thanks.
+"""Fixed rules around the classifier: crisis, talk to a person, small talk and follow-up questions.
 
 The crisis rule comes first and never depends on the model. When in doubt it says yes: showing
 helplines to someone who is joking does no harm, but missing someone who needs them does.
@@ -89,12 +89,23 @@ _PERSON = re.compile(
     r"|^(?:a |real |live )*(?:human|person|staff|agent)(?: please)?$"
 )
 
+_ABOUT = re.compile(
+    r"^(?:(?:so|and|but|wait|ok|okay|hey|hi|hello) )*(?:"
+    r"(?:who|what) (?:are|r) (?:you|u)(?: exactly| really)?"
+    r"|(?:are|r|is) (?:you|u|this|it) (?:really |actually |just )*(?:(?:a|an) )?(?:real |actual |living )*"
+    r"(?:ai|a i|bot|robot|chatbot|chat ?gpt|human|person|people|real|machine|computer|program)(?: (?:being|bot|or .*))?"
+    r"|who (?:made|created|built|trained|programmed|developed) (?:you|u|this)(?: \w+)?"
+    r"|how do (?:you|u) (?:work|know(?: (?:this|that|all this|all that|the answers?))?)"
+    r"|what is campusassist|whats campusassist|(?:whats|what is) (?:your|ur) name"
+    r")$"
+)
+
 _GREETING = re.compile(
     r"^(?:hi+|he+y+|hello+|hiya|yo|howdy|greetings|good (?:morning|afternoon|evening|day)"
     r"|salam|assalamualaikum|ni ?hao)"
     r"(?: (?:there|campusassist|bot|chatbot|everyone|again))*(?: how are you(?: doing)?(?: today)?)?$"
     r"|^(?:how are you(?: doing)?(?: today)?|whats up)$"
-    r"|^(?:help|help me|start|menu|who are you|what are you|what (?:can|do) you do|what can i ask(?: you)?)$"
+    r"|^(?:help|help me|start|menu|what (?:can|do) you do|what can i ask(?: you)?)$"
 )
 
 _THANKS = re.compile(
@@ -104,13 +115,54 @@ _THANKS = re.compile(
 )
 
 
+# "And at night?" goes on from the last reply, and so does "Can I cook there?", but not "Is there a gym?"
+_CONTINUES = re.compile(r"^(?:and|but|also|or|then|(?:what|how) about|what if)\b")
+_POINTS_BACK = re.compile(
+    r"\b(?:it|its|they|them|their|this|that|these|those|one|ones)\b|(?<!is )(?<!are )(?<!was )\bthere\b"
+)
+# A question with only these words, like "How long does it take?", could be about any of our topics.
+_GENERAL_WORDS = frozenset(
+    "a an the i we you my our your me us he she it its they them their this that these those there one ones "
+    "am is are was were be been do does did have has had can could may must should will would "
+    "and or but if so then also too to for of in on at by from until before after with about not no yes "
+    "what when where which who whom why how much many long often far early late soon exactly "
+    "apply cost costs price free open opens opening close closes closed hours office deadline deadlines "
+    "document documents need needed start starts begin end ends finish take takes wait happen happens "
+    "time date day days week weeks today tomorrow now next first last again else more any all please ok okay "
+    "ask contact call phone number get go come do done bring show tell mean possible allowed".split()
+)
+
+
+def _names_the_it_office(message: str) -> bool:
+    """Whether "it" is the IT office, as in "contact IT". In "HOW MUCH IS IT?" it is not."""
+    in_capitals = re.search(r"\bIT\b", message) and not message.isupper()
+    return bool(in_capitals or re.search(r"\b(?:the|your) it\b|\bit office\b", _simplify(message)))
+
+
+def points_back(message: str) -> bool:
+    """Whether a question seems to go on from the last reply."""
+    if _names_the_it_office(message):
+        return False
+    text = _simplify(message)
+    return bool(_CONTINUES.search(text) or _POINTS_BACK.search(text))
+
+
+def fits_any_topic(message: str) -> bool:
+    """Whether a question doesn't say what it is about, so that it only makes sense after a reply."""
+    if _names_the_it_office(message) or re.search(r"\d", message):  # "When does week 1 start?" is clear
+        return False
+    return set(_simplify(message).split()) <= _GENERAL_WORDS
+
+
 def match_rule(message: str) -> str | None:
-    """Return "crisis", "person", "greeting" or "thanks" if a rule matches, otherwise None."""
+    """Return "crisis", "person", "about", "greeting" or "thanks" if a rule matches, otherwise None."""
     text = _simplify(message)
     if _CRISIS.search(text) or _CRISIS_CHINESE.search(message):
         return "crisis"
     if _PERSON.search(text):
         return "person"
+    if _ABOUT.search(text):
+        return "about"
     if _GREETING.search(text):
         return "greeting"
     if _THANKS.search(text):

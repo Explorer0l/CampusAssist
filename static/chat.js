@@ -45,17 +45,12 @@ function markTopic(topic) {
 
 // --- The parts of a reply ---
 
-// "In the semester: 9 am to 10 pm" gets a bold beginning, so the facts are quick to scan.
-function factItem(fact) {
+// A fact begins with its label in bold, so the list is quick to scan.
+function factItem({ label, text }) {
   const item = document.createElement("li");
-  const label = fact.match(/^[^:.]{3,90}:(?= )/);
-  if (label) {
-    const bold = document.createElement("strong");
-    bold.textContent = label[0];
-    item.append(bold, fact.slice(label[0].length));
-  } else {
-    item.textContent = fact;
-  }
+  const bold = document.createElement("strong");
+  bold.textContent = label + ":";
+  item.append(bold, " " + text);
   return item;
 }
 
@@ -94,7 +89,7 @@ function topicCard(reply) {
   setIcon(card, reply.topic.id);
   find(".banner span", card).textContent = reply.topic.group;
   find("h2", card).textContent = reply.topic.name;
-  find(".text", card).textContent = reply.text;
+  if (reply.kind !== "answer") find(".text", card).textContent = reply.text;
   find(".facts", card).append(...reply.facts.map(factItem));
   find(".contacts", card).append(...contactItems(reply.contact));
   if (reply.link) {
@@ -103,7 +98,6 @@ function topicCard(reply) {
   } else {
     find(".official", card).remove();
   }
-  if (reply.kind !== "answer" || reply.checked) find(".draft", card).remove();
   if (!reply.checked) find(".checked", card)?.remove();
   return card;
 }
@@ -112,7 +106,7 @@ function messageCard(reply) {
   const [card] = copy("message-card");
   find("h2", card).textContent = reply.title;
   find("p", card).textContent = reply.text;
-  if (reply.kind !== "greeting" && reply.kind !== "thanks") find("button", card).remove();
+  if (!["greeting", "thanks", "about", "outside"].includes(reply.kind)) find("button", card).remove();
   return card;
 }
 
@@ -146,6 +140,9 @@ function otherTopics(reply) {
 
 // --- The conversation ---
 
+// What the newest reply was about. With it, the chatbot understands "And how much is it?"
+let lastTopic = null;
+
 function showView(view) {
   document.body.dataset.view = view;
 }
@@ -177,20 +174,27 @@ function addExchange(said) {
   return exchange;
 }
 
-// Each kind of reply has one card, and most have another one beside it with the next step.
+// The answer comes first, like in a chat. Each kind of reply has one card, and most have another one
+// beside it with the next step.
 function showReply(exchange, reply) {
   let card, side = [];
   if (reply.kind === "crisis") [card, ...side] = copy("urgent");
   else card = reply.topic ? topicCard(reply) : messageCard(reply);
   if (reply.kind === "answer") side = [otherTopics(reply)];
-  if (["unwritten", "fallback", "person", "problem"].includes(reply.kind)) side = copy("staff");
+  if (["unwritten", "fallback", "outside", "person", "problem"].includes(reply.kind)) side = copy("staff");
+  if (reply.kind === "answer" && reply.text) {
+    const [answer] = copy("answer");
+    answer.textContent = reply.text;
+    find(".talk", exchange).append(answer);
+  }
 
-  [card, ...side].forEach(keepTogether);
+  [find(".talk", exchange), card, ...side].forEach(keepTogether);
   find(".waiting", exchange).replaceWith(card);
   if (reply.suggestions?.length) card.after(signs(reply.suggestions));
   find(".side", exchange).append(...side);
   exchange.dataset.kind = reply.kind;
   markTopic(reply.topic);
+  lastTopic = reply.topic?.id ?? lastTopic;
 }
 
 async function send(message, said) {
@@ -200,7 +204,7 @@ async function send(message, said) {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(message),
+      body: JSON.stringify({ ...message, last_topic: lastTopic }),
       signal: AbortSignal.timeout(10000),
     });
     reply = await response.json();

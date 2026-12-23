@@ -6,8 +6,11 @@ from pathlib import Path
 
 import pandas as pd
 
+from .answers import Answer
 from .csvfiles import read_table
 from .topics import OFF_TOPIC, find_label
+
+COLUMNS = ["question", "topic", "fact", "author"]
 
 _SMALL_WORDS = frozenset(
     "a an the i we you my our your me us am is are do does did can could would should will "
@@ -23,14 +26,14 @@ def _simplify(question: str) -> str:
 def read_questions(path: Path, skip_copies: bool = True) -> tuple[pd.DataFrame, list[str]]:
     """Return the usable questions and a list of the rows that somebody has to fix.
 
-    The table has the columns question, topic (as an id) and author.
+    The table has the columns question, topic (as an id), fact (the label of the fact that answers
+    the question) and author. The last two may be empty.
     """
-    table = read_table(path, ("question", "topic"))
-    authors = table["author"] if "author" in table.columns else [""] * len(table)
+    table = read_table(path, ("question", "topic")).reindex(columns=COLUMNS, fill_value="")
     usable = []
     problems = []
     seen: dict[str, tuple[int, str]] = {}
-    for row, question, label, author in zip(table.index, table["question"], table["topic"], authors):
+    for row, question, label, fact, author in table.itertuples():
         topic = find_label(label)
         key = _simplify(question)
         if not key:
@@ -45,8 +48,8 @@ def read_questions(path: Path, skip_copies: bool = True) -> tuple[pd.DataFrame, 
             problems.append(f"row {row}: copy of row {first_row}{note}")
             continue
         seen[key] = (row, topic)
-        usable.append((question, topic, author))
-    return pd.DataFrame(usable, columns=["question", "topic", "author"]), problems
+        usable.append((question, topic, fact, author))
+    return pd.DataFrame(usable, columns=COLUMNS), problems
 
 
 def near_copies(questions: list[str]) -> list[list[str]]:
@@ -62,6 +65,22 @@ def near_copies(questions: list[str]) -> list[list[str]]:
     return [group for main_words, group in groups.items() if main_words and len(group) > 1]
 
 
+def unknown_facts(table: pd.DataFrame, answers: dict[str, Answer]) -> pd.Series:
+    """Which questions name a fact that we don't have, for example because someone renamed it."""
+    known = {(topic, fact.label) for topic, answer in answers.items() for fact in answer.all_facts}
+    named = zip(table["topic"], table["fact"])
+    return pd.Series([fact != "" and (topic, fact) not in known for topic, fact in named], index=table.index, dtype=bool)
+
+
+def fact_problems(table: pd.DataFrame, answers: dict[str, Answer]) -> list[str]:
+    """The questions that somebody has to fix because they name a fact that we don't have."""
+    unknown = table[unknown_facts(table, answers)]
+    return [
+        f'"{question}": {topic} has no fact called "{fact}"'
+        for question, topic, fact in zip(unknown["question"], unknown["topic"], unknown["fact"])
+    ]
+
+
 def split_off_topic(table: pd.DataFrame) -> tuple[list[str], list[str]]:
     """Split the off-topic questions: half to set the threshold, half for the final test.
 
@@ -72,6 +91,7 @@ def split_off_topic(table: pd.DataFrame) -> tuple[list[str], list[str]]:
 
 
 def fingerprint(table: pd.DataFrame) -> str:
-    """A short code that changes whenever a question or its topic changes."""
-    text = "\n".join(f"{question}\t{topic}" for question, topic in zip(table["question"], table["topic"]))
+    """A short code that changes whenever a question, its topic or its fact changes."""
+    rows = zip(table["question"], table["topic"], table["fact"])
+    text = "\n".join("\t".join(row) for row in rows)
     return hashlib.sha256(text.encode()).hexdigest()[:16]
