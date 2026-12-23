@@ -1,7 +1,5 @@
-# Store text files with the same line endings on Windows and macOS
 * text=auto
 
-# Never change these files
 *.joblib binary
 *.onnx binary
 *.png binary

@@ -1,5 +1,3 @@
-"""Reads the answers and the contacts that the chatbot shows."""
-
 import re
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -13,30 +11,25 @@ CONTACT_USES = ("emergency", "crisis", "staff")
 
 @dataclass(frozen=True)
 class Fact:
-    """The answer to one kind of question, for example about the opening hours."""
-
-    label: str  # what it is about. The practice questions name the fact that answers them by its label.
-    text: str  # full sentences, because the chatbot also says them without the label
-    checked: bool = False  # by someone other than its author
+    label: str
+    text: str
+    checked: bool = False
 
 
 @dataclass(frozen=True)
 class Answer:
-    """What we can tell a student about one topic, written from official pages."""
-
-    facts: tuple[Fact, ...] = ()  # the 3 to 5 facts that everyone sees who picks the topic
+    facts: tuple[Fact, ...] = ()
     contact: str = ""
     link: str = ""
     written_by: str = ""
     checked_by: str = ""
-    details: tuple[Fact, ...] = ()  # more facts, for those who ask about them
+    details: tuple[Fact, ...] = ()
 
     @property
     def all_facts(self) -> tuple[Fact, ...]:
         return self.facts + self.details
 
     def problems(self) -> list[str]:
-        """What is still missing before this counts as a checked answer."""
         if not self.facts:
             return ["not written yet"]
         problems = []
@@ -62,7 +55,6 @@ class Contact:
 
     @property
     def call_link(self) -> str:
-        """The link that calls the number: "03-8800 6800" becomes "tel:0388006800"."""
         return "tel:" + re.sub(r"[^\d+]", "", self.phone)
 
 
@@ -101,7 +93,6 @@ def _load_details(path: Path) -> dict[str, list[Fact]]:
 
 
 def load_answers(path: Path, details_path: Path | None = None) -> dict[str, Answer]:
-    """Return an answer for each of the 15 topics. A topic without a row counts as not written."""
     table = read_table(path, ("topic", *FACT_COLUMNS, "contact", "link", "written_by", "checked_by"))
     written = {}
     for row, cells in table.iterrows():
@@ -131,10 +122,6 @@ def load_answers(path: Path, details_path: Path | None = None) -> dict[str, Answ
 
 
 def load_contacts(path: Path) -> dict[str, tuple[Contact, ...]]:
-    """Return the contacts for each use, in the order of the file.
-
-    The chatbot must not run without the numbers for an emergency or a crisis, so a mistake here stops it.
-    """
     table = read_table(path, ("used_for", "name", "phone", "details", "link"))
     contacts: dict[str, list[Contact]] = {use: [] for use in CONTACT_USES}
     for row, cells in table.iterrows():

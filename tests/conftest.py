@@ -1,5 +1,3 @@
-"""Things that several test files share."""
-
 import pytest
 
 from campusassist import config
@@ -10,14 +8,12 @@ from campusassist.topics import TOPICS
 
 
 class FakeClassifier:
-    """Always gives the same guesses, so the tests don't depend on trained models."""
-
     threshold = 0.5
     fact_threshold = 0.6
 
     def __init__(self):
         self.topic_id, self.confidence = "fees", 0.9
-        self.special = {}  # other guesses for some questions, like {"Hello": ("clinic", 0.7)}
+        self.special = {}
         self.facts = [Guess("Second", 0.8), Guess("Extra", 0.1), Guess("First", 0.06), Guess("Third", 0.04)]
         self.questions = []
 
@@ -38,8 +34,6 @@ def classifier():
 
 @pytest.fixture
 def answers():
-    """Fees has a checked answer, nobody has checked the one for parcels, and the other topics have none."""
-
     def facts(*labels, checked):
         return tuple(Fact(label, f"The {label.lower()} fact.", checked) for label in labels)
 

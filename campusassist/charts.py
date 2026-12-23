@@ -1,5 +1,3 @@
-"""Charts for the report, saved as PNG files."""
-
 from pathlib import Path
 
 import matplotlib
@@ -10,14 +8,12 @@ from matplotlib.ticker import PercentFormatter
 
 from . import config
 
-# These two colours stay different for colour-blind readers.
 TEAL = "#009197"
 ORANGE = "#de6b26"
 INK = "#1f2d30"
 QUIET = "#5c6b6e"
 GRID = "#dfe6e6"
 LIGHT_TO_DARK = LinearSegmentedColormap.from_list("teal", ["#ffffff", "#8cc5c7", TEAL, "#0b474d"])
-# Keeps a number readable where it crosses the target line
 WHITE_BOX = {"facecolor": "white", "edgecolor": "none", "pad": 1}
 
 matplotlib.rcParams.update(
@@ -44,12 +40,11 @@ matplotlib.rcParams.update(
 
 
 def _new_chart(height: float):
-    figure = Figure(figsize=(6.3, height), layout="constrained")  # as wide as the text on an A4 page
+    figure = Figure(figsize=(6.3, height), layout="constrained")
     return figure, figure.add_subplot()
 
 
 def compare_models(scores: dict[str, dict[str, float]], path: Path) -> None:
-    """Bars with the cross-validation accuracy and macro-F1 of both models."""
     figure, axes = _new_chart(3.2)
     groups = {"accuracy": "Accuracy", "macro_f1": "Macro-F1"}
     width = 0.3
@@ -78,7 +73,6 @@ def compare_models(scores: dict[str, dict[str, float]], path: Path) -> None:
 def threshold_curve(
     thresholds: np.ndarray, answered_correctly: np.ndarray, turned_away: np.ndarray, chosen: float, path: Path
 ) -> None:
-    """Two lines that show what we gain and lose when the threshold goes up."""
     figure, axes = _new_chart(3.2)
     axes.plot(thresholds, answered_correctly, color=TEAL, linewidth=2, label="Topic questions answered correctly")
     axes.plot(thresholds, turned_away, color=ORANGE, linewidth=2, label="Off-topic questions turned away")
@@ -96,7 +90,6 @@ def threshold_curve(
 
 
 def topic_scores(shares: dict[str, float], path: Path) -> None:
-    """One bar for each topic: how many of its student questions got the right topic."""
     figure, axes = _new_chart(4.4)
     ranked = sorted(shares.items(), key=lambda item: item[1])
     names = [name for name, _ in ranked]
@@ -121,7 +114,6 @@ def topic_scores(shares: dict[str, float], path: Path) -> None:
 
 
 def confusion(counts: np.ndarray, names: list[str], path: Path) -> None:
-    """A grid that shows which topics the model mixes up. Correct answers are on the diagonal."""
     figure, axes = _new_chart(5.6)
     axes.imshow(counts, cmap=LIGHT_TO_DARK, vmin=0)
     for row, column in np.argwhere(counts):

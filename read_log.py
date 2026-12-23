@@ -1,10 +1,3 @@
-"""Sum up the anonymous log: what students asked about and how fast the replies were.
-
-    python read_log.py
-
-To start with an empty log, for example before the student tests, delete data/log.db.
-"""
-
 import statistics
 import sys
 
@@ -13,7 +6,6 @@ from campusassist.log import ChatLog
 
 
 def main() -> None:
-    # Questions can hold any character, also when the output goes to a file.
     sys.stdout.reconfigure(encoding="utf-8")
     if not config.LOG.exists():
         sys.exit("There is no log yet. It appears when somebody uses the chatbot.")
@@ -21,7 +13,6 @@ def main() -> None:
 
     [(replies,)] = log.run("SELECT COUNT(*) FROM replies")
     print(f"{replies} replies (messages from someone in a crisis or in danger are never logged)")
-    # Only the questions that went through the model: buttons and greetings are faster.
     times = [milliseconds for (milliseconds,) in log.run("SELECT reply_ms FROM replies WHERE confidence IS NOT NULL")]
     if times:
         print(f"Reply time on the server: {statistics.median(times):.1f} ms, slowest {max(times):.1f} ms")

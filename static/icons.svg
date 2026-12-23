@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <!-- All line icons of the page. style.css sets their colour, size and line width. -->
 
-  <!-- One for each topic, with the short name of the topic as its id -->
   <symbol id="add_drop_courses" viewBox="0 0 24 24">
     <path d="M4 6h8M4 12h8M4 18h8M18 3.5v7M14.5 7h7M14.5 17h7"/>
   </symbol>
@@ -62,7 +60,6 @@
     <path d="M12 14.7 9.2 12a1.8 1.8 0 0 1 2.55-2.55L12 9.7l.25-.25A1.8 1.8 0 0 1 14.8 12z"/>
   </symbol>
 
-  <!-- For buttons and contacts -->
   <symbol id="topics" viewBox="0 0 24 24">
     <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
     <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>

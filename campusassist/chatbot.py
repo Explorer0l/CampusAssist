@@ -1,5 +1,3 @@
-"""Chooses the reply: the fixed rules first, then the trained models and the confidence checks."""
-
 from dataclasses import dataclass
 
 from .answers import Answer, Contact, Fact
@@ -8,10 +6,9 @@ from .rules import fits_any_topic, match_rule, points_back
 from .topics import TOPIC_BY_ID, Topic
 
 SUGGESTION_COUNT = 3
-FACT_COUNT = 5  # the most facts in one reply
-SURELY_OUTSIDE = 0.95  # from here on, not even the last reply makes a question one of ours
+FACT_COUNT = 5
+SURELY_OUTSIDE = 0.95
 
-# Each reply is a title and a text. When we know the topic, its name is the title.
 GREETING = (
     "Hi!",
     "Ask me about studying or living at Xiamen University Malaysia, "
@@ -28,7 +25,6 @@ PERSON = (
     "Here is how to reach a member of staff",
     "If you would like to talk about how you are feeling, the Counselling Centre can help.",
 )
-# Replies for someone who needs help now. The log never saves these, not even that there was one.
 URGENT = {
     "crisis": (
         "You don't have to face this alone.",
@@ -53,23 +49,20 @@ UNSURE = "I'm not sure which part you mean. These facts fit your question best."
 
 @dataclass(frozen=True)
 class Reply:
-    """Everything the chat page needs to show one reply."""
-
-    kind: str  # crisis, emergency, person, about, greeting, thanks, answer, unwritten, outside or fallback
+    kind: str
     title: str = ""
-    text: str = ""  # for the kind "answer": the fact that answers the question
+    text: str = ""
     topic: Topic | None = None
-    confidence: float | None = None  # in the topic. None when the classifier was not used
-    facts: tuple[Fact, ...] = ()  # more facts about the topic
+    confidence: float | None = None
+    facts: tuple[Fact, ...] = ()
     contact: str = ""
     link: str = ""
-    checked: bool = False  # someone other than the author checked everything in the reply
+    checked: bool = False
     suggestions: tuple[Topic, ...] = ()
     contacts: tuple[Contact, ...] = ()
 
 
 def _outside(guesses: list[Guess]) -> float:
-    """How sure the model is that a question is about none of our topics."""
     return 1 - sum(guess.confidence for guess in guesses)
 
 
@@ -85,7 +78,6 @@ class Chatbot:
         self.contacts = contacts
 
     def ask(self, question: str, last_topic: str | None = None) -> Reply:
-        """Reply to a question that a student typed. The last topic is what the reply before was about."""
         rule = match_rule(question)
         if rule in URGENT:
             return self.urgent_help(rule)
@@ -114,7 +106,6 @@ class Chatbot:
         )
 
     def _rank_topics(self, question: str, last_topic: str | None) -> list[Guess]:
-        """Our topics, the most likely one first. "And at night?" is read together with the last topic."""
         alone = self.classifier.rank(question)
         if not last_topic:
             return alone
@@ -122,23 +113,15 @@ class Chatbot:
         if fits_any_topic(question):
             return together
         if points_back(question) and _outside(alone) < SURELY_OUTSIDE:
-            # Both count for the order, so "And when does the library open?" can still lead to another topic.
-            # For the confidence the surer one counts, because "And at night?" says little on its own.
             confidence = {guess.name: guess.confidence for guess in together}
             best_first = sorted(alone, key=lambda guess: guess.confidence + confidence[guess.name], reverse=True)
             return [Guess(guess.name, max(guess.confidence, confidence[guess.name])) for guess in best_first]
         return alone
 
     def urgent_help(self, kind: str) -> Reply:
-        """The numbers for a crisis or an emergency. The chat page has them ready before anyone asks."""
         return Reply(kind, *URGENT[kind], contacts=self.contacts[kind])
 
     def answer(self, topic_id: str, confidence: float | None = None, question: str = "") -> Reply:
-        """Reply with what we know about one topic.
-
-        The fact that answers the question comes first, and the ones that fit it next best follow.
-        Without a question, when a student presses the button of a topic, we show its main facts.
-        """
         topic = TOPIC_BY_ID[topic_id]
         answer = self.answers[topic_id]
         if not answer.facts:
@@ -153,7 +136,6 @@ class Chatbot:
         text, facts = "", answer.facts
         by_label = {fact.label: fact for fact in answer.all_facts}
         guesses = self.classifier.rank_facts(topic_id, question) if question else []
-        # Someone may have renamed a fact after the training.
         if guesses := [guess for guess in guesses if guess.name in by_label]:
             facts = tuple(by_label[guess.name] for guess in guesses[:FACT_COUNT])
             is_sure = guesses[0].confidence >= self.classifier.fact_threshold
@@ -163,7 +145,7 @@ class Chatbot:
             text=text,
             topic=topic,
             confidence=confidence,
-            facts=tuple(fact for fact in facts if fact.text != text),  # the answer doesn't have to be there twice
+            facts=tuple(fact for fact in facts if fact.text != text),
             contact=answer.contact,
             link=answer.link,
             checked=not answer.problems() and all(fact.checked for fact in facts),

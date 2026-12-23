@@ -1,7 +1,3 @@
-// Sends questions to the server and shows the replies. The parts of a conversation are the <template>
-// elements in index.html: we copy one and fill in the words. Words are always added as text, never as
-// HTML, so nothing a student types can run in the page.
-
 const find = (selector, parent = document) => parent.querySelector(selector);
 
 const start = find(".start");
@@ -10,22 +6,17 @@ const dock = find(".dock");
 const overlay = find("#topics");
 const toggle = find(".toggle");
 const nextQuestion = find("#next-question");
-const onComputer = matchMedia("(hover: hover)").matches; // has a mouse, so it has a keyboard too
+const onComputer = matchMedia("(hover: hover)").matches;
 
-// The elements of a template, as a new copy
 function copy(id) {
   return [...document.getElementById(id).content.cloneNode(true).children];
 }
 
-// Every icon is a part of icons.svg. The word after # says which one.
 function setIcon(parent, name) {
   const use = find("use", parent);
   use.setAttribute("href", use.getAttribute("href").replace(/#.*/, "#" + name));
 }
 
-// --- The list of topics ---
-
-// The list stands on the start page. The header opens a copy of it.
 const list = [...start.querySelectorAll(".skyline, .directory")].map((part) => part.cloneNode(true));
 find(".panel-foot").before(...list);
 
@@ -35,7 +26,6 @@ function showTopics(open) {
   find("main").inert = dock.inert = open;
 }
 
-// Mark the topic of the newest reply in the open list.
 function markTopic(topic) {
   for (const button of overlay.querySelectorAll("[data-topic]")) {
     button.removeAttribute("aria-current");
@@ -43,9 +33,6 @@ function markTopic(topic) {
   }
 }
 
-// --- The parts of a reply ---
-
-// A fact begins with its label in bold, so the list is quick to scan.
 function factItem({ label, text }) {
   const item = document.createElement("li");
   const bold = document.createElement("strong");
@@ -54,7 +41,6 @@ function factItem({ label, text }) {
   return item;
 }
 
-// "Office A1, 03-1234 5678, office@example.edu" becomes a place, a number to call and an email link.
 function contactItems(contact) {
   const parts = contact.split(/[,;]\s*/);
   const phones = parts.filter((part) => /^\+?[\d\s()-]{3,}$/.test(part));
@@ -75,7 +61,6 @@ function contactItem(icon, text, link) {
   return item;
 }
 
-// Keep "9 am", "03-8800 6800" and "I never" on one line.
 function keepTogether(element) {
   const texts = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {
@@ -110,7 +95,6 @@ function messageCard(reply) {
   return card;
 }
 
-// The likely topics as the arms of a signpost
 function signs(topics) {
   const post = document.createElement("ul");
   post.className = "signs";
@@ -127,7 +111,6 @@ function signs(topics) {
   return post;
 }
 
-// The way on when we chose the wrong topic: the other topics of its group
 function otherTopics(reply) {
   const [card] = copy("other-topics");
   const { id, group } = reply.topic;
@@ -138,17 +121,12 @@ function otherTopics(reply) {
   return card;
 }
 
-// --- The conversation ---
-
-// What the newest reply was about. With it, the chatbot understands "And how much is it?"
 let lastTopic = null;
 
 function showView(view) {
   document.body.dataset.view = view;
 }
 
-// The Back button of the browser closes the open topic list, or leads from the conversation to the
-// start page. Forward leads to the conversation again.
 history.replaceState("start", "");
 window.addEventListener("popstate", () => {
   if (overlay.hidden) return showView(history.state ?? "start");
@@ -168,14 +146,11 @@ function addExchange(said) {
   } else {
     exchange.scrollIntoView();
   }
-  // Ready for the next question. On a phone the keyboard has to make room for the answer instead.
   if (onComputer) nextQuestion.focus({ preventScroll: true });
   else nextQuestion.blur();
   return exchange;
 }
 
-// The answer comes first, like in a chat. Each kind of reply has one card, and most have another one
-// beside it with the next step.
 function showReply(exchange, reply) {
   let card, side = [];
   if (["crisis", "emergency"].includes(reply.kind)) [card, ...side] = copy(reply.kind);
@@ -220,12 +195,9 @@ function problem(title, text) {
   return { kind: "problem", title, text };
 }
 
-// The numbers are already in the page. This works even without the server, and nothing is logged.
 function showUrgentHelp() {
   showReply(addExchange("Urgent help"), { kind: "crisis" });
 }
-
-// --- What a student does ---
 
 if (onComputer) find("#question").focus();
 

@@ -1,5 +1,3 @@
-"""Tests for reading our CSV files, including the mistakes that Excel and people make."""
-
 import pytest
 
 from campusassist import config
@@ -64,11 +62,11 @@ def test_lists_every_row_that_needs_fixing(csv_file):
     path = csv_file(
         "question,topic\n"
         "How do I pay?,fees\n"
-        "how do I PAY,fees\n"  # row 3: a copy
+        "how do I PAY,fees\n"
         "\n"
-        "How do I pay ?,parcels\n"  # row 5: a copy with another topic
-        ",fees\n"  # row 6: no question
-        "Where can I swim?,sports\n"  # row 7: no such topic
+        "How do I pay ?,parcels\n"
+        ",fees\n"
+        "Where can I swim?,sports\n"
         "Is N/A a grade?,result_review\n"
     )
     table, problems = read_questions(path)
@@ -229,7 +227,6 @@ def test_our_own_files_can_be_read():
     answers = load_answers(config.ANSWERS, config.DETAILS)
     assert [topic for topic, answer in answers.items() if len(answer.facts) < 3] == []
     contacts = load_contacts(config.CONTACTS)
-    # The page makes the first number stand out.
     assert contacts["emergency"][0].phone == contacts["crisis"][0].phone == "999"
     names = [contact.name for contact in contacts["crisis"]]
     assert "XMUM Counselling Centre" in names

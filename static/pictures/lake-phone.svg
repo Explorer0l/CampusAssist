@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 132">
-  <!-- Two friends on a bench by the lake, for phones -->
   <rect x="0" y="0" width="350" height="132" fill="#DDEDF1"/>
   <circle cx="245" cy="40" r="19" fill="#FBE7C2"/>
   <path d="M0 34Q49 0 105 24T217 28T350 8V132H0Z" fill="#D3E6E6"/>

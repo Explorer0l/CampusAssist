@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 1280 164" preserveAspectRatio="none">
-  <!-- The hills behind a page. They stretch to its width -->
   <path d="M0 74Q90 18 210 48T430 40T690 14T930 52T1120 22T1280 46V160H0Z" fill="#D3E6E6"/>
   <path d="M0 116Q120 72 260 100T520 92T800 106T1040 78T1280 104V160H0Z" fill="#BFDCD6"/>
 </svg>

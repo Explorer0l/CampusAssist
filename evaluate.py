@@ -1,11 +1,3 @@
-"""The final test, on questions from students outside our group.
-
-    python evaluate.py
-
-Run it once, when the model is final. If we changed the model after seeing these results and
-tested again, the scores would no longer show how it does on questions it has never seen.
-"""
-
 import json
 import sys
 import time
@@ -25,9 +17,7 @@ from campusassist.topics import OFF_TOPIC, OTHER, TOPICS
 
 
 def read_student_questions(path: Path, answers: dict[str, Answer]) -> pd.DataFrame:
-    # Two students may ask the same thing, so copies are fine here.
     table, problems = read_questions(path, skip_copies=False)
-    # A typing mistake in the name of a fact would make a right answer count as wrong.
     problems += fact_problems(table, answers)
     if problems:
         raise DataError(f"Fix these rows of {path.name} first:\n  " + "\n  ".join(problems))
@@ -37,9 +27,7 @@ def read_student_questions(path: Path, answers: dict[str, Answer]) -> pd.DataFra
 
 
 def final_test(chatbot: Chatbot, student: pd.DataFrame, off_topic: list[str], reports: Path) -> dict:
-    """Test the classifier and the threshold, and save the scores and charts."""
     classifier = chatbot.classifier
-    # A tester may have asked about something outside our topics. That is one more off-topic question.
     is_off_topic = student["topic"].isin([OFF_TOPIC, OTHER])
     off_topic = off_topic + student.loc[is_off_topic, "question"].tolist()
     student = student[~is_off_topic]
@@ -56,7 +44,6 @@ def final_test(chatbot: Chatbot, student: pd.DataFrame, off_topic: list[str], re
     is_answered = confidence >= classifier.threshold
     turned_away = [classifier.rank(question)[0].confidence < classifier.threshold for question in off_topic]
 
-    # The column with the fact that answers a question may stay empty. Then we can't score the direct answers.
     correct_fact = student["fact"].to_numpy(object)
     has_fact = correct_fact != ""
     facts = [

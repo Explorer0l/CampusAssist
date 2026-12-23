@@ -1,9 +1,3 @@
-"""The web server: shows the chat page and answers its requests.
-
-    python app.py                   then open http://127.0.0.1:8000
-    python app.py --host 0.0.0.0    also lets phones on the same Wi-Fi open the page
-"""
-
 import argparse
 import sys
 import time
@@ -26,7 +20,7 @@ def is_topic(topic_id: object) -> bool:
 
 def create_app(chatbot: Chatbot, log: ChatLog) -> Flask:
     app = Flask(__name__)
-    app.config["MAX_CONTENT_LENGTH"] = 10_000  # bytes, far more than one question needs
+    app.config["MAX_CONTENT_LENGTH"] = 10_000
     app.config["TEMPLATES_AUTO_RELOAD"] = True
 
     @app.get("/")
@@ -41,10 +35,6 @@ def create_app(chatbot: Chatbot, log: ChatLog) -> Flask:
 
     @app.post("/api/chat")
     def chat():
-        """Reply to {"question": "How do I pay my fees?"} or, for a topic button, {"topic": "fees"}.
-
-        With a question, the page can also send {"last_topic": "fees"}: what the reply before was about.
-        """
         started = time.perf_counter()
         message = request.get_json(silent=True)
         if not isinstance(message, dict):

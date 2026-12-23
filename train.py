@@ -1,12 +1,3 @@
-"""Compare our two models, set the confidence thresholds and save the better model.
-
-    python train.py            train on data/practice_questions.csv and write to reports/
-    python train.py --sample   train on the sample questions, to try the chatbot before ours are ready
-
-The model for the meaning of a text, bge-large-en-v1.5, is ready-made and stays as it is. What we train
-here uses its numbers to choose first the topic of a question and then the fact that answers it.
-"""
-
 import argparse
 import json
 import re
@@ -37,22 +28,18 @@ THRESHOLDS = np.linspace(0, 1, 101)
 
 @dataclass
 class TopicChoices:
-    """How one model did on practice questions that it had not seen."""
-
-    accuracy: np.ndarray  # one score for each fold
-    macro_f1: np.ndarray  # one score for each fold
-    predicted: np.ndarray  # the topic it chose for each question
-    confidence: np.ndarray  # how sure it was about each question
-    off_topic_confidence: np.ndarray  # how sure it was about questions that it should turn away
+    accuracy: np.ndarray
+    macro_f1: np.ndarray
+    predicted: np.ndarray
+    confidence: np.ndarray
+    off_topic_confidence: np.ndarray
 
 
 @dataclass
 class FactChoices:
-    """The facts that our models chose for practice questions that they had not seen."""
-
-    predicted: np.ndarray  # the best fact for each question
-    confidence: np.ndarray  # how sure the model was that it is the best
-    is_shown: np.ndarray  # whether the right fact is one of those in the reply
+    predicted: np.ndarray
+    confidence: np.ndarray
+    is_shown: np.ndarray
 
 
 def check_enough(table: pd.DataFrame) -> None:
@@ -66,11 +53,7 @@ def check_enough(table: pd.DataFrame) -> None:
         raise DataError(f"The threshold is set with off-topic questions. Add some with the topic {OFF_TOPIC}.")
 
 
-# --- Choosing the topic ---
-
-
 def choose_topics(model: Pipeline, questions: np.ndarray | list[str]) -> tuple[np.ndarray, np.ndarray]:
-    """The most likely of our 15 topics for each question, and how sure the model is."""
     ours = model.classes_ != OTHER
     probabilities = model.predict_proba(questions)[:, ours]
     return model.classes_[ours][probabilities.argmax(axis=1)], probabilities.max(axis=1)
@@ -79,9 +62,8 @@ def choose_topics(model: Pipeline, questions: np.ndarray | list[str]) -> tuple[n
 def cross_validate(
     build_model: Callable[[], Pipeline], questions: np.ndarray, topics: np.ndarray, off_topic: list[str]
 ) -> TopicChoices:
-    """Train on four fifths of the questions, test on the rest, and repeat for every fifth."""
     folds = list(FOLDS.split(questions, topics))
-    models = Parallel(n_jobs=len(folds), prefer="threads")(  # all at the same time, to save half a minute
+    models = Parallel(n_jobs=len(folds), prefer="threads")(
         delayed(build_model().fit)(questions[train_rows], topics[train_rows]) for train_rows, _ in folds
     )
     accuracy, macro_f1, off_topic_confidence = [], [], []
@@ -101,31 +83,24 @@ def cross_validate(
 def threshold_shares(
     is_correct: np.ndarray, confidence: np.ndarray, off_topic_confidence: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
-    """For every threshold: how many topic questions we answer correctly, and how many others we turn away."""
     answered_correctly = np.array([np.mean(is_correct & (confidence >= t)) for t in THRESHOLDS])
     turned_away = np.array([np.mean(off_topic_confidence < t) for t in THRESHOLDS])
     return answered_correctly, turned_away
 
 
 def choose_threshold(answered_correctly: np.ndarray, turned_away: np.ndarray) -> int:
-    """Return the position of the best threshold. Both jobs count equally."""
     score = (answered_correctly + turned_away) / 2
     best = np.flatnonzero(np.isclose(score, score.max()))
     return int(best[len(best) // 2])
 
 
-# --- Choosing the fact ---
-
-
 def fit_fact_models(table: pd.DataFrame, answers: dict[str, Answer]) -> dict[str, Pipeline]:
-    """Train a model for each topic that has practice questions with a fact."""
     models = {}
     for topic_id, answer in answers.items():
         rows = table[(table["topic"] == topic_id) & (table["fact"] != "")]
         if rows.empty:
             continue
         examples = list(zip(rows["question"], rows["fact"]))
-        # Every fact is an example of itself, so that we can also choose those without practice questions.
         for fact in answer.all_facts:
             sentences = re.split(r"(?<=[.?!]) (?=[A-Z])", fact.text)
             examples += [(text, fact.label) for text in (fact.label, *sentences)]
@@ -135,7 +110,6 @@ def fit_fact_models(table: pd.DataFrame, answers: dict[str, Answer]) -> dict[str
 
 
 def cross_validate_facts(table: pd.DataFrame, answers: dict[str, Answer], predicted: np.ndarray) -> FactChoices:
-    """Choose a fact for every question, from the topic that the topic model chose for it."""
     questions, topics, facts = (table[column].to_numpy(object) for column in ("question", "topic", "fact"))
     choices = FactChoices(
         np.full(len(table), "", dtype=object), np.zeros(len(table)), np.zeros(len(table), dtype=bool)
@@ -155,7 +129,6 @@ def cross_validate_facts(table: pd.DataFrame, answers: dict[str, Answer], predic
 
 
 def choose_fact_threshold(confidence: np.ndarray, is_correct: np.ndarray) -> float:
-    """The lowest threshold at which as many direct answers are right as our target asks for."""
     for threshold in THRESHOLDS:
         answered = confidence >= threshold
         if answered.any() and is_correct[answered].mean() >= config.TARGET_ACCURACY:
@@ -163,11 +136,7 @@ def choose_fact_threshold(confidence: np.ndarray, is_correct: np.ndarray) -> flo
     return 1.0
 
 
-# --- All steps together ---
-
-
 def train(table: pd.DataFrame, answers: dict[str, Answer], is_sample: bool, reports: Path | None) -> Classifier:
-    """Do every step of figure 2 in our plan, up to the saved model."""
     check_enough(table)
     questions_fingerprint = fingerprint(table)
     renamed = unknown_facts(table, answers)
@@ -189,7 +158,7 @@ def train(table: pd.DataFrame, answers: dict[str, Answer], is_sample: bool, repo
             "To see them, run: python check_data.py"
         )
     print("The ready-made model reads them first. This takes a moment.", flush=True)
-    embed(table["question"])  # all at once, and then the numbers are in memory for every step below
+    embed(table["question"])
 
     print(f"\n{FOLDS.n_splits}-fold cross-validation    accuracy         macro-F1")
     results, scores = {}, {}
@@ -225,7 +194,7 @@ def train(table: pd.DataFrame, answers: dict[str, Answer], is_sample: bool, repo
     is_right_fact = is_correct & (chosen.predicted == facts) & (facts != "")
     fact_threshold = choose_fact_threshold(chosen.confidence[is_answered], is_right_fact[is_answered])
     is_direct = is_answered & (chosen.confidence >= fact_threshold)
-    has_fact = is_correct & (facts != "")  # we can only choose the right fact if the topic is right
+    has_fact = is_correct & (facts != "")
     fact_scores = {}
     if has_fact.any():
         fact_scores = {
@@ -257,7 +226,6 @@ def train(table: pd.DataFrame, answers: dict[str, Answer], is_sample: bool, repo
         (reports / "cross_validation.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
         charts.compare_models(scores, reports / "model_comparison.png")
         charts.threshold_curve(THRESHOLDS, answered_correctly, turned_away, threshold, reports / "threshold.png")
-        # The first rows of both lists are worth a look: the model was sure, so we may be wrong ourselves.
         choices = practice.assign(model_chose=best.predicted, confidence=best.confidence.round(2))
         save_mistakes(choices[is_ours & ~is_correct], reports / "cross_validation_mistakes.csv")
         choices = practice.assign(model_chose=chosen.predicted, confidence=chosen.confidence.round(2))
