@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusAssist</title>
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+</head>
+<body>
+  <header class="board">
+    <div class="board-top">
+      <img src="{{ url_for('static', filename='icon.svg') }}" alt="" width="36" height="36">
+      <h1>CampusAssist</h1>
+      <button class="board-toggle" type="button" aria-expanded="false" aria-controls="topics">Topics</button>
+    </div>
+    <nav class="topics" id="topics" aria-label="Topics">
+      {% for group, topics in groups.items() %}
+      <h2>{{ group }}</h2>
+      <ul>
+        {% for topic in topics %}
+        <li><button type="button" data-topic="{{ topic.id }}">{{ topic.name }}</button></li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </nav>
+  </header>
+
+  <main class="chat">
+    <div class="messages" id="messages" role="log" aria-label="Conversation" tabindex="0">
+      <article class="reply">
+        <p>{{ greeting }}</p>
+      </article>
+    </div>
+    <form class="ask" id="ask">
+      <label for="question">Your question</label>
+      <div class="ask-row">
+        <textarea id="question" rows="1" maxlength="{{ max_length }}" placeholder="How do I pay my fees?"
+          aria-describedby="privacy" autofocus></textarea>
+        <button type="submit">Ask</button>
+      </div>
+      <p id="privacy">Leave out personal details. We save questions we can't answer, with emails and numbers hidden.</p>
+    </form>
+  </main>
+</body>
+</html>
