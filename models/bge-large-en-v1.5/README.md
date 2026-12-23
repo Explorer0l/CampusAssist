@@ -27,9 +27,9 @@ We trained our own models on top of four free models and compared them with 5-fo
 
 | Ready-made model | File | Right topic | Right fact, if the topic is right | Questions answered with one fact |
 | --- | --- | --- | --- | --- |
-| all-MiniLM-L6-v2 | 23 MB | 92.0% | 78.7% | 66% |
-| bge-small-en-v1.5 | 34 MB | 92.7% | 79.9% | 66% |
-| bge-base-en-v1.5 | 110 MB | 94.0% | 81.6% | 73% |
-| **bge-large-en-v1.5** | 337 MB | 94.1% | 84.8% | 79% |
+| all-MiniLM-L6-v2 | 23 MB | 90.9% | 79.2% | 65% |
+| bge-small-en-v1.5 | 34 MB | 91.7% | 80.2% | 63% |
+| bge-base-en-v1.5 | 110 MB | 92.7% | 82.5% | 73% |
+| **bge-large-en-v1.5** | 337 MB | 93.4% | 84.0% | 77% |
 
 In each case 85% of the answers with one fact are right, because `train.py` sets the threshold that way. The meaning counts double beside the words and letters, except for all-MiniLM-L6-v2, which does better without that.
