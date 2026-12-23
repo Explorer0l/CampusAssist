@@ -3,6 +3,7 @@
 
 # Never change these files
 *.joblib binary
+*.onnx binary
 *.png binary
 *.pdf binary
 *.db binary

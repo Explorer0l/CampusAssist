@@ -46,7 +46,7 @@ class ChatLog:
         # We promise that crisis messages are never logged, not even that there was one.
         if reply.kind == "crisis":
             return
-        unanswered = reply.kind in ("fallback", "unwritten") and question
+        unanswered = reply.kind in ("fallback", "outside", "unwritten") and question
         row = (
             # Only the hour, so that a row can't be matched to the student who was typing then
             datetime.now().strftime("%Y-%m-%d %H:00"),

@@ -14,10 +14,14 @@ from flask import Flask, jsonify, render_template, request
 from campusassist import config
 from campusassist.answers import load_answers, load_contacts
 from campusassist.chatbot import Chatbot
-from campusassist.classifier import ModelError, TopicClassifier
+from campusassist.classifier import Classifier, ModelError
 from campusassist.csvfiles import DataError
 from campusassist.log import ChatLog
 from campusassist.topics import TOPIC_BY_ID, topics_by_group
+
+
+def is_topic(topic_id: object) -> bool:
+    return isinstance(topic_id, str) and topic_id in TOPIC_BY_ID
 
 
 def create_app(chatbot: Chatbot, log: ChatLog) -> Flask:
@@ -37,7 +41,10 @@ def create_app(chatbot: Chatbot, log: ChatLog) -> Flask:
 
     @app.post("/api/chat")
     def chat():
-        """Reply to {"question": "How do I pay my fees?"} or, for a topic button, {"topic": "fees"}."""
+        """Reply to {"question": "How do I pay my fees?"} or, for a topic button, {"topic": "fees"}.
+
+        With a question, the page can also send {"last_topic": "fees"}: what the reply before was about.
+        """
         started = time.perf_counter()
         message = request.get_json(silent=True)
         if not isinstance(message, dict):
@@ -46,7 +53,7 @@ def create_app(chatbot: Chatbot, log: ChatLog) -> Flask:
         question = ""
         if "topic" in message:
             topic_id = message["topic"]
-            if not isinstance(topic_id, str) or topic_id not in TOPIC_BY_ID:
+            if not is_topic(topic_id):
                 return jsonify(error="That topic doesn't exist."), 400
             reply = chatbot.answer(topic_id)
         else:
@@ -55,8 +62,11 @@ def create_app(chatbot: Chatbot, log: ChatLog) -> Flask:
                 return jsonify(error="Type a question first."), 400
             if len(question) > config.MAX_QUESTION_LENGTH:
                 return jsonify(error=f"Keep your question under {config.MAX_QUESTION_LENGTH} characters."), 400
+            last_topic = message.get("last_topic")
+            if last_topic is not None and not is_topic(last_topic):
+                return jsonify(error="The topic of the last reply doesn't exist."), 400
             question = question.strip()
-            reply = chatbot.ask(question)
+            reply = chatbot.ask(question, last_topic)
 
         log.save(reply, (time.perf_counter() - started) * 1000, question)
         return jsonify(asdict(reply))
@@ -70,8 +80,8 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8000)
     options = parser.parse_args()
     try:
-        classifier = TopicClassifier.load(config.MODEL)
-        answers = load_answers(config.ANSWERS)
+        classifier = Classifier.load(config.MODEL)
+        answers = load_answers(config.ANSWERS, config.DETAILS)
         contacts = load_contacts(config.CONTACTS)
     except (DataError, ModelError) as error:
         sys.exit(f"CampusAssist can't start. {error}")
@@ -79,9 +89,9 @@ def main() -> None:
     print(f"Model: {classifier.model_name}, trained on {classifier.question_count} questions")
     if classifier.is_sample:
         print("WARNING: these are sample questions. When ours are ready, run: python train.py")
-    unfinished = sum(bool(answer.problems()) for answer in answers.values())
-    if unfinished:
-        print(f"WARNING: {unfinished} of {len(answers)} answers are not written and checked. Run: python check_data.py")
+    facts = [fact for answer in answers.values() for fact in answer.all_facts]
+    if unchecked := sum(not fact.checked for fact in facts):
+        print(f"WARNING: nobody has checked {unchecked} of our {len(facts)} facts yet. Run: python check_data.py")
     app = create_app(Chatbot(classifier, answers, contacts), ChatLog(config.LOG))
     app.run(host=options.host, port=options.port)
 
