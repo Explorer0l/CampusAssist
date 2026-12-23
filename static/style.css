@@ -1,9 +1,3 @@
-/* The page shows our campus: white cards stand on a lawn in front of the hills. The arms of a yellow
-   signpost are for talking to the chatbot. Dark buttons lead to official pages and to staff. */
-
-/* The font comes from our own server, so it works without the internet. Its licence, OFL.txt, has to
-   stay beside it. */
-
 @font-face {
   font-family: "Sofia Sans";
   src: url("fonts/sofia-sans.woff2") format("woff2");
@@ -21,14 +15,12 @@
   --lawn: #cfe6c8;
   --pole: #35616c;
 
-  --header: 80px; /* height of the bar at the top */
-  --dock: 96px; /* height of the bar with the question field at the bottom */
-  --edge: max(clamp(20px, 4vw, 40px), 50% - 560px); /* space beside the content, which is up to 1120px wide */
-  --pad: 32px; /* space inside a card */
+  --header: 80px;
+  --dock: 96px;
+  --edge: max(clamp(20px, 4vw, 40px), 50% - 560px);
+  --pad: 32px;
   color-scheme: light;
 }
-
-/* Each group of topics has its own colour and landmark. The names are the ones in topics.py. */
 
 [data-group="Studies"] {
   --line: #e0563a;
@@ -57,8 +49,6 @@
   --deep: #28683f;
   --landmark: url("pictures/wellbeing.svg");
 }
-
-/* Basics */
 
 * {
   box-sizing: border-box;
@@ -152,8 +142,6 @@ button {
   clip-path: inset(50%);
 }
 
-/* A line icon. --size is its width and --stroke the width of its lines, both in pixels. */
-
 .icon {
   --size: 20;
   --stroke: 2;
@@ -166,8 +154,6 @@ button {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-/* The coloured square behind the icon of a topic */
 
 .tile {
   flex: none;
@@ -216,9 +202,6 @@ button {
 .dark .icon {
   color: var(--yellow);
 }
-
-/* An arm of the signpost: the question field, a likely topic, and the topic you are at.
-   --arm is its height. The width of its pointed end follows from that. */
 
 .arm,
 .topic[aria-current] {
@@ -281,8 +264,6 @@ button {
   font-size: 0.9375rem;
   line-height: 1.333;
 }
-
-/* The bar at the top. It stays in view during a conversation and above the open topic list. */
 
 .header {
   position: relative;
@@ -350,8 +331,6 @@ button {
   display: none;
 }
 
-/* Hills and a strip of lawn */
-
 .landscape,
 .chat {
   --hills: 174px;
@@ -361,8 +340,6 @@ button {
     url("pictures/hills.svg") 0 calc(100% - var(--ground)) / 100% var(--hills) no-repeat,
     var(--sky);
 }
-
-/* The landmark of a group. The picture is a little wider than its box: palms and the lake reach out. */
 
 .landmark {
   position: relative;
@@ -376,9 +353,6 @@ button {
   background: var(--landmark) left / auto 100% no-repeat;
 }
 
-/* The start page and the open topic list are built in the same way:
-   landmarks stand on the lawn, and each has its topics below. */
-
 .start,
 .panel {
   display: grid;
@@ -387,7 +361,7 @@ button {
 }
 
 .start {
-  --spare: max(0px, 100dvh - 900px); /* a tall window gives more sky */
+  --spare: max(0px, 100dvh - 900px);
   position: relative;
   flex: 1;
   grid-template-rows: auto auto auto 1fr;
@@ -559,8 +533,6 @@ button {
   color: #28683f;
 }
 
-/* The topic list that opens from the header */
-
 .overlay {
   position: fixed;
   inset: var(--header) 0 0;
@@ -623,20 +595,16 @@ button {
   padding: 0;
 }
 
-/* The conversation. The newest question fills the window, the older ones are above it. */
-
 .chat {
   --hills: 215px;
   position: relative;
   flex: 1;
   padding-inline: var(--edge);
-  overflow-anchor: none; /* a new reply stays where it begins, also when it is longer than the window */
+  overflow-anchor: none;
 }
 
-/* Rows: what the student said, the reply, the arms of a signpost, the side column on a phone, the ground */
-
 .exchange {
-  --scene: url("pictures/signpost.svg"); /* who stands on the lawn below the reply */
+  --scene: url("pictures/signpost.svg");
   --scene-height: 186px;
   display: grid;
   grid-template: repeat(4, auto) 1fr / minmax(0, 736fr) minmax(0, 352fr);
@@ -653,8 +621,6 @@ button {
   grid-column: 1;
   grid-row: 2;
 }
-
-/* The student speaks on the right, and the chatbot answers on the left. */
 
 .exchange > .talk {
   grid-row: 1;
@@ -717,8 +683,6 @@ button {
   --scene-height: 176px;
 }
 
-/* Only the newest reply has a scene. It is in the side column, or on the left if the Helpdesk is there. */
-
 .exchange:last-child:has(.staff)::after,
 .exchange:last-child[data-kind]:not(:has(.staff)) .side::after {
   content: "";
@@ -733,8 +697,6 @@ button {
   grid-row: 5;
   align-self: end;
 }
-
-/* If there is room beside the content, a palm stands at each edge. */
 
 @media (min-width: 1280px) {
   .chat::before,
@@ -754,8 +716,6 @@ button {
     background-image: url("pictures/palm-right.svg");
   }
 }
-
-/* The likely topics are the arms of a signpost that stands on the lawn. */
 
 .exchange > .signs {
   position: relative;
@@ -793,7 +753,6 @@ button {
   text-align: left;
 }
 
-/* the bolts */
 .sign::before,
 .sign::after {
   content: "";
@@ -841,8 +800,6 @@ button {
   --stroke: 2.6;
 }
 
-/* Cards */
-
 .card {
   border-radius: 20px;
   background: #fff;
@@ -867,8 +824,6 @@ button {
   width: auto;
   margin-top: 16px;
 }
-
-/* A topic with its answer */
 
 .topic-card {
   padding-bottom: 24px;
@@ -1012,8 +967,6 @@ button {
   color: var(--deep);
 }
 
-/* The cards in the side column */
-
 .side {
   --pad: 24px;
 }
@@ -1088,8 +1041,6 @@ button {
   margin-top: 16px;
 }
 
-/* Urgent help */
-
 .urgent {
   padding: 0 var(--pad) 24px;
 }
@@ -1158,8 +1109,6 @@ button {
   --size: 18;
 }
 
-/* In an emergency the number has to come first. This card has a band in the red of our roof and no picture. */
-
 [data-kind="emergency"] .urgent {
   padding-top: 30px;
   background: linear-gradient(#e0563a 0 0) top / 100% 8px no-repeat #fff;
@@ -1168,8 +1117,6 @@ button {
 [data-kind="emergency"] .urgent::before {
   display: none;
 }
-
-/* The first number is the one to call when someone is in danger. */
 
 .urgent li:first-child {
   background: var(--ink);
@@ -1183,8 +1130,6 @@ button {
 .urgent li:first-child a:focus-visible {
   outline-color: var(--yellow);
 }
-
-/* The question field below a conversation */
 
 .dock {
   position: sticky;
@@ -1201,8 +1146,6 @@ button {
 .dock .privacy {
   line-height: 1.4;
 }
-
-/* The pointer over a control */
 
 @media (hover: hover) {
   .topic:not([aria-current]):hover {
@@ -1246,8 +1189,6 @@ button {
     scroll-behavior: smooth;
   }
 }
-
-/* Small windows and tablets: one column */
 
 @media (max-width: 1180px) {
   .start .skyline {
@@ -1315,8 +1256,6 @@ button {
     margin-top: 30px;
   }
 
-  /* Someone who asks for a person sees the Helpdesk before the signpost. */
-
   .exchange[data-kind="person"] > .side {
     grid-row: 3;
     margin-top: 0;
@@ -1341,8 +1280,6 @@ button {
     display: none;
   }
 }
-
-/* Phones */
 
 @media (max-width: 640px) {
   :root {
@@ -1384,8 +1321,6 @@ button {
   .call.pill span {
     display: none;
   }
-
-  /* All landmarks stand side by side, and the list starts below them. */
 
   .landscape {
     --hills: 113px;
@@ -1452,7 +1387,7 @@ button {
 
   .directory ul {
     display: grid;
-    grid-template-columns: minmax(175px, 1fr) minmax(0, 1fr); /* "Accommodation" needs 175px */
+    grid-template-columns: minmax(175px, 1fr) minmax(0, 1fr);
     gap: 2px 8px;
   }
 
@@ -1478,8 +1413,6 @@ button {
     gap: 4px;
     margin-top: 6px;
   }
-
-  /* The open list fills the window. */
 
   .overlay {
     padding: 0;
@@ -1532,8 +1465,6 @@ button {
   .panel-foot .icon {
     color: var(--yellow);
   }
-
-  /* The conversation */
 
   .chat {
     --hills: 154px;
@@ -1615,8 +1546,6 @@ button {
     padding-block: 8px;
   }
 
-  /* The signpost */
-
   .exchange > .signs {
     margin-top: 18px;
   }
@@ -1657,8 +1586,6 @@ button {
   .sign > .icon {
     --size: 24;
   }
-
-  /* Urgent help */
 
   .urgent {
     padding-bottom: 20px;
@@ -1701,15 +1628,11 @@ button {
   }
 }
 
-/* Small phones */
-
 @media (max-width: 380px) {
   .directory .topic {
     font-size: 1rem;
   }
 }
-
-/* The smallest phones, and computers with a very large zoom */
 
 @media (max-width: 359px) {
   .toggle {
@@ -1733,11 +1656,9 @@ button {
   }
 
   .sign > .icon {
-    display: none; /* the arm itself points the way */
+    display: none;
   }
 }
-
-/* A phone on its side is too low for bars that stay in view. */
 
 @media (max-height: 480px) and (orientation: landscape) {
   [data-view="chat"] .header,

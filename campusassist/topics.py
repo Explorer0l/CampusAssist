@@ -1,13 +1,11 @@
-"""The 15 topics CampusAssist can answer, in the four groups from our project plan."""
-
 import re
 from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
 class Topic:
-    id: str  # used in the code and the CSV files
-    name: str  # shown to students
+    id: str
+    name: str
     group: str
 
 
@@ -31,9 +29,6 @@ TOPICS = (
 
 TOPIC_BY_ID = {topic.id: topic for topic in TOPICS}
 
-# Two labels for questions that fit none of the 15 topics. The model learns from the first kind, so
-# that it doesn't look for a topic in every question. It never sees the second kind: these questions
-# show us whether the chatbot knows when not to answer.
 OTHER = "other"
 OFF_TOPIC = "off_topic"
 
@@ -56,5 +51,4 @@ for _topic in TOPICS:
 
 
 def find_label(label: str) -> str | None:
-    """Turn a topic as someone typed it ("IT & Wi-Fi", "it_wifi") into its id, or None."""
     return _LABELS.get(_simplify(label))

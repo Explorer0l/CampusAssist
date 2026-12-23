@@ -1,5 +1,3 @@
-"""Tests for choosing a reply, and for the web server and the log around it."""
-
 from dataclasses import replace
 
 import pytest
@@ -119,7 +117,7 @@ def test_only_a_checked_answer_says_so(chatbot, classifier):
 def test_one_unchecked_fact_is_enough_to_leave_the_tick_out(chatbot, answers):
     answers["fees"] = replace(answers["fees"], details=(Fact("Extra", "The extra fact."),))
     assert not chatbot.ask("How do I pay?").checked
-    assert chatbot.answer("fees").checked  # the main facts are all checked
+    assert chatbot.answer("fees").checked
 
 
 def test_a_topic_without_an_answer_gets_a_contact(chatbot, classifier):

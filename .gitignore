@@ -1,24 +1,18 @@
-# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
 .pytest_cache/
 
-# Editors and system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Saved models: rebuilt with python train.py
 models/*.joblib
 
-# The ready-made model is too big for GitHub. The README.md in its folder says where to get it
 models/bge-large-en-v1.5/model_quantized.onnx
 
-# The chat log can hold students' questions, so it stays on each laptop
 *.db
 
-# The student test questions stay out until the final test, so the test is fair
 data/student_questions.csv

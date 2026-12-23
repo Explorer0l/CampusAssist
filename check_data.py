@@ -1,8 +1,3 @@
-"""Show what is still missing or wrong in our data files.
-
-    python check_data.py
-"""
-
 import sys
 
 from campusassist import config
@@ -11,7 +6,6 @@ from campusassist.csvfiles import DataError, read_table
 from campusassist.questions import fact_problems, near_copies, read_questions
 from campusassist.topics import OFF_TOPIC, OTHER, TOPICS, find_label
 
-# The fewest that we need: five people, each with 5 questions for every topic and 12 off-topic ones
 QUESTIONS_PER_TOPIC = 25
 OFF_TOPIC_QUESTIONS = 60
 STUDENT_QUESTIONS = 150
@@ -84,7 +78,6 @@ def check_student_questions() -> None:
 
 
 def main() -> None:
-    # Questions can hold any character, also when the output goes to a file.
     sys.stdout.reconfigure(encoding="utf-8")
     checks = {
         config.PRACTICE_QUESTIONS: check_practice_questions,

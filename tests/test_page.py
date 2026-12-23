@@ -1,5 +1,3 @@
-"""Tests for the chat page and its pictures. They also notice a new topic that has no icon yet."""
-
 import re
 
 import pytest
@@ -31,7 +29,6 @@ def test_the_page_already_has_every_contact_for_urgent_help(page, contacts):
 
 
 def test_each_kind_of_urgent_help_has_a_card(page):
-    # chat.js finds the card by the kind of the reply.
     for kind in URGENT:
         assert f'<template id="{kind}">' in page
         assert f'"{kind}"' in SCRIPT
@@ -60,7 +57,6 @@ def test_no_icon_picture_or_font_is_missing(page):
 
 
 def test_the_page_loads_nothing_from_other_websites(page):
-    """Testers use the Wi-Fi of our laptop, and that may have no internet."""
     loaded = re.findall(r'<(?:link|script|img)\b[^>]*?(?:href|src)="([^"]+)"', page)
     assert loaded
     assert [address for address in loaded if not address.startswith("/static/")] == []

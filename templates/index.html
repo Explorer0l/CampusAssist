@@ -39,7 +39,6 @@
     {% endif %}
   </header>
 
-  {# Opens from the header. chat.js puts a copy of the topic list from the start page into it. #}
   <section class="overlay" id="topics" aria-label="Pick a topic" hidden>
     <div class="panel">
       <div class="landscape"></div>
@@ -93,8 +92,6 @@
     {{ question_field("next-question", "Ask another question") }}
     <p class="privacy" id="next-question-privacy">Leave out personal details. <span>We save questions we can't answer, with emails and numbers hidden.</span></p>
   </form>
-
-  {# The parts of a conversation. chat.js copies them and fills in the words. #}
 
   <template id="exchange">
     <article class="exchange">
@@ -159,7 +156,6 @@
     {% endfor %}
   </template>
 
-  {# One template for a crisis and one for an emergency #}
   {% for reply in urgent %}
   <template id="{{ reply.kind }}">
     <section class="urgent card">

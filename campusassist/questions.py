@@ -1,5 +1,3 @@
-"""Reads the practice and student questions and finds mistakes in them."""
-
 import hashlib
 import re
 from pathlib import Path
@@ -19,16 +17,10 @@ _SMALL_WORDS = frozenset(
 
 
 def _simplify(question: str) -> str:
-    """Two questions are copies if they only differ in capitals, spaces or punctuation."""
     return re.sub(r"\W+", " ", question.casefold()).strip()
 
 
 def read_questions(path: Path, skip_copies: bool = True) -> tuple[pd.DataFrame, list[str]]:
-    """Return the usable questions and a list of the rows that somebody has to fix.
-
-    The table has the columns question, topic (as an id), fact (the label of the fact that answers
-    the question) and author. The last two may be empty.
-    """
     table = read_table(path, ("question", "topic")).reindex(columns=COLUMNS, fill_value="")
     usable = []
     problems = []
@@ -53,11 +45,6 @@ def read_questions(path: Path, skip_copies: bool = True) -> tuple[pd.DataFrame, 
 
 
 def near_copies(questions: list[str]) -> list[list[str]]:
-    """Return groups of questions that only differ in small words, like "Hi" or "please".
-
-    In cross-validation the model learns from one and is tested on the other, so groups like
-    these make our scores look better than they are.
-    """
     groups: dict[frozenset[str], list[str]] = {}
     for question in questions:
         main_words = frozenset(_simplify(question).split()) - _SMALL_WORDS
@@ -66,14 +53,12 @@ def near_copies(questions: list[str]) -> list[list[str]]:
 
 
 def unknown_facts(table: pd.DataFrame, answers: dict[str, Answer]) -> pd.Series:
-    """Which questions name a fact that we don't have, for example because someone renamed it."""
     known = {(topic, fact.label) for topic, answer in answers.items() for fact in answer.all_facts}
     named = zip(table["topic"], table["fact"])
     return pd.Series([fact != "" and (topic, fact) not in known for topic, fact in named], index=table.index, dtype=bool)
 
 
 def fact_problems(table: pd.DataFrame, answers: dict[str, Answer]) -> list[str]:
-    """The questions that somebody has to fix because they name a fact that we don't have."""
     unknown = table[unknown_facts(table, answers)]
     return [
         f'"{question}": {topic} has no fact called "{fact}"'
@@ -82,16 +67,11 @@ def fact_problems(table: pd.DataFrame, answers: dict[str, Answer]) -> list[str]:
 
 
 def split_off_topic(table: pd.DataFrame) -> tuple[list[str], list[str]]:
-    """Split the off-topic questions: half to set the threshold, half for the final test.
-
-    We take every second question, so both halves have all kinds of questions.
-    """
     questions = table.loc[table["topic"] == OFF_TOPIC, "question"].tolist()
     return questions[::2], questions[1::2]
 
 
 def fingerprint(table: pd.DataFrame) -> str:
-    """A short code that changes whenever a question, its topic or its fact changes."""
     rows = zip(table["question"], table["topic"], table["fact"])
     text = "\n".join("\t".join(row) for row in rows)
     return hashlib.sha256(text.encode()).hexdigest()[:16]

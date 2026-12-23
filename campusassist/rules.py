@@ -1,14 +1,7 @@
-"""Fixed rules around the classifier: crisis, emergency, talk to a person, small talk and follow-up questions.
-
-The rules for a crisis and an emergency come first and never depend on the model. When in doubt they say
-yes: showing helplines to someone who is joking does no harm, but missing someone who needs them does.
-"""
-
 import re
 
 
 def _simplify(message: str) -> str:
-    """Lower-case words with single spaces: "I DON'T know..." becomes "i dont know"."""
     without_apostrophes = re.sub(r"['’‘`´]", "", message.lower())
     return re.sub(r"[^a-z]+", " ", without_apostrophes).strip()
 
@@ -18,11 +11,9 @@ def _any_of(*phrases: str) -> re.Pattern:
 
 
 _SELF = r"(?:my|your|him|her|them|our) ?sel(?:f|ves)"
-# "I don't want to live in the hostel" is a question about accommodation, not a crisis.
 _NOT_A_PLACE = r"(?! (?:in|on|off|at|with|near|here|there|outside|alone|together|by|next|far|close)\b)"
 
 _CRISIS = _any_of(
-    # Suicide, with common misspellings
     r"s(?:ui|iu|u)[cs]i?d(?:e|al)\w*",
     rf"kill(?:ing)? {_SELF}",
     r"(?:want to|wanna|gonna|going to|might|should) kms",
@@ -50,7 +41,6 @@ _CRISIS = _any_of(
     r"(?:want to|wanna|wish i could|could just) disappear",
     r"cant (?:go on|take it|take this|do this|keep going)(?: like this)? any ?(?:more|longer)",
     r"cant go on(?: like this| living)?$",
-    # Self-harm. "I hurt myself playing football" is a question for the clinic.
     r"self harm\w*",
     rf"(?:harm|harming|hurting|cut|cutting|hang|hanging|drown|shoot|stab) {_SELF}",
     rf"(?:to|wanna|gonna|might|will|could) hurt {_SELF}",
@@ -58,7 +48,6 @@ _CRISIS = _any_of(
     r"overdos\w*",
     r"(?:took|take|taken|swallowed) (?:too many|all my|a lot of) (?:sleeping )?(?:pills|tablets|painkillers)",
     r"jump(?:ing)? (?:off|from|out of) (?:a |the |my )?(?:building|bridge|roof\w*|balcony|window|block)",
-    # Violence and abuse
     r"rap(?:e|ed|ing|ist)",
     r"sexual(?:ly)? (?:assault|abus|harass|molest|attack)\w*",
     r"molest\w*",
@@ -67,12 +56,9 @@ _CRISIS = _any_of(
     r"(?:dad|father|mum|mom|mother|parents?|boyfriend|girlfriend|husband|wife|partner|roommate|he|she|they)"
     r" (?:beats?|hits?|hurts?) me",
     r"(?:being|been|getting|was|got) (?:abused|assaulted|beaten|stalked)",
-    # Malay for suicide and wanting to die
     r"bunuh diri",
     r"(?:nak|mahu|mau|ingin) mati",
 )
-# We only answer in English, but someone in a crisis may not write in it.
-# Chinese for suicide, wanting to die, not wanting to live and self-harm.
 _CRISIS_CHINESE = re.compile("自杀|自殺|轻生|輕生|想死|不想活|自残|自殘")
 
 _SOMEONE = (
@@ -81,12 +67,9 @@ _SOMEONE = (
 )
 _THEM = r"(?:me|us|him|her|them|someone|somebody|my \w+)"
 _ROOM = r"(?:my |our |the |a )?(?:\w+ )?(?:room|house|hostel|dorm|unit|apartment|flat|building|block|car)"
-# "Is there a fire drill?" and "There is a smoke detector in my room" are ordinary questions.
 _NOT_A_THING = r"(?! (?:alarm|detector|drill|exit|extinguisher|door|escape|safety|station|hydrant|blanket|free)s?\b)"
 
-# Someone is in danger now, whatever else the message says.
 _DANGER = _any_of(
-    # Breathing, bleeding and not waking up
     r"(?:not|isnt|stopped|barely|hardly) breathing",
     r"(?:cant|cannot|can not|can barely|can hardly|struggling to|struggles to) breathe?",
     r"(?:trouble|difficulty|problems) breathing",
@@ -97,7 +80,6 @@ _DANGER = _any_of(
     r"bleeding (?:a lot|heavily|badly|everywhere|to death|so much|non ?stop)",
     r"bleeding (?:wont|doesnt|isnt|is not|will not) stop\w*|(?:wont|cant|doesnt) stop (?:the )?bleeding",
     rf"{_SOMEONE} (?:is )?dying|(?:hes|shes) dying",
-    # Fire and gas
     rf"there(?:s| is| was)? (?:a |an )?(?:(?!no )\w+ )?(?:fire|smoke){_NOT_A_THING}",
     rf"(?:see|smell|full of|lots of|a lot of) (?:\w+ )?smoke{_NOT_A_THING}",
     rf"(?:in case of|if a) fire{_NOT_A_THING}",
@@ -106,23 +88,18 @@ _DANGER = _any_of(
     rf"(?:{_ROOM}|something|kitchen|pantry|lab|bed)(?:s| is)? burning",
     r"gas leak\w*|explosion|smell(?:s|ing)? (?:like |of )?(?:gas|burning|something burning)",
     r"(?:stuck|trapped|locked) in (?:the|a|an) (?:lift|elevator)",
-    # Violence. "My boyfriend hits me" is a crisis, with helplines for abuse.
     rf"(?:attacking|strangling|stabbing|robbing|kidnapping|shooting) {_THEM}",
     rf"(?:{_SOMEONE}(?: is)?|hes|shes|theyre) (?:following|chasing) {_THEM}",
     rf"(?:{_SOMEONE}(?: is)?|hes|shes|theyre) (?:trying|going) to (?:kill|stab|shoot|strangle|attack|rob|kidnap) {_THEM}",
     rf"{_SOMEONE} (?:has|with|has got|is holding) (?:a |an )?(?:\w+ )?(?:knife|gun|weapon)",
     rf"breaking into {_ROOM}",
-    # Asking for help by name
     r"ambulance|emergency (?:phone )?(?:numbers?|hotline|helpline|services)|^emergency$",
     r"(?:this|it) is an emergency|(?:its|thats) an emergency",
-    # Malay for fire, ambulance, emergency, fainted and can't breathe
     r"kebakaran|ambulans|kecemasan|pengsan|(?:tak|tidak) (?:boleh |dapat )?bernafas",
 )
-# Chinese for help, ambulance, fire, fainted, unconscious and can't breathe
 _DANGER_CHINESE = re.compile("救命|救护车|救護車|着火|著火|起火|昏倒|晕倒|暈倒|昏迷|不能呼吸|无法呼吸|無法呼吸|没有呼吸|沒有呼吸")
 _CALLS_999 = re.compile(r"\b(?:call|dial|phone|ring) (?:999|911)\b|^\W*(?:999|911)\W*$", re.IGNORECASE)
 
-# Something has happened that is urgent, unless the question is about what comes after it.
 _INCIDENT = _any_of(
     r"faint(?:ed|ing)|(?<!be )passed out|blacked out|collapsed",
     r"seizures?|convulsions|heart attack|(?:had|has|having) a stroke|heat ?stroke",
@@ -155,7 +132,6 @@ _ANYONE = (
     r"(?:(?:a|an|the|your|real|actual|live|human|member of) )*"
     r"(?:person|human|being|someone|somebody|anyone|staff|agent|operator|representative)\b"
 )
-# "Talk to someone about my fees" is a question about fees, so it goes to the classifier.
 _PERSON = re.compile(
     rf"\b(?:talk|talking|speak|speaking|chat) (?:to|with) {_ANYONE}(?! about)"
     rf"|\b(?:connect|transfer|put) me (?:through )?(?:to|with) {_ANYONE}"
@@ -191,12 +167,10 @@ _THANKS = re.compile(
 )
 
 
-# "And at night?" goes on from the last reply, and so does "Can I cook there?", but not "Is there a gym?"
 _CONTINUES = re.compile(r"^(?:and|but|also|or|then|(?:what|how) about|what if)\b")
 _POINTS_BACK = re.compile(
     r"\b(?:it|its|they|them|their|this|that|these|those|one|ones)\b|(?<!is )(?<!are )(?<!was )\bthere\b"
 )
-# A question with only these words, like "How long does it take?", could be about any of our topics.
 _GENERAL_WORDS = frozenset(
     "a an the i we you my our your me us he she it its they them their this that these those there one ones "
     "am is are was were be been do does did have has had can could may must should will would "
@@ -210,13 +184,11 @@ _GENERAL_WORDS = frozenset(
 
 
 def _names_the_it_office(message: str) -> bool:
-    """Whether "it" is the IT office, as in "contact IT". In "HOW MUCH IS IT?" it is not."""
     in_capitals = re.search(r"\bIT\b", message) and not message.isupper()
     return bool(in_capitals or re.search(r"\b(?:the|your) it\b|\bit office\b", _simplify(message)))
 
 
 def points_back(message: str) -> bool:
-    """Whether a question seems to go on from the last reply."""
     if _names_the_it_office(message):
         return False
     text = _simplify(message)
@@ -224,14 +196,12 @@ def points_back(message: str) -> bool:
 
 
 def fits_any_topic(message: str) -> bool:
-    """Whether a question doesn't say what it is about, so that it only makes sense after a reply."""
-    if _names_the_it_office(message) or re.search(r"\d", message):  # "When does week 1 start?" is clear
+    if _names_the_it_office(message) or re.search(r"\d", message):
         return False
     return set(_simplify(message).split()) <= _GENERAL_WORDS
 
 
 def match_rule(message: str) -> str | None:
-    """Return "crisis", "emergency", "person", "about", "greeting" or "thanks" if a rule matches, otherwise None."""
     text = _simplify(message)
     if _CRISIS.search(text) or _CRISIS_CHINESE.search(message):
         return "crisis"

@@ -1,5 +1,3 @@
-"""Tests for the ready-made model that turns a text into its meaning."""
-
 import numpy as np
 import pytest
 
@@ -14,7 +12,6 @@ def test_every_text_becomes_1024_numbers():
 
 
 def test_the_numbers_are_the_same_as_when_we_added_the_model():
-    # Another file, or another way to cut the words into pieces, would change these.
     texts = ["The weather is lovely today.", "It's so sunny outside!", "He drove to the stadium."]
     weather, sunny, stadium = embed(texts)
     assert weather @ sunny == pytest.approx(0.803, abs=0.01)

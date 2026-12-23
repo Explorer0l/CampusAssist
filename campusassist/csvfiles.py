@@ -1,19 +1,13 @@
-"""Reads the CSV files that we edit in Google Sheets or Excel."""
-
 from pathlib import Path
 
 import pandas as pd
 
 
 class DataError(Exception):
-    """A file has to be fixed by hand. The message says which one and how."""
+    pass
 
 
 def read_table(path: Path, columns: tuple[str, ...]) -> pd.DataFrame:
-    """Read a CSV file as text and check that it has the columns we need.
-
-    The index of the table is the row number you see in Google Sheets or Excel.
-    """
     try:
         header = path.read_text(encoding="utf-8-sig").partition("\n")[0]
     except FileNotFoundError:
@@ -23,7 +17,6 @@ def read_table(path: Path, columns: tuple[str, ...]) -> pd.DataFrame:
             f'{path.name} has the wrong encoding. In Excel, save it as "CSV UTF-8 (Comma delimited)".'
         ) from None
 
-    # Excel writes semicolons instead of commas on computers set to some languages.
     separator = max(",;\t", key=header.count)
     too_many_columns = (
         f"{path.name} has a row with too many columns. "
@@ -42,7 +35,6 @@ def read_table(path: Path, columns: tuple[str, ...]) -> pd.DataFrame:
         raise DataError(f"{path.name} is empty. Its first row must be: {','.join(columns)}") from None
     except pd.errors.ParserError as error:
         raise DataError(f"{too_many_columns} ({error})") from None
-    # When the first question has too many columns, pandas uses the extra one as the index.
     if not isinstance(table.index, pd.RangeIndex):
         raise DataError(too_many_columns)
 
