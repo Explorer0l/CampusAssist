@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 0 444 244">
+  <!-- Furong Lake with its stage and bridge stands for the group Health and wellbeing -->
+  <g transform="translate(232 198)">
+    <path d="M-22.5 0A14.2 14.2 0 0 1 -18 -23.2A18.8 18.8 0 0 1 17.2 -24A14.7 14.7 0 0 1 22.5 0Z" fill="#BFDCD6"/>
+  </g>
+  <g transform="translate(176 198)">
+    <path d="M-26.2 0A16.6 16.6 0 0 1 -21 -27.1A21.9 21.9 0 0 1 20.1 -28A17.1 17.1 0 0 1 26.2 0Z" fill="#A9D2C1"/>
+  </g>
+  <g transform="translate(84 198)">
+    <path d="M-30 0A19 19 0 0 1 -24 -31A25 25 0 0 1 23 -32A19.6 19.6 0 0 1 30 0Z" fill="#A9D2C1"/>
+  </g>
+  <g transform="translate(52 222)">
+    <path d="M0 0C1-35.4 -2-47.2 -31-87.3M-.6-23.6C1-54.3 12.4-64.9 31-89.7M-.6-23.6C0-42.5 0-59 0-94.4" fill="none" stroke="#A07C5C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-29.8" cy="-94.4" rx="33.5" ry="17.7" fill="#2F7A5B"/>
+    <ellipse cx="31" cy="-96.8" rx="32.2" ry="17.7" fill="#2F7A5B"/>
+    <ellipse cx="0" cy="-103.8" rx="43.4" ry="18.9" fill="#4F9E79"/>
+    <ellipse cx="-18.6" cy="-109.7" rx="21.1" ry="9.4" fill="#8DC5A0" opacity=".55"/>
+  </g>
+  <path d="M58 231C64 210 92 198 134 196H300C372 196 426 206 430 220C431 228 420 231 410 231Z" fill="#9CD0D7"/>
+  <path d="M104 212h34M150 220h40M206 213h34M96 224h22M278 210h40M340 219h36" fill="none" stroke="#C9E7EA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(222 203)">
+    <path d="M-46 0Q0-26 46 0" fill="none" stroke="#B53E24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-40 -3.2v-8M-32 -6.7v-8M-24 -9.5v-8M-16 -11.4v-8M-8 -12.6v-8M0 -13v-8M8 -12.6v-8M16 -11.4v-8M24 -9.5v-8M32 -6.7v-8M40 -3.2v-8" fill="none" stroke="#E0563A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-46-8Q0-34 46-8" fill="none" stroke="#E0563A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(146 202)">
+    <path d="M0 0L-38 0A38 38 0 0 1 -36.5 -10.7Z" fill="#E0563A"/>
+    <path d="M0 0L-36.5 -10.7A38 38 0 0 1 -32 -20.5Z" fill="#FFFFFF"/>
+    <path d="M0 0L-32 -20.5A38 38 0 0 1 -24.9 -28.7Z" fill="#E0563A"/>
+    <path d="M0 0L-24.9 -28.7A38 38 0 0 1 -15.8 -34.6Z" fill="#FFFFFF"/>
+    <path d="M0 0L-15.8 -34.6A38 38 0 0 1 -5.4 -37.6Z" fill="#E0563A"/>
+    <path d="M0 0L-5.4 -37.6A38 38 0 0 1 5.4 -37.6Z" fill="#FFFFFF"/>
+    <path d="M0 0L5.4 -37.6A38 38 0 0 1 15.8 -34.6Z" fill="#E0563A"/>
+    <path d="M0 0L15.8 -34.6A38 38 0 0 1 24.9 -28.7Z" fill="#FFFFFF"/>
+    <path d="M0 0L24.9 -28.7A38 38 0 0 1 32 -20.5Z" fill="#E0563A"/>
+    <path d="M0 0L32 -20.5A38 38 0 0 1 36.5 -10.7Z" fill="#FFFFFF"/>
+    <path d="M0 0L36.5 -10.7A38 38 0 0 1 38 0Z" fill="#E0563A"/>
+    <path d="M-38 0A38 38 0 0 1 38 0" fill="none" stroke="#B53E24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-21 0A21 21 0 0 1 21 0Z" fill="#35616C"/>
+    <path d="M-21 0A21 21 0 0 1 21 0" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-2.8-1.6V-6a2.8 2.8 0 0 1 5.6 0V-1.6Z" fill="#FFC23C"/>
+    <circle cx="0" cy="-10.6" r="2.2" fill="#F0C6A4"/>
+    <rect x="-44" y="-1.6" width="88" height="5" rx="2.5" fill="#FFFFFF"/>
+    <rect x="-44" y="1.6" width="88" height="1.8" rx="0.9" fill="#C3D4D7"/>
+  </g>
+  <ellipse cx="196" cy="223" rx="9" ry="2.7" fill="#8DC5A0"/>
+  <path d="M196 222Q188.6 218 190.9 215Q193.8 218 196 222Z" fill="#F3B3A6"/>
+  <path d="M196 222Q198.2 218 201.1 215Q203.4 218 196 222Z" fill="#F3B3A6"/>
+  <path d="M196 222Q193.4 218 196 212.5Q198.6 218 196 222Z" fill="#F9CFC6"/>
+  <ellipse cx="214" cy="226" rx="9" ry="2.7" fill="#8DC5A0"/>
+  <ellipse cx="120" cy="219" rx="9" ry="2.7" fill="#8DC5A0"/>
+  <ellipse cx="238" cy="222" rx="7.6" ry="2.3" fill="#8DC5A0"/>
+  <path d="M238 221.2Q231.7 217.8 233.7 215.2Q236.1 217.8 238 221.2Z" fill="#F3B3A6"/>
+  <path d="M238 221.2Q239.9 217.8 242.3 215.2Q244.3 217.8 238 221.2Z" fill="#F3B3A6"/>
+  <path d="M238 221.2Q235.8 217.8 238 213.1Q240.2 217.8 238 221.2Z" fill="#F9CFC6"/>
+  <g transform="translate(36 238)">
+    <path d="M-17-8V0M17-8V0" fill="none" stroke="#15262A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-21" y="-10" width="42" height="3" rx="1.2" fill="#E3B47E"/>
+    <rect x="-21" y="-18" width="42" height="2.6" rx="1.2" fill="#E3B47E"/>
+    <rect x="-21" y="-14" width="42" height="2.6" rx="1.2" fill="#E3B47E"/>
+    <path d="M-17-19V-9M17-19V-9" fill="none" stroke="#15262A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(30 238)">
+    <path d="M-2.6-10V-1.6M2.6-10V-1.6" fill="none" stroke="#15262A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-5.2" y="-25.5" width="10.4" height="16.5" rx="4.2" fill="#D7694F"/>
+    <rect x="-1.7" y="-28" width="3.4" height="4" fill="#DDA27B"/>
+    <circle cx="0" cy="-31" r="4.3" fill="#DDA27B"/>
+    <path d="M-4.6-29.5Q-5.2-36 0-36.2Q5.2-36 4.6-29.5Q3-33.4-1-33.4Q-3.6-33-4.6-29.5Z" fill="#2A2322"/>
+    <path d="M-5.4-19.6L0-18.4L5.4-19.6V-13.4L0-12.2L-5.4-13.4Z" fill="#FFFFFF"/>
+    <path d="M0-18.4V-12.2" fill="none" stroke="#C3D4D7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-5.2" cy="-15.4" r="1.5" fill="#DDA27B"/>
+    <circle cx="5.2" cy="-15.4" r="1.5" fill="#DDA27B"/>
+  </g>
+</svg>

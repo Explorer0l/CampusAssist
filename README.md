@@ -45,8 +45,13 @@ Edit these in Google Sheets or Excel and save them as CSV. In Excel, choose "CSV
 | --- | --- | --- |
 | `practice_questions.csv` | `question`, `topic`, `author` | All 435 questions we wrote. The 60 that fit none of our topics have the topic `off_topic` |
 | `answers.csv` | `topic`, `fact_1` to `fact_5`, `contact`, `link`, `written_by`, `checked_by` | One row for each topic, with 3 to 5 facts. The chat page calls an answer a draft until someone other than its author is in `checked_by` |
-| `contacts.csv` | `used_for`, `name`, `phone`, `details`, `link`, `source`, `checked_by` | Shown for crisis messages (`crisis`) and when we are not sure (`staff`). Compare each one with its source |
+| `contacts.csv` | `used_for`, `name`, `phone`, `details`, `link`, `source`, `checked_by` | Shown for crisis messages and behind the "Urgent help" button (`crisis`), and when we are not sure (`staff`). Compare each one with its source |
 | `student_questions.csv` | `question`, `topic` | The 150 questions from testers. Git ignores this file, so that nobody trains on it before the final test |
+
+Two things make an answer quicker to read on the chat page:
+
+- **A label in a fact.** The page shows the words before a colon in bold, for example `In the semester: Monday to Friday 9 am to 10 pm`.
+- **Commas in `contact`.** Put them between the place, the phone number and the email address, for example `Office A1, 03-1234 5678, office@example.edu`. The page turns the number and the address into links.
 
 ## Folders
 
@@ -56,7 +61,7 @@ Edit these in Google Sheets or Excel and save them as CSV. In Excel, choose "CSV
 | `data/` | Practice questions and checked answers, as CSV files | Kailas and Adinka |
 | `models/` | Saved models, made by `train.py` (not stored in Git) | Shahzod |
 | `reports/` | Scores and charts for the report | Shahzod |
-| `templates/` and `static/` | The chat page: HTML, CSS and JavaScript | Ali |
+| `templates/` and `static/` | The chat page: HTML, CSS, JavaScript, pictures, icons and the font Sofia Sans, which is free to use under the license beside it. A new topic needs an icon with its short name in `static/icons.svg` | Ali |
 | `tests/` | Tests, run with pytest | Everyone |
 
 ## Setup

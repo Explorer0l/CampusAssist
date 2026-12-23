@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 120">
+  <!-- A rain tree, below the numbers for urgent help, for phones -->
+  <g transform="translate(0 114)">
+    <g transform="translate(268 0)">
+      <path d="M0 0C1-27.6 -2-36.8 -27.5-68.1M-.6-18.4C1-42.3 11-50.6 27.5-69.9M-.6-18.4C0-33.1 0-46 0-73.6" fill="none" stroke="#A07C5C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="-26.4" cy="-73.6" rx="29.7" ry="13.8" fill="#2F7A5B"/>
+      <ellipse cx="27.5" cy="-75.4" rx="28.6" ry="13.8" fill="#2F7A5B"/>
+      <ellipse cx="0" cy="-81" rx="38.5" ry="14.7" fill="#4F9E79"/>
+      <ellipse cx="-16.5" cy="-85.6" rx="18.7" ry="7.4" fill="#8DC5A0" opacity=".55"/>
+    </g>
+    <g transform="translate(330 0)">
+      <path d="M-11.2 0A7.1 7.1 0 0 1 -9 -11.6A9.4 9.4 0 0 1 8.6 -12A7.3 7.3 0 0 1 11.2 0Z" fill="#4F9E79"/>
+    </g>
+    <g transform="translate(60 0) scale(1.25 1.25)">
+      <rect x="-1.4" y="-62" width="2.8" height="62" fill="#35616C"/>
+      <rect x="-4" y="-4" width="8" height="4" rx="1" fill="#35616C"/>
+      <path d="M-9-61Q0-70 9-61" fill="none" stroke="#35616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-9" cy="-57.5" r="3.6" fill="#FFF3D6"/>
+      <circle cx="9" cy="-57.5" r="3.6" fill="#FFF3D6"/>
+    </g>
+    <g transform="translate(100 0)">
+      <path d="M-11 0q2-7 1-10q5 4 6 9q1-9 5-14q3 7 3 14q3-7 7-9q-1 6 1 10Z" fill="#4F9E79"/>
+    </g>
+  </g>
+</svg>
