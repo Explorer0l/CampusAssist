@@ -9,7 +9,7 @@ from campusassist import config
 from campusassist.answers import load_answers, load_contacts
 from campusassist.csvfiles import DataError, read_table
 from campusassist.questions import near_copies, read_questions
-from campusassist.topics import OFF_TOPIC, TOPICS
+from campusassist.topics import OFF_TOPIC, TOPICS, find_label
 
 # From our plan: five people, each with 5 questions for every topic and 12 off-topic ones
 QUESTIONS_PER_TOPIC = 25
@@ -20,7 +20,7 @@ STUDENT_QUESTIONS = 150
 def check_practice_questions() -> None:
     table, problems = read_questions(config.PRACTICE_QUESTIONS)
     planned = {topic.id: QUESTIONS_PER_TOPIC for topic in TOPICS} | {OFF_TOPIC: OFF_TOPIC_QUESTIONS}
-    print(f"{len(table)} of {sum(planned.values())} questions are usable")
+    print(f"{len(table)} questions are usable, and our plan needs {sum(planned.values())}")
     counts = table["topic"].value_counts()
     short = [f"{topic} {counts.get(topic, 0)}/{goal}" for topic, goal in planned.items() if counts.get(topic, 0) < goal]
     if short and len(table):
@@ -36,10 +36,14 @@ def check_practice_questions() -> None:
 
 def check_answers() -> None:
     answers = load_answers(config.ANSWERS)
+    table = read_table(config.ANSWERS, ("topic", "source"))
+    sources = {find_label(topic): source for topic, source in zip(table["topic"], table["source"])}
     unfinished = {topic: answer.problems() for topic, answer in answers.items() if answer.problems()}
     print(f"{len(answers) - len(unfinished)} of {len(answers)} answers are written and checked")
     for topic, problems in unfinished.items():
         print(f"  {topic}: {', '.join(problems)}")
+        if sources.get(topic):
+            print(f"    Compare it with {sources[topic]}")
 
 
 def check_contacts() -> None:

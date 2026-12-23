@@ -43,8 +43,8 @@ Edit these in Google Sheets or Excel and save them as CSV. In Excel, choose "CSV
 
 | File in `data/` | Columns | Notes |
 | --- | --- | --- |
-| `practice_questions.csv` | `question`, `topic`, `author` | All 435 questions we wrote. The 60 that fit none of our topics have the topic `off_topic` |
-| `answers.csv` | `topic`, `fact_1` to `fact_5`, `contact`, `link`, `written_by`, `checked_by` | One row for each topic, with 3 to 5 facts. The chat page calls an answer a draft until someone other than its author is in `checked_by` |
+| `practice_questions.csv` | `question`, `topic`, `author` | The questions the model learns from, 50 for each topic. Another 60 fit none of our topics and have the topic `off_topic` |
+| `answers.csv` | `topic`, `fact_1` to `fact_5`, `contact`, `link`, `source`, `written_by`, `checked_by` | One row for each topic, with 3 to 5 facts. Compare them with the pages in `source`. The chat page calls an answer a draft until someone other than its author is in `checked_by` |
 | `contacts.csv` | `used_for`, `name`, `phone`, `details`, `link`, `source`, `checked_by` | Shown for crisis messages and behind the "Urgent help" button (`crisis`), and when we are not sure (`staff`). Compare each one with its source |
 | `student_questions.csv` | `question`, `topic` | The 150 questions from testers. Git ignores this file, so that nobody trains on it before the final test |
 
