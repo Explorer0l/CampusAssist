@@ -8,7 +8,7 @@ from .csvfiles import DataError, read_table
 from .topics import TOPIC_BY_ID, TOPICS, find_label
 
 FACT_COLUMNS = ("fact_1", "fact_2", "fact_3", "fact_4", "fact_5")
-CONTACT_USES = ("crisis", "staff")
+CONTACT_USES = ("emergency", "crisis", "staff")
 
 
 @dataclass(frozen=True)
@@ -133,14 +133,14 @@ def load_answers(path: Path, details_path: Path | None = None) -> dict[str, Answ
 def load_contacts(path: Path) -> dict[str, tuple[Contact, ...]]:
     """Return the contacts for each use, in the order of the file.
 
-    The chatbot must not run without its crisis contacts, so a mistake here stops it.
+    The chatbot must not run without the numbers for an emergency or a crisis, so a mistake here stops it.
     """
     table = read_table(path, ("used_for", "name", "phone", "details", "link"))
     contacts: dict[str, list[Contact]] = {use: [] for use in CONTACT_USES}
     for row, cells in table.iterrows():
         place = f"{path.name}, row {row}"
         if cells["used_for"] not in contacts:
-            raise DataError(f"{place}: used_for must be {' or '.join(CONTACT_USES)}.")
+            raise DataError(f"{place}: used_for must be one of these: {', '.join(CONTACT_USES)}.")
         if not cells["name"] or not (cells["phone"] or cells["link"]):
             raise DataError(f"{place}: a contact needs a name and a phone number or link.")
         _check_link(cells["link"], place)
@@ -149,6 +149,7 @@ def load_contacts(path: Path) -> dict[str, tuple[Contact, ...]]:
         )
     if not contacts["staff"]:
         raise DataError(f"{path.name} has no staff contact.")
-    if not any(contact.phone for contact in contacts["crisis"]):
-        raise DataError(f"{path.name} has no crisis contact with a phone number.")
+    for use in ("emergency", "crisis"):
+        if not any(contact.phone for contact in contacts[use]):
+            raise DataError(f"{path.name} has no {use} contact with a phone number.")
     return {use: tuple(found) for use, found in contacts.items()}

@@ -159,12 +159,14 @@
     {% endfor %}
   </template>
 
-  <template id="urgent">
+  {# One template for a crisis and one for an emergency #}
+  {% for reply in urgent %}
+  <template id="{{ reply.kind }}">
     <section class="urgent card">
-      <h2>{{ urgent.title }}</h2>
-      <p>{{ urgent.text }}</p>
+      <h2>{{ reply.title }}</h2>
+      <p>{{ reply.text }}</p>
       <ul>
-        {% for contact in urgent.contacts if contact.phone %}
+        {% for contact in reply.contacts if contact.phone %}
         <li>
           <p><strong>{{ contact.name }}</strong> <small>{{ contact.details }}{% if contact.link %}. <a href="{{ contact.link }}" target="_blank" rel="noopener" aria-label="Website of {{ contact.name }}">Website</a>{% endif %}</small></p>
           <a class="number" href="{{ contact.call_link }}" aria-label="Call {{ contact.name }}, {{ contact.phone }}">{{ icon("phone") }}{{ contact.phone }}</a>
@@ -172,14 +174,15 @@
         {% endfor %}
       </ul>
     </section>
-    {% for contact in urgent.contacts if not contact.phone %}
+    {% for contact in reply.contacts if not contact.phone %}
     <section class="centre card" data-group="Health and wellbeing">
-      <span class="tile">{{ icon("counselling") }}</span>
+      <span class="tile">{{ icon("clinic" if reply.kind == "emergency" else "counselling") }}</span>
       <h3>{{ contact.name }}</h3>
       <p>{{ contact.details }}</p>
       {{ page_link(contact) }}
     </section>
     {% endfor %}
   </template>
+  {% endfor %}
 </body>
 </html>

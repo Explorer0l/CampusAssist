@@ -1,12 +1,13 @@
-"""Turns a text into numbers that stand for its meaning, with the ready-made model all-MiniLM-L6-v2.
+"""Turns a text into numbers that stand for its meaning, with the ready-made model bge-large-en-v1.5.
 
-This small neural network has already learned English from a billion pairs of sentences. Texts that mean
-nearly the same get similar numbers, even if they share no words, like "Can I keep a cat?" and "Are pets
-allowed?". It runs on our own laptop without the internet, and it can't write any text itself.
+This neural network has already learned English from a very large number of texts. Texts that mean nearly
+the same get similar numbers, even if they share no words, like "Can I keep a cat?" and "Are pets allowed?".
+It runs on our own laptop without the internet, and it can't write any text itself.
 """
 
 import json
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
 import numpy as np
@@ -15,6 +16,7 @@ import onnxruntime
 from . import config
 
 MAX_PIECES = 128  # the model reads the beginning of a longer text
+TEXTS_AT_ONCE = 8
 
 
 class ModelError(Exception):
@@ -28,14 +30,14 @@ def _load() -> tuple[onnxruntime.InferenceSession, dict[str, int]]:
     try:
         vocabulary = json.loads((folder / "tokenizer.json").read_text(encoding="utf-8"))["model"]["vocab"]
         options = onnxruntime.SessionOptions()
-        options.intra_op_num_threads = 1  # fast enough for one question, and train.py uses the other cores
+        options.intra_op_num_threads = 1  # fast enough for one question, and embed() reads several at once
         network = onnxruntime.InferenceSession(
-            str(folder / "model_quint8_avx2.onnx"), options, providers=["CPUExecutionProvider"]
+            str(folder / "model_quantized.onnx"), options, providers=["CPUExecutionProvider"]
         )
     except Exception as error:  # a missing or damaged file can fail in many ways
         raise ModelError(
-            f"The files in {folder.relative_to(config.ROOT).as_posix()}/ are missing or damaged. "
-            "Get them again from our Git repository."
+            f"The ready-made model in {folder.relative_to(config.ROOT).as_posix()}/ is missing or damaged. "
+            "It is too big for our Git repository, and the README.md there says where to get it."
         ) from error
     return network, vocabulary
 
@@ -76,10 +78,12 @@ def _numbers(text: str) -> np.ndarray:
     ids = np.array([pieces], dtype=np.int64)
     inputs = {"input_ids": ids, "attention_mask": np.ones_like(ids), "token_type_ids": np.zeros_like(ids)}
     [states] = network.run(["last_hidden_state"], inputs)
-    average = states[0].mean(axis=0)
-    return average / np.linalg.norm(average)
+    whole_text = states[0][0]  # this model has learned to sum up a text in its first piece, [CLS]
+    return whole_text / np.linalg.norm(whole_text)
 
 
 def embed(texts) -> np.ndarray:
-    """One row of 384 numbers for each text. The product of two rows says how similar the texts are."""
-    return np.array([_numbers(text) for text in texts])
+    """One row of 1024 numbers for each text. The product of two rows says how similar the texts are."""
+    _load()  # only once, before several threads ask for it
+    with ThreadPoolExecutor(TEXTS_AT_ONCE) as pool:
+        return np.array(list(pool.map(_numbers, texts)))

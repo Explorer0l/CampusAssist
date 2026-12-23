@@ -7,7 +7,7 @@ from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 
-from .chatbot import Reply
+from .chatbot import URGENT, Reply
 
 _EMAIL = re.compile(r"\S+@\S+")
 # Anything with a digit in it, so that student IDs, phone and passport numbers are all hidden
@@ -43,8 +43,8 @@ class ChatLog:
             return database.execute(query, values).fetchall()
 
     def save(self, reply: Reply, reply_ms: float, question: str = "") -> None:
-        # We promise that crisis messages are never logged, not even that there was one.
-        if reply.kind == "crisis":
+        # We promise that messages from someone in a crisis or in danger are never logged.
+        if reply.kind in URGENT:
             return
         unanswered = reply.kind in ("fallback", "outside", "unwritten") and question
         row = (

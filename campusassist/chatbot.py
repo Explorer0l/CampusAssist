@@ -28,11 +28,19 @@ PERSON = (
     "Here is how to reach a member of staff",
     "If you would like to talk about how you are feeling, the Counselling Centre can help.",
 )
-CRISIS = (
-    "You don't have to face this alone.",
-    "I'm only a chatbot, but the people below can help. "
-    "If anyone is in danger right now, call 999 first. I never save messages like this one.",
-)
+# Replies for someone who needs help now. The log never saves these, not even that there was one.
+URGENT = {
+    "crisis": (
+        "You don't have to face this alone.",
+        "I'm only a chatbot, but the people below can help. "
+        "If anyone is in danger right now, call 999 first. I never save messages like this one.",
+    ),
+    "emergency": (
+        "Call 999 now",
+        "I'm only a chatbot and can't send help. Tell them what happened and where you are. "
+        "If you are on campus, call the XMUM helpline too.",
+    ),
+}
 FALLBACK = ("I'm not sure which topic this is about", "Choose one of these, or ask a member of staff.")
 OUTSIDE = (
     "I can't help with that",
@@ -47,7 +55,7 @@ UNSURE = "I'm not sure which part you mean. These facts fit your question best."
 class Reply:
     """Everything the chat page needs to show one reply."""
 
-    kind: str  # crisis, person, about, greeting, thanks, answer, unwritten, outside or fallback
+    kind: str  # crisis, emergency, person, about, greeting, thanks, answer, unwritten, outside or fallback
     title: str = ""
     text: str = ""  # for the kind "answer": the fact that answers the question
     topic: Topic | None = None
@@ -79,8 +87,8 @@ class Chatbot:
     def ask(self, question: str, last_topic: str | None = None) -> Reply:
         """Reply to a question that a student typed. The last topic is what the reply before was about."""
         rule = match_rule(question)
-        if rule == "crisis":
-            return self.urgent_help()
+        if rule in URGENT:
+            return self.urgent_help(rule)
         if rule == "person":
             counselling = TOPIC_BY_ID["counselling"]
             return Reply("person", *PERSON, suggestions=(counselling,), contacts=self.contacts["staff"])
@@ -114,15 +122,16 @@ class Chatbot:
         if fits_any_topic(question):
             return together
         if points_back(question) and _outside(alone) < SURELY_OUTSIDE:
-            # Both count the same, so "And when does the library open?" can still lead to another topic.
+            # Both count for the order, so "And when does the library open?" can still lead to another topic.
+            # For the confidence the surer one counts, because "And at night?" says little on its own.
             confidence = {guess.name: guess.confidence for guess in together}
-            both = [Guess(guess.name, (guess.confidence + confidence[guess.name]) / 2) for guess in alone]
-            return sorted(both, key=lambda guess: guess.confidence, reverse=True)
+            best_first = sorted(alone, key=lambda guess: guess.confidence + confidence[guess.name], reverse=True)
+            return [Guess(guess.name, max(guess.confidence, confidence[guess.name])) for guess in best_first]
         return alone
 
-    def urgent_help(self) -> Reply:
-        """The numbers for someone in a crisis. The chat page also has them ready behind a button."""
-        return Reply("crisis", *CRISIS, contacts=self.contacts["crisis"])
+    def urgent_help(self, kind: str) -> Reply:
+        """The numbers for a crisis or an emergency. The chat page has them ready before anyone asks."""
+        return Reply(kind, *URGENT[kind], contacts=self.contacts[kind])
 
     def answer(self, topic_id: str, confidence: float | None = None, question: str = "") -> Reply:
         """Reply with what we know about one topic.

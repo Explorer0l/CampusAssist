@@ -707,7 +707,7 @@ button {
   display: none;
 }
 
-.exchange[data-kind="crisis"] {
+.exchange:has(.urgent) {
   --scene: url("pictures/tree.svg");
   --scene-height: 206px;
 }
@@ -1158,6 +1158,17 @@ button {
   --size: 18;
 }
 
+/* In an emergency the number has to come first. This card has a band in the red of our roof and no picture. */
+
+[data-kind="emergency"] .urgent {
+  padding-top: 30px;
+  background: linear-gradient(#e0563a 0 0) top / 100% 8px no-repeat #fff;
+}
+
+[data-kind="emergency"] .urgent::before {
+  display: none;
+}
+
 /* The first number is the one to call when someone is in danger. */
 
 .urgent li:first-child {
@@ -1534,7 +1545,7 @@ button {
     padding-top: 12px;
   }
 
-  .exchange[data-kind="crisis"] {
+  .exchange:has(.urgent) {
     --scene: url("pictures/tree-phone.svg");
     --scene-height: 120px;
   }

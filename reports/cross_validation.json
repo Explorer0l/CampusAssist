@@ -4,29 +4,29 @@
   "off_topic_questions_for_threshold": 30,
   "models": {
     "Logistic regression": {
-      "accuracy": 0.918,
-      "accuracy_spread": 0.01,
-      "macro_f1": 0.919,
-      "macro_f1_spread": 0.01
+      "accuracy": 0.94,
+      "accuracy_spread": 0.009,
+      "macro_f1": 0.94,
+      "macro_f1_spread": 0.009
     },
     "Neural network": {
-      "accuracy": 0.92,
-      "accuracy_spread": 0.013,
-      "macro_f1": 0.92,
-      "macro_f1_spread": 0.013
+      "accuracy": 0.941,
+      "accuracy_spread": 0.004,
+      "macro_f1": 0.942,
+      "macro_f1_spread": 0.003
     }
   },
   "better_model": "Neural network",
-  "threshold": 0.45,
-  "answered_correctly_at_threshold": 0.889,
-  "answered_wrongly_at_threshold": 0.057,
-  "off_topic_turned_away_at_threshold": 0.867,
+  "threshold": 0.55,
+  "answered_correctly_at_threshold": 0.908,
+  "answered_wrongly_at_threshold": 0.037,
+  "off_topic_turned_away_at_threshold": 0.96,
   "facts": {
     "facts": 172,
-    "correct_if_topic_is_correct": 0.787,
-    "in_best_5_if_topic_is_correct": 0.985,
-    "threshold": 0.5,
-    "topic_questions_with_a_direct_answer": 0.661,
-    "correct_direct_answers": 0.853
+    "correct_if_topic_is_correct": 0.848,
+    "in_best_5_if_topic_is_correct": 0.988,
+    "threshold": 0.37,
+    "topic_questions_with_a_direct_answer": 0.791,
+    "correct_direct_answers": 0.854
   }
 }

@@ -3,7 +3,7 @@
     python train.py            train on data/practice_questions.csv and write to reports/
     python train.py --sample   train on the sample questions, to try the chatbot before ours are ready
 
-The model for the meaning of a text, all-MiniLM-L6-v2, is ready-made and stays as it is. What we train
+The model for the meaning of a text, bge-large-en-v1.5, is ready-made and stays as it is. What we train
 here uses its numbers to choose first the topic of a question and then the fact that answers it.
 """
 
@@ -27,6 +27,7 @@ from campusassist.answers import Answer, load_answers
 from campusassist.chatbot import FACT_COUNT
 from campusassist.classifier import MODELS, Classifier, ModelError, fact_model
 from campusassist.csvfiles import DataError
+from campusassist.meaning import embed
 from campusassist.questions import fingerprint, near_copies, read_questions, split_off_topic, unknown_facts
 from campusassist.topics import OFF_TOPIC, OTHER, TOPICS
 
@@ -187,6 +188,8 @@ def train(table: pd.DataFrame, answers: dict[str, Answer], is_sample: bool, repo
             f"WARNING: {len(copies)} groups of questions are almost the same, so these scores are too good. "
             "To see them, run: python check_data.py"
         )
+    print("The ready-made model reads them first. This takes a moment.", flush=True)
+    embed(table["question"])  # all at once, and then the numbers are in memory for every step below
 
     print(f"\n{FOLDS.n_splits}-fold cross-validation    accuracy         macro-F1")
     results, scores = {}, {}
