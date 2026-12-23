@@ -1,349 +1,1729 @@
-/* The page looks like the direction boards on campus: the topic of a reply lights up on the board.
-   Bahnschrift (Windows) and DIN Alternate (macOS) are the typeface of road signs. Both come with
-   the computer, so the page works without an internet connection. */
+/* The page shows our campus: white cards stand on a lawn in front of the hills. The arms of a yellow
+   signpost are for talking to the chatbot. Dark buttons lead to official pages and to staff. */
+
+/* The font comes from our own server, so it works without the internet. Its licence, OFL.txt, has to
+   stay beside it. */
+
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("fonts/sofia-sans.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
 
 :root {
-  --board: #0b474d;
-  --board-text: #dcebeb;
-  --board-quiet: #9cc3c4;
-  --light: #ffc23c;
-  --ink: #17282b;
-  --quiet: #52656a;
-  --link: #0b5f66;
-  --page: #eaf0f0;
-  --mine: #cfe2e2;
-  --line: #cbd8d8;
-  --sign: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Segoe UI", sans-serif;
+  --ink: #15262a;
+  --quiet: #4f6268;
+  --yellow: #ffc23c;
+  --sky: #e5f1f4;
+  --deep-sky: #cfe6ec;
+  --mist: #f1f6f7;
+  --lawn: #cfe6c8;
+  --pole: #35616c;
+
+  --header: 80px; /* height of the bar at the top */
+  --dock: 96px; /* height of the bar with the question field at the bottom */
+  --edge: max(clamp(20px, 4vw, 40px), 50% - 560px); /* space beside the content, which is up to 1120px wide */
+  --pad: 32px; /* space inside a card */
   color-scheme: light;
 }
+
+/* Each group of topics has its own colour and landmark. The names are the ones in topics.py. */
+
+[data-group="Studies"] {
+  --line: #e0563a;
+  --tile: #fbe6df;
+  --deep: #a33a20;
+  --landmark: url("pictures/studies.svg");
+}
+
+[data-group="Money and status"] {
+  --line: #3f6ea8;
+  --tile: #e1eaf6;
+  --deep: #2d538c;
+  --landmark: url("pictures/money.svg");
+}
+
+[data-group="Campus services"] {
+  --line: #2e7f8a;
+  --tile: #daeef1;
+  --deep: #17606d;
+  --landmark: url("pictures/campus.svg");
+}
+
+[data-group="Health and wellbeing"] {
+  --line: #4f9e79;
+  --tile: #dff0e3;
+  --deep: #28683f;
+  --landmark: url("pictures/wellbeing.svg");
+}
+
+/* Basics */
 
 * {
   box-sizing: border-box;
   margin: 0;
 }
 
+[hidden],
+[data-view="start"] :is(.chat, .dock),
+[data-view="chat"] .start,
+.topic-card > :empty {
+  display: none !important;
+}
+
 body {
-  display: grid;
-  grid-template-columns: 17.5rem minmax(0, 1fr);
-  height: 100dvh;
-  background: var(--page);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--sky);
   color: var(--ink);
-  font: 1rem/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+  font: 1.0625rem/1.53 "Sofia Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+small {
+  font-size: 0.9375rem;
+  line-height: 1.333;
+  text-wrap: balance;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
 button,
-textarea {
-  font: inherit;
+input {
+  padding: 0;
+  border: 0;
+  background: none;
   color: inherit;
+  font: inherit;
 }
 
 button {
   cursor: pointer;
 }
 
-a {
-  color: var(--link);
-}
-
 :focus-visible {
-  outline: 3px solid var(--light);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--ink);
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
-/* The board */
-
-.board {
-  overflow-y: auto;
-  padding: 1.25rem 0.75rem;
-  background: var(--board);
-  color: var(--board-text);
-  font-family: var(--sign);
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-.board-top {
-  display: flex;
+/* A line icon. --size is its width and --stroke the width of its lines, both in pixels. */
+
+.icon {
+  --size: 20;
+  --stroke: 2;
+  flex: none;
+  width: calc(var(--size) * 1px);
+  height: calc(var(--size) * 1px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--stroke) * 24 / var(--size));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The coloured square behind the icon of a topic */
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--tile);
+  color: var(--deep);
+}
+
+.tile .icon {
+  --size: 22;
+  --stroke: 1.8;
+}
+
+.button {
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0 0.75rem;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.board h1 {
-  color: #fff;
-  font-size: 1.6rem;
-  font-weight: 600;
-  line-height: 1.1;
+.button .icon {
+  --stroke: 2.2;
 }
 
-.board-toggle {
-  display: none;
-}
-
-.topics h2 {
-  margin: 1rem 0 0.15rem;
-  padding: 0 0.75rem;
-  color: var(--board-quiet);
-  font-size: 0.9rem;
-  font-weight: 400;
-}
-
-.topics ul {
-  padding: 0;
-  list-style: none;
-}
-
-.topics button {
+.soft {
   width: 100%;
-  padding: 0.22rem 0.75rem;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  font-size: 1.05rem;
-  text-align: left;
-  transition: background-color 0.25s, color 0.25s;
+  background: var(--mist);
 }
 
-.topics button:hover {
-  background: rgb(255 255 255 / 0.1);
+.dark {
+  gap: 12px;
+  min-height: 52px;
+  background: var(--ink);
+  color: #fff;
 }
 
-.topics button.likely {
-  box-shadow: inset 0 0 0 2px var(--light);
+.dark .icon {
+  color: var(--yellow);
 }
 
-.topics button.chosen {
-  background: var(--light);
-  color: var(--ink);
-}
+/* An arm of the signpost: the question field, a likely topic, and the topic you are at.
+   --arm is its height. The width of its pointed end follows from that. */
 
-/* The conversation */
-
-.chat {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.messages {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  overflow-y: auto;
-  padding: 1.5rem max(1.25rem, (100% - 44rem) / 2);
+.arm,
+.topic[aria-current] {
+  --arm: 64px;
+  --tip: calc(var(--arm) * 0.42);
+  min-height: var(--arm);
+  padding-right: var(--tip);
+  border-radius: 16px 0 0 16px;
+  background:
+    url("pictures/tip.svg") right / var(--tip) 100% no-repeat,
+    linear-gradient(var(--yellow) 0 0) left / calc(100% - var(--tip) + 1px) 100% no-repeat;
 }
 
 .question {
-  align-self: flex-end;
-  max-width: 85%;
-  padding: 0.6rem 0.9rem;
-  border-radius: 8px;
-  background: var(--mine);
-  overflow-wrap: anywhere;
-  scroll-margin-top: 1.5rem;
-  white-space: pre-line;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px calc(var(--tip) + 1px) 8px 8px;
 }
 
-.reply {
+.question input {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--arm) - 16px);
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.question input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.question input:focus-visible {
+  outline-width: 2px;
+  outline-offset: -2px;
+}
+
+.question button {
+  flex: none;
   display: grid;
-  gap: 0.9rem;
-  max-width: 38rem;
-  padding: 1rem 1.15rem;
-  border-radius: 8px;
+  place-items: center;
+  width: calc(var(--arm) - 16px);
+  height: calc(var(--arm) - 16px);
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.question button .icon {
+  --size: 26;
+  --stroke: 2.6;
+}
+
+.privacy {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  line-height: 1.333;
+}
+
+/* The bar at the top. It stays in view during a conversation and above the open topic list. */
+
+.header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--header);
+  padding-inline: var(--edge);
+}
+
+[data-view="chat"] .header,
+.header:has([aria-expanded="true"]) {
+  position: sticky;
+  top: 0;
+  background: var(--sky);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-right: auto;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.brand img {
+  margin-left: -2px;
+}
+
+.pill,
+.toggle span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pill {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.toggle {
+  width: 112px;
+}
+
+.toggle[aria-expanded="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.toggle[aria-expanded="false"] span:last-child,
+.toggle[aria-expanded="true"] span:first-child {
+  display: none;
+}
+
+/* Hills and a strip of lawn */
+
+.landscape,
+.chat {
+  --hills: 174px;
+  --ground: 14px;
+  background:
+    linear-gradient(var(--lawn) 0 0) bottom / 100% var(--ground) no-repeat,
+    url("pictures/hills.svg") 0 calc(100% - var(--ground)) / 100% var(--hills) no-repeat,
+    var(--sky);
+}
+
+/* The landmark of a group. The picture is a little wider than its box: palms and the lake reach out. */
+
+.landmark {
+  position: relative;
+  aspect-ratio: 262 / 244;
+}
+
+.landmark::before {
+  content: "";
+  position: absolute;
+  inset: 0 -65% 0 -5.34%;
+  background: var(--landmark) left / auto 100% no-repeat;
+}
+
+/* The start page and the open topic list are built in the same way:
+   landmarks stand on the lawn, and each has its topics below. */
+
+.start,
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   background: #fff;
 }
 
-.reply h3 {
-  margin: -1rem -1.15rem 0;
-  padding: 0.45rem 1.15rem;
-  border-left: 0.6rem solid var(--light);
-  border-radius: 8px 8px 0 0;
-  background: var(--board);
-  color: #fff;
-  font: 600 1.2rem/1.4 var(--sign);
+.start {
+  --spare: max(0px, 100dvh - 900px); /* a tall window gives more sky */
+  position: relative;
+  flex: 1;
+  grid-template-rows: auto auto auto 1fr;
+  overflow-x: clip;
 }
 
-.facts {
-  display: grid;
-  gap: 0.4rem;
-  padding-left: 1.1rem;
+.start > *,
+.panel > * {
+  grid-column: 1;
 }
 
-.reply dl {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 0.25rem 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-  overflow-wrap: anywhere;
+.start .landscape {
+  grid-row: 1 / 4;
 }
 
-.reply dt {
+.start form {
+  grid-row: 1;
+  max-width: 640px;
+  margin-inline: var(--edge);
+  padding-top: calc(8px + var(--spare) * 0.3);
+}
+
+.start h1 {
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.036;
+}
+
+.promise {
+  margin: 10px 0 18px;
   color: var(--quiet);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
-.suggestions {
+.start .question {
+  --arm: 76px;
+}
+
+.start .question input {
+  font-size: 1.25rem;
+}
+
+.start .privacy {
+  margin-top: 10px;
+}
+
+.start > h2 {
+  z-index: 1;
+  grid-row: 2;
+  margin: calc(18px + var(--spare) * 0.25) var(--edge) 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.skyline,
+.directory {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.start .skyline {
+  grid-row: 3;
+  margin: -64px var(--edge) 0;
+}
+
+.start::after {
+  content: "";
+  position: absolute;
+  grid-row: 1 / 4;
+  right: var(--edge);
+  bottom: 0;
+  width: 380px;
+  height: 520px;
+  background: url("pictures/kite.svg");
+  pointer-events: none;
+}
+
+.directory {
+  align-content: start;
+  padding: 0 var(--edge) 24px;
+}
+
+.start .directory {
+  grid-row: 4;
+}
+
+.directory section {
+  padding-top: 12px;
+  border-top: 6px solid var(--line);
+}
+
+.directory h3 {
+  margin-bottom: 6px;
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  text-wrap: balance;
+}
+
+.topic[aria-current] {
+  --arm: 46px;
+  border-radius: 10px 0 0 10px;
+  font-weight: 700;
+}
+
+.topic[aria-current] .tile {
+  background: none;
+}
+
+.topic[aria-current] .name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topic[aria-current] .name::after {
+  content: "you are here";
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.urgent-link button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 8px;
+  padding: 10px 14px 10px 6px;
+  border-radius: 12px;
+  background: #dff0e3;
+  text-align: left;
+}
+
+.urgent-link span {
+  flex: 1;
+  line-height: 1.25;
+}
+
+.urgent-link :is(strong, small) {
+  display: block;
+}
+
+.urgent-link .icon {
+  --stroke: 2.2;
+}
+
+.urgent-link .icon:first-child {
+  --size: 22;
+  --stroke: 1.8;
+  box-sizing: content-box;
+  padding-inline: 7px;
+  color: #28683f;
+}
+
+/* The topic list that opens from the header */
+
+.overlay {
+  position: fixed;
+  inset: var(--header) 0 0;
+  z-index: 4;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 16px 32px;
+  background: rgb(21 38 42 / 0.55);
+}
+
+.panel {
+  --edge: 24px;
+  max-width: 1168px;
+  margin-inline: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgb(21 38 42 / 0.28);
+}
+
+.panel .landscape {
+  --sky: var(--deep-sky);
+  --hills: 98px;
+  --ground: 9px;
+  grid-row: 1 / 3;
+}
+
+.panel h2 {
+  grid-row: 1;
+  padding: 20px var(--edge) 0;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2143;
+}
+
+.panel .skyline {
+  grid-row: 2;
+  padding-inline: var(--edge);
+}
+
+.panel .landmark {
+  width: 62%;
+}
+
+.panel .directory {
+  padding-bottom: 20px;
+}
+
+.panel-foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 8px var(--edge);
+  background: var(--mist);
 }
 
-.suggestions button {
-  padding: 0.4rem 0.9rem;
-  border: 2px solid var(--board);
-  border-radius: 4px;
-  background: none;
-  font: 1.05rem/1.4 var(--sign);
-}
-
-.suggestions button:hover {
-  background: var(--board);
-  color: #fff;
-}
-
-.contacts {
-  display: grid;
-  gap: 0.9rem;
+.panel-foot .button {
+  min-height: 44px;
   padding: 0;
-  list-style: none;
 }
 
-.contacts li {
+/* The conversation. The newest question fills the window, the older ones are above it. */
+
+.chat {
+  --hills: 215px;
+  position: relative;
+  flex: 1;
+  padding-inline: var(--edge);
+}
+
+/* Rows: what the student said, the reply, the arms of a signpost, the side column on a phone, the ground */
+
+.exchange {
+  --scene: url("pictures/signpost.svg"); /* who stands on the lawn below the reply */
+  --scene-height: 186px;
   display: grid;
-  justify-items: start;
+  grid-template: repeat(4, auto) 1fr / minmax(0, 736fr) minmax(0, 352fr);
+  column-gap: 32px;
+  padding-top: 16px;
+  scroll-margin-top: var(--header);
+}
+
+.exchange:last-child {
+  min-height: calc(100dvh - var(--header) - var(--dock));
+}
+
+.exchange > * {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.exchange > .said {
+  grid-row: 1;
+  justify-self: end;
+  max-width: 85%;
+  margin-bottom: 16px;
+  padding: 11px 18px;
+  border-radius: 18px 18px 5px 18px;
+  background: var(--ink);
+  color: #fff;
   overflow-wrap: anywhere;
-}
-
-.phone {
-  font: 600 1.35rem/1.4 var(--sign);
-}
-
-.contacts span {
-  color: var(--quiet);
-}
-
-.reply-crisis {
-  border: 3px solid var(--board);
-  font-size: 1.05rem;
-}
-
-.draft {
-  padding: 0.4rem 0.7rem;
-  border-radius: 4px;
-  background: var(--light);
+  text-wrap: wrap;
 }
 
 .waiting {
   color: var(--quiet);
 }
 
-.error {
-  max-width: 38rem;
-  padding: 0.6rem 0.9rem;
-  border: 2px solid #a63a22;
-  border-radius: 8px;
+.exchange > .card {
+  align-self: start;
+  margin-bottom: 38px;
+}
+
+.exchange > .side {
+  grid-column: 2;
+  grid-row: 2 / 6;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.exchange:not(:last-child) .other-topics {
+  display: none;
+}
+
+.exchange[data-kind="crisis"] {
+  --scene: url("pictures/tree.svg");
+  --scene-height: 206px;
+}
+
+.exchange:has(.signs) {
+  --scene: url("pictures/student.svg");
+  --scene-height: 176px;
+}
+
+/* Only the newest reply has a scene. It is in the side column, or on the left if the Helpdesk is there. */
+
+.exchange:last-child:has(.staff)::after,
+.exchange:last-child[data-kind]:not(:has(.staff)) .side::after {
+  content: "";
+  flex: none;
+  height: var(--scene-height);
+  margin-top: auto;
+  background: var(--scene) center bottom / contain no-repeat;
+}
+
+.exchange::after {
+  grid-column: 1;
+  grid-row: 5;
+  align-self: end;
+}
+
+/* If there is room beside the content, a palm stands at each edge. */
+
+@media (min-width: 1280px) {
+  .chat::before,
+  .chat::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 190px;
+    background: url("pictures/palm-left.svg");
+  }
+
+  .chat::after {
+    right: 0;
+    left: auto;
+    background-image: url("pictures/palm-right.svg");
+  }
+}
+
+/* The likely topics are the arms of a signpost that stands on the lawn. */
+
+.exchange > .signs {
+  position: relative;
+  grid-row: 3;
+  display: grid;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.exchange:has(.signs)::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 3 / 6;
+  width: 21px;
+  margin: -26px 0 6px 21px;
+  background:
+    radial-gradient(circle at 50% 10.5px, var(--pole) 10.2px, transparent 10.8px),
+    linear-gradient(var(--pole) 0 0) bottom / 13px calc(100% - 10px) no-repeat;
+}
+
+.exchange:last-child:has(.signs)::after {
+  margin-top: 16px;
+  background-position: left bottom;
+}
+
+.sign {
+  --arm: 76px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 8px calc(var(--tip) + 7px) 8px 64px;
+  border-radius: 12px 0 0 12px;
+  text-align: left;
+}
+
+/* the bolts */
+.sign::before,
+.sign::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 28px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8a6a1f;
+}
+
+.sign::after {
+  top: auto;
+  bottom: 13px;
+}
+
+.sign .tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
   background: #fff;
 }
 
-/* The question box */
+.sign .tile .icon {
+  --size: 30;
+  --stroke: 2.4;
+}
 
-.ask {
-  padding: 0.9rem max(1.25rem, (100% - 44rem) / 2) 1rem;
-  border-top: 1px solid var(--line);
+.sign .name {
+  flex: 1;
+}
+
+.sign :is(strong, small) {
+  display: block;
+}
+
+.sign strong {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.sign > .icon {
+  --size: 28;
+  --stroke: 2.6;
+}
+
+/* Cards */
+
+.card {
+  border-radius: 20px;
   background: #fff;
+  overflow: hidden;
 }
 
-.ask label {
-  font: 1rem/1.4 var(--sign);
+.card h2 {
+  font-size: 2.25rem;
 }
 
-.ask-row {
+.message-card {
+  padding: 24px var(--pad);
+}
+
+.message-card p {
+  margin-top: 8px;
+  color: var(--quiet);
+  text-wrap: balance;
+}
+
+.message-card .button {
+  width: auto;
+  margin-top: 16px;
+}
+
+/* A topic with its answer */
+
+.topic-card {
+  padding-bottom: 24px;
+}
+
+.topic-card > * {
+  margin-inline: var(--pad);
+}
+
+.topic-card .banner {
+  position: relative;
+  height: 150px;
+  margin: 0;
+  padding: 22px var(--pad);
+  overflow: hidden;
+  border-bottom: 6px solid var(--line);
+  background:
+    linear-gradient(var(--lawn) 0 0) bottom / 100% 8px no-repeat,
+    url("pictures/cloud.svg") right 233px top 24px / 58px 29px no-repeat,
+    url("pictures/hills-card.svg") 0 calc(100% - 8px) / 100% 89px no-repeat,
+    var(--deep-sky);
+  color: var(--deep);
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.banner .landmark {
+  position: absolute;
+  right: var(--pad);
+  bottom: 0;
+  width: 153px;
+}
+
+.topic-name {
+  position: relative;
   display: flex;
   align-items: flex-end;
-  gap: 0.6rem;
-  margin: 0.25rem 0 0.4rem;
+  gap: 16px;
+  margin-top: -30px;
 }
 
-.ask textarea {
-  flex: 1;
-  field-sizing: content;
+.topic-name .tile {
+  box-sizing: content-box;
+  width: 72px;
+  height: 72px;
+  margin: -4px 0 0 -4px;
+  border: 4px solid #fff;
+  border-radius: 18px;
+}
+
+.topic-name .tile .icon {
+  --size: 40;
+  --stroke: 2.4;
+}
+
+.topic-name h2 {
+  line-height: 1.2222;
+}
+
+.topic-card .text {
+  margin-top: 16px;
+}
+
+.facts {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.facts li {
+  position: relative;
+  padding-left: 22px;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.facts li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.draft {
+  margin-top: 20px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff0cc;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.official {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+
+.official .icon {
+  --stroke: 2.4;
+}
+
+.checked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
-  min-height: 2.9rem;
-  max-height: 9rem;
-  padding: 0.6rem 0.8rem;
-  border: 2px solid var(--board);
-  border-radius: 6px;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.checked .icon {
+  --size: 14;
+  box-sizing: content-box;
+  padding: 4px;
+  border-radius: 50%;
+  background: #dff0e3;
+  color: #28683f;
+}
+
+.topic-card .contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 24px 0 -24px;
+  padding: 6px var(--pad);
+  background: var(--mist);
+}
+
+.contacts a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  line-height: 1.41;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contacts .icon {
+  color: var(--deep);
+}
+
+/* The cards in the side column */
+
+.side {
+  --pad: 24px;
+}
+
+.other-topics {
+  padding: var(--pad);
+}
+
+.other-topics h3 {
+  margin-bottom: 8px;
+}
+
+.other-topics .button {
+  margin-top: 12px;
+}
+
+.staff {
+  position: relative;
+  padding: 20px var(--pad) var(--pad);
+}
+
+.staff:first-child::before {
+  content: "";
+  display: block;
+  aspect-ratio: 352 / 148;
+  margin: -20px calc(var(--pad) * -1) 20px;
+  background: url("pictures/helpdesk.svg") bottom / cover no-repeat;
+}
+
+.staff p {
+  margin: 2px 0 16px;
+  color: var(--quiet);
+  text-wrap: balance;
+}
+
+.staff .button {
+  width: 100%;
+}
+
+.staff .button + .button {
+  margin-top: 8px;
+}
+
+.centre {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  padding: var(--pad);
+}
+
+.centre .tile {
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+
+.centre .tile .icon {
+  --size: 30;
+  --stroke: 2.4;
+}
+
+.centre p {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+  line-height: 1.333;
+}
+
+.centre .button {
+  grid-column: 1 / 3;
+  margin-top: 16px;
+}
+
+/* Urgent help */
+
+.urgent {
+  padding: 0 var(--pad) 24px;
+}
+
+.urgent::before {
+  content: "";
+  display: block;
+  height: 148px;
+  margin: 0 calc(var(--pad) * -1) 20px;
+  background: url("pictures/lake.svg") center / cover no-repeat;
+}
+
+.urgent > p {
+  max-width: 36em;
+  margin: 8px 0 16px;
+}
+
+.urgent ul {
+  display: grid;
+  gap: 8px;
+}
+
+.urgent li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 10px 10px 20px;
+  border-radius: 14px;
+  background: var(--mist);
+}
+
+.urgent li p {
+  flex: 1 1 200px;
+  line-height: 1.3;
+}
+
+.urgent li :is(strong, small) {
+  display: block;
+}
+
+.urgent small {
+  color: var(--quiet);
+}
+
+.urgent small a {
+  color: var(--ink);
+}
+
+.urgent .number {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 164px;
+  min-height: 48px;
+  border-radius: 10px;
   background: #fff;
-  resize: none;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.ask textarea::placeholder {
-  color: var(--quiet);
+.number .icon {
+  --size: 18;
 }
 
-.ask button {
-  height: 2.9rem;
-  padding: 0 1.4rem;
-  border: 0;
-  border-radius: 6px;
-  background: var(--board);
+/* The first number is the one to call when someone is in danger. */
+
+.urgent li:first-child {
+  background: var(--ink);
   color: #fff;
-  font: 600 1.1rem var(--sign);
 }
 
-.ask button:hover {
-  background: #093a3f;
+.urgent li:first-child small {
+  color: #c9d6d9;
 }
 
-#privacy {
-  color: var(--quiet);
-  font-size: 0.85rem;
+.urgent li:first-child a:focus-visible {
+  outline-color: var(--yellow);
 }
 
-/* Phones: the board becomes a bar at the top */
+/* The question field below a conversation */
 
-@media (max-width: 760px) {
-  body {
-    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 736fr) minmax(0, 352fr);
+  align-items: center;
+  gap: 32px;
+  padding: 16px var(--edge);
+  background: #fff;
+}
+
+.dock .privacy {
+  line-height: 1.4;
+}
+
+/* The pointer over a control */
+
+@media (hover: hover) {
+  .topic:not([aria-current]):hover {
+    background: var(--mist);
+    box-shadow: -6px 0 0 var(--mist), 6px 0 0 var(--mist);
   }
 
-  .board {
-    max-height: 100dvh;
-    padding: 0.6rem 0.5rem;
+  :is(.pill, .soft):hover {
+    background: #d3e6eb;
   }
 
-  .board-top {
-    padding: 0 0.5rem;
+  .urgent-link button:hover {
+    background: #cbe5d2;
   }
 
-  .board h1 {
-    flex: 1;
-    font-size: 1.35rem;
+  :is(.dark, .question button, .toggle[aria-expanded="true"]):hover {
+    background: #2f4a55;
   }
 
-  .board-toggle {
-    display: block;
-    padding: 0.35rem 0.9rem;
-    border: 2px solid var(--board-quiet);
-    border-radius: 4px;
-    background: none;
+  .urgent .number:hover {
+    background: #d3e6eb;
   }
 
-  .topics {
+  :is(.sign, .topic[aria-current]):hover {
+    filter: brightness(0.94);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button) {
+    transition: background-color 0.18s, box-shadow 0.18s, filter 0.18s, transform 0.18s;
+  }
+
+  .sign:hover {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Small windows and tablets: one column */
+
+@media (max-width: 1180px) {
+  .start .skyline {
+    margin-top: -40px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .start::after {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  :root {
+    --dock: 123px;
+  }
+
+  .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chat,
+  .dock {
+    --edge: max(clamp(20px, 4vw, 40px), 50% - 368px);
+  }
+
+  .exchange,
+  .dock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exchange > .card {
+    margin-bottom: 16px;
+  }
+
+  .exchange > .side {
+    position: relative;
+    grid-column: 1;
+    grid-row: 4 / 6;
+    gap: 16px;
+  }
+
+  .staff:first-child::before {
+    aspect-ratio: auto;
+    height: 148px;
+    background-color: var(--deep-sky);
+    background-size: contain;
+  }
+
+  .exchange > .signs {
+    margin-top: 24px;
+  }
+
+  .exchange:has(.signs)::before {
+    margin-top: -4px;
+  }
+
+  .exchange:has(.staff) > .side {
+    grid-row: 4;
+    margin-bottom: 16px;
+  }
+
+  .exchange:has(.signs) > .side {
+    margin-top: 30px;
+  }
+
+  /* Someone who asks for a person sees the Helpdesk before the signpost. */
+
+  .exchange[data-kind="person"] > .side {
+    grid-row: 3;
+    margin-top: 0;
+  }
+
+  .exchange[data-kind="person"] > .signs {
+    grid-row: 4;
+  }
+
+  .exchange[data-kind="person"]::before {
+    grid-row: 4 / 6;
+  }
+
+  .dock {
+    gap: 8px;
+    padding-block: 16px 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dock .privacy span {
+    display: none;
+  }
+}
+
+/* Phones */
+
+@media (max-width: 640px) {
+  :root {
+    --header: 64px;
+    --dock: 114px;
+    --pad: 20px;
+  }
+
+  .header {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: clamp(1rem, 10vw - 19px, 1.25rem);
+  }
+
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pill {
+    padding: 0;
+  }
+
+  .toggle {
+    width: 100px;
+  }
+
+  .toggle span {
+    gap: 8px;
+  }
+
+  .call.pill {
+    width: 44px;
+  }
+
+  .call.pill span {
     display: none;
   }
 
-  .topics.open {
+  /* All landmarks stand side by side, and the list starts below them. */
+
+  .landscape {
+    --hills: 113px;
+    --ground: 12px;
+  }
+
+  .start .landscape {
+    grid-row: 1 / 3;
+  }
+
+  .start form {
+    padding-top: 16px;
+  }
+
+  .start h1 {
+    line-height: 1.0556;
+  }
+
+  .promise {
+    font-size: 1.0625rem;
+  }
+
+  .start .question {
+    --arm: 64px;
+  }
+
+  .start .question input,
+  .dock input {
+    font-size: 1.0625rem;
+  }
+
+  .skyline {
+    aspect-ratio: 390 / 146;
+    background: url("pictures/skyline.svg") bottom / 100% auto no-repeat;
+  }
+
+  .skyline .landmark {
+    display: none;
+  }
+
+  .start .skyline {
+    grid-row: 2;
+    margin: 18px 0 0;
+  }
+
+  .start > h2 {
+    grid-row: 3;
+    margin-top: 20px;
+  }
+
+  .directory {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px var(--edge) 28px;
+  }
+
+  .directory section {
+    padding-top: 10px;
+  }
+
+  .directory h3 {
+    margin-bottom: 4px;
+  }
+
+  .directory ul {
+    display: grid;
+    grid-template-columns: minmax(175px, 1fr) minmax(0, 1fr); /* "Accommodation" needs 175px */
+    gap: 2px 8px;
+  }
+
+  .directory .topic {
+    --arm: 52px;
+    gap: 10px;
+    min-height: 52px;
+  }
+
+  .directory .topic[aria-current] .name {
     display: block;
   }
 
-  .topics button {
-    padding-block: 0.5rem;
+  .directory .topic[aria-current] .name::after {
+    display: block;
+  }
+
+  .directory .urgent-link {
+    grid-column: 1 / 3;
+  }
+
+  .urgent-link button {
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  /* The open list fills the window. */
+
+  .overlay {
+    padding: 0;
+  }
+
+  .panel {
+    --edge: 20px;
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .panel .landscape {
+    --sky: #e5f1f4;
+    --hills: 103px;
+    --ground: 12px;
+  }
+
+  .panel h2 {
+    padding-top: 12px;
+    line-height: 1.2857;
+  }
+
+  .panel .skyline {
+    margin-top: 6px;
+  }
+
+  .panel .directory {
+    padding-bottom: 24px;
+  }
+
+  .panel-foot {
+    display: block;
+    padding: 16px 20px 20px;
+  }
+
+  .panel-foot span {
+    display: block;
+  }
+
+  .panel-foot .button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .panel-foot .icon {
+    color: var(--yellow);
+  }
+
+  /* The conversation */
+
+  .chat {
+    --hills: 154px;
+  }
+
+  .exchange {
+    --scene: url("pictures/signpost-phone.svg");
+    --scene-height: 156px;
+    padding-top: 12px;
+  }
+
+  .exchange[data-kind="crisis"] {
+    --scene: url("pictures/tree-phone.svg");
+    --scene-height: 120px;
+  }
+
+  .exchange:has(.signs) {
+    --scene: url("pictures/student-phone.svg");
+    --scene-height: 132px;
+  }
+
+  .side {
+    --pad: 20px;
+  }
+
+  .card h2 {
+    font-size: 1.75rem;
+  }
+
+  .message-card {
+    padding-block: 20px;
+  }
+
+  .message-card .button {
+    width: 100%;
+  }
+
+  .topic-card .banner {
+    height: 118px;
+    padding-block: 10px;
+    background:
+      linear-gradient(var(--lawn) 0 0) bottom / 100% 8px no-repeat,
+      url("pictures/hills-card.svg") 0 calc(100% - 8px) / 100% 69px no-repeat,
+      var(--deep-sky);
+  }
+
+  .banner .landmark {
+    width: 118px;
+  }
+
+  .topic-card {
+    padding-bottom: 20px;
+  }
+
+  .topic-name {
+    margin-top: -26px;
+  }
+
+  .topic-name .tile {
+    width: 64px;
+    height: 64px;
+  }
+
+  .topic-name .tile .icon {
+    --size: 36;
+  }
+
+  .topic-name h2 {
+    line-height: 1.2857;
+  }
+
+  .official .button {
+    width: 100%;
+  }
+
+  .topic-card .contacts {
+    display: block;
+    margin: 20px 0 -20px;
+    padding-block: 8px;
+  }
+
+  /* The signpost */
+
+  .exchange > .signs {
+    margin-top: 18px;
+  }
+
+  .exchange:has(.signs)::before {
+    width: 19px;
+    margin: -4px 0 6px 11px;
+    background:
+      radial-gradient(circle at 50% 9.5px, var(--pole) 9.2px, transparent 9.8px),
+      linear-gradient(var(--pole) 0 0) bottom / 11px calc(100% - 10px) no-repeat;
+  }
+
+  .sign {
+    --arm: 68px;
+    gap: 12px;
+    padding: 8px calc(var(--tip) + 3px) 8px 40px;
+  }
+
+  .sign::before,
+  .sign::after {
+    left: 17px;
+  }
+
+  .sign .tile {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sign .tile .icon {
+    --size: 26;
+    --stroke: 1.8;
+  }
+
+  .sign strong {
+    font-size: 1.25rem;
+  }
+
+  .sign > .icon {
+    --size: 24;
+  }
+
+  /* Urgent help */
+
+  .urgent {
+    padding-bottom: 20px;
+  }
+
+  .urgent::before {
+    height: auto;
+    aspect-ratio: 350 / 132;
+    background-image: url("pictures/lake-phone.svg");
+  }
+
+  .urgent > p {
+    text-wrap: balance;
+  }
+
+  .urgent li {
+    display: block;
+    padding: 14px 10px 10px;
+  }
+
+  .urgent li p {
+    padding: 0 6px;
+  }
+
+  .urgent .number {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .dock {
+    padding: 12px var(--edge) 14px;
+  }
+
+  .dock .question {
+    --arm: 60px;
+  }
+
+  .dock .privacy {
+    line-height: 1.333;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
+/* Small phones */
+
+@media (max-width: 380px) {
+  .directory .topic {
+    font-size: 1rem;
+  }
+}
+
+/* The smallest phones, and computers with a very large zoom */
+
+@media (max-width: 359px) {
+  .toggle {
+    width: 72px;
+  }
+
+  .toggle .icon {
+    display: none;
+  }
+
+  .question input {
+    padding: 0 12px;
+  }
+
+  .directory ul {
+    display: block;
+  }
+
+  .sign strong {
+    font-size: 1.125rem;
+  }
+
+  .sign > .icon {
+    display: none; /* the arm itself points the way */
+  }
+}
+
+/* A phone on its side is too low for bars that stay in view. */
+
+@media (max-height: 480px) and (orientation: landscape) {
+  [data-view="chat"] .header,
+  .dock {
+    position: relative;
+  }
+
+  .exchange {
+    scroll-margin-top: 0;
   }
 }

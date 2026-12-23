@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 206">
+  <!-- A rain tree, below the numbers for urgent help -->
+  <g transform="translate(0 200)">
+    <g transform="translate(236 0)">
+      <path d="M0 0C1-50.4 -2-67.2 -50-124.3M-.6-33.6C1-77.3 20-92.4 50-127.7M-.6-33.6C0-60.5 0-84 0-134.4" fill="none" stroke="#A07C5C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="-48" cy="-134.4" rx="54" ry="25.2" fill="#2F7A5B"/>
+      <ellipse cx="50" cy="-137.8" rx="52" ry="25.2" fill="#2F7A5B"/>
+      <ellipse cx="0" cy="-147.8" rx="70" ry="26.9" fill="#4F9E79"/>
+      <ellipse cx="-30" cy="-156.2" rx="34" ry="13.4" fill="#8DC5A0" opacity=".55"/>
+    </g>
+    <g transform="translate(70 0) scale(1.9 1.9)">
+      <rect x="-1.4" y="-62" width="2.8" height="62" fill="#35616C"/>
+      <rect x="-4" y="-4" width="8" height="4" rx="1" fill="#35616C"/>
+      <path d="M-9-61Q0-70 9-61" fill="none" stroke="#35616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-9" cy="-57.5" r="3.6" fill="#FFF3D6"/>
+      <circle cx="9" cy="-57.5" r="3.6" fill="#FFF3D6"/>
+    </g>
+    <g transform="translate(318 0)">
+      <path d="M-17.2 0A10.9 10.9 0 0 1 -13.8 -17.8A14.4 14.4 0 0 1 13.2 -18.4A11.3 11.3 0 0 1 17.2 0Z" fill="#4F9E79"/>
+    </g>
+    <g transform="translate(120 0)">
+      <path d="M-15 0q2-7 1-10q5 4 6 9q1-9 5-14q3 7 3 14q3-7 7-9q-1 6 1 10Z" fill="#4F9E79"/>
+    </g>
+  </g>
+</svg>

@@ -1,5 +1,6 @@
 """Reads the checked answers and the contacts that the chatbot shows."""
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -44,6 +45,11 @@ class Contact:
     phone: str
     details: str
     link: str
+
+    @property
+    def call_link(self) -> str:
+        """The link that calls the number: "03-8800 6800" becomes "tel:0388006800"."""
+        return "tel:" + re.sub(r"[^\d+]", "", self.phone)
 
 
 def _check_link(link: str, place: str) -> None:

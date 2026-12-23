@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 132">
+  <!-- A student stands below the arms of the big signpost, for phones -->
+  <g transform="translate(0 126)">
+    <g transform="translate(20 0)">
+      <path d="M-13 0q2-7 1-10q5 4 6 9q1-9 5-14q3 7 3 14q3-7 7-9q-1 6 1 10Z" fill="#4F9E79"/>
+    </g>
+    <g transform="translate(94 0) scale(0.78 0.78)">
+      <ellipse cx="0" cy="0" rx="25" ry="3.6" fill="#A9D0A2"/>
+      <path d="M-7-58L-9-7M7-58L9-7" fill="none" stroke="#2F4A55" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-13.5-3.4H-6M6-3.4H13.5" fill="none" stroke="#15262A" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-18-93Q-24-80-22-64" fill="none" stroke="#2E7F8A" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-22" cy="-59.5" r="4.7" fill="#F0C6A4"/>
+      <path d="M-19-54V-90Q-19-104-6-105H6Q19-104 19-90V-54Q0-50-19-54Z" fill="#2E7F8A"/>
+      <rect x="-4.6" y="-111" width="9.2" height="9" fill="#F0C6A4"/>
+      <path d="M18-93Q24-80 22-64" fill="none" stroke="#2E7F8A" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="22" cy="-59.5" r="4.7" fill="#F0C6A4"/>
+      <path d="M-10-101V-92M10-101V-92" fill="none" stroke="#C98F55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-4-98a4 4 0 0 1 8 0" fill="none" stroke="#C98F55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-14.5" y="-97" width="29" height="37" rx="8" fill="#E3B47E"/>
+      <rect x="-10" y="-79" width="20" height="14" rx="4" fill="#C98F55"/>
+      <path d="M-14.5-84H14.5" fill="none" stroke="#C98F55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4-79v5" fill="none" stroke="#F2E2CB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-12.6" cy="-119.5" r="3" fill="#F0C6A4"/>
+      <circle cx="12.6" cy="-119.5" r="3" fill="#F0C6A4"/>
+      <path d="M-15-104Q-17-135 0-135Q17-135 15-104Q8-98 0-98Q-8-98-15-104Z" fill="#2F7A5B"/>
+    </g>
+    <g transform="translate(316 0)">
+      <path d="M-5 0Q-0.5 -42 0 -84" fill="none" stroke="#A07C5C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(0 -84)">
+        <path d="M0 0Q-15.8 -14.4 -28.8 10.7Q-14.6 -6.6 0 0Z" fill="#2F7A5B"/>
+        <path d="M0 0Q15.8 -14.4 28.8 10.7Q14.6 -6.6 0 0Z" fill="#2F7A5B"/>
+        <path d="M0 0Q-14.7 -21.8 -26.7 -0.2Q-13.5 -14 0 0Z" fill="#4F9E79"/>
+        <path d="M0 0Q14.7 -21.8 26.7 -0.2Q13.5 -14 0 0Z" fill="#4F9E79"/>
+        <path d="M0 0Q-7.6 -26.7 -13.8 -11.5Q-7 -18.9 0 0Z" fill="#2F7A5B"/>
+        <path d="M0 0Q7.6 -26.7 13.8 -11.5Q7 -18.9 0 0Z" fill="#2F7A5B"/>
+        <path d="M0 0Q0 -26.3 0 -18.1Q0 -18.4 0 0Z" fill="#4F9E79"/>
+        <path d="M0 0Q-11.4 -8.8 -20.8 17.4Q-10.5 -1 0 0Z" fill="#4F9E79"/>
+        <path d="M0 0Q11.4 -8.8 20.8 17.4Q10.5 -1 0 0Z" fill="#4F9E79"/>
+      </g>
+      <circle cx="-2.2" cy="-81.8" r="2.4" fill="#A07C5C"/>
+      <circle cx="2.5" cy="-81.2" r="2.4" fill="#A07C5C"/>
+    </g>
+    <g transform="translate(272 0)">
+      <path d="M-15 0A9.5 9.5 0 0 1 -12 -15.5A12.5 12.5 0 0 1 11.5 -16A9.8 9.8 0 0 1 15 0Z" fill="#4F9E79"/>
+    </g>
+    <g transform="translate(196 0) scale(1.4 1.4)">
+      <rect x="-1.4" y="-62" width="2.8" height="62" fill="#35616C"/>
+      <rect x="-4" y="-4" width="8" height="4" rx="1" fill="#35616C"/>
+      <path d="M-9-61Q0-70 9-61" fill="none" stroke="#35616C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-9" cy="-57.5" r="3.6" fill="#FFF3D6"/>
+      <circle cx="9" cy="-57.5" r="3.6" fill="#FFF3D6"/>
+    </g>
+  </g>
+</svg>

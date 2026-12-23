@@ -1,47 +1,182 @@
 <!doctype html>
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='icons.svg') }}#{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro question_field(id, placeholder) %}
+<div class="question arm">
+  <input id="{{ id }}" type="text" maxlength="{{ max_length }}" placeholder="{{ placeholder }}"
+    aria-describedby="{{ id }}-privacy" autocomplete="off" enterkeyhint="send">
+  <button type="submit" aria-label="Ask">{{ icon("next") }}</button>
+</div>
+{% endmacro %}
+
+{% macro page_link(contact) %}
+<a class="soft button" href="{{ contact.link }}" target="_blank" rel="noopener" aria-label="See the page of the {{ contact.name }}">See the page{{ icon("out") }}</a>
+{% endmacro %}
+
+{% set helpdesk = staff | selectattr("phone") | first %}
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e5f1f4">
   <title>CampusAssist</title>
   <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/sofia-sans.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
 </head>
-<body>
-  <header class="board">
-    <div class="board-top">
-      <img src="{{ url_for('static', filename='icon.svg') }}" alt="" width="36" height="36">
-      <h1>CampusAssist</h1>
-      <button class="board-toggle" type="button" aria-expanded="false" aria-controls="topics">Topics</button>
-    </div>
-    <nav class="topics" id="topics" aria-label="Topics">
-      {% for group, topics in groups.items() %}
-      <h2>{{ group }}</h2>
-      <ul>
-        {% for topic in topics %}
-        <li><button type="button" data-topic="{{ topic.id }}">{{ topic.name }}</button></li>
-        {% endfor %}
-      </ul>
-      {% endfor %}
-    </nav>
+<body data-view="start">
+  <header class="header">
+    <a class="brand" href="/"><img src="{{ url_for('static', filename='icon.svg') }}" alt="" width="38" height="38">CampusAssist</a>
+    <button class="toggle pill" type="button" aria-expanded="false" aria-controls="topics" data-action="topics">
+      <span>{{ icon("topics") }}Topics</span>
+      <span>{{ icon("close") }}Close</span>
+    </button>
+    {% if helpdesk %}
+    <a class="call pill" href="{{ helpdesk.call_link }}" aria-label="Call the Helpdesk, {{ helpdesk.phone }}">{{ icon("phone") }}<span>Helpdesk {{ helpdesk.phone }}</span></a>
+    {% endif %}
   </header>
 
-  <main class="chat">
-    <div class="messages" id="messages" role="log" aria-label="Conversation" tabindex="0">
-      <article class="reply">
-        <p>{{ greeting }}</p>
-      </article>
-    </div>
-    <form class="ask" id="ask">
-      <label for="question">Your question</label>
-      <div class="ask-row">
-        <textarea id="question" rows="1" maxlength="{{ max_length }}" placeholder="How do I pay my fees?"
-          aria-describedby="privacy" autofocus></textarea>
-        <button type="submit">Ask</button>
+  {# Opens from the header. chat.js puts a copy of the topic list from the start page into it. #}
+  <section class="overlay" id="topics" aria-label="Pick a topic" hidden>
+    <div class="panel">
+      <div class="landscape"></div>
+      <h2>Pick a topic</h2>
+      <div class="panel-foot">
+        <p>Can't find your topic? <span>Ask the Student Helpdesk.</span></p>
+        {% if helpdesk %}
+        <a class="button" href="{{ helpdesk.call_link }}">{{ icon("phone") }}Call {{ helpdesk.phone }}</a>
+        {% endif %}
       </div>
-      <p id="privacy">Leave out personal details. We save questions we can't answer, with emails and numbers hidden.</p>
-    </form>
+    </div>
+  </section>
+
+  <main>
+    <section class="start">
+      <div class="landscape"></div>
+      <form>
+        <h1><label for="question">Ask about studying or living at XMUM</label></h1>
+        <p class="promise">You get a short answer and a link to the official page.</p>
+        {{ question_field("question", "How do I pay my fees?") }}
+        <p class="privacy" id="question-privacy">Leave out personal details. We save questions we can't answer, with emails and numbers hidden.</p>
+      </form>
+      <h2>Or pick a topic</h2>
+      <div class="skyline">
+        {% for group in groups %}
+        <div class="landmark" data-group="{{ group }}"></div>
+        {% endfor %}
+      </div>
+      <nav class="directory" aria-label="Topics">
+        {% for group, topics in groups.items() %}
+        <section data-group="{{ group }}">
+          <h3>{{ group }}</h3>
+          <ul>
+            {% for topic in topics %}
+            <li><button class="topic" type="button" data-topic="{{ topic.id }}"><span class="tile">{{ icon(topic.id) }}</span><span class="name">{{ topic.name }}</span></button></li>
+            {% endfor %}
+            {% if group == "Health and wellbeing" %}
+            <li class="urgent-link"><button type="button" data-action="urgent">{{ icon("phone") }}<span><strong>Urgent help</strong> <small>Numbers you can call now</small></span>{{ icon("next") }}</button></li>
+            {% endif %}
+          </ul>
+        </section>
+        {% endfor %}
+      </nav>
+    </section>
+
+    <section class="chat" role="log" aria-label="Conversation"></section>
   </main>
+
+  <form class="dock">
+    <label class="unseen" for="next-question">Your question</label>
+    {{ question_field("next-question", "Ask another question") }}
+    <p class="privacy" id="next-question-privacy">Leave out personal details. <span>We save questions we can't answer, with emails and numbers hidden.</span></p>
+  </form>
+
+  {# The parts of a conversation. chat.js copies them and fills in the words. #}
+
+  <template id="exchange">
+    <article class="exchange">
+      <p class="said"></p>
+      <p class="waiting">Finding the answer</p>
+      <aside class="side" aria-live="off"></aside>
+    </article>
+  </template>
+
+  <template id="topic-card">
+    <section class="topic-card card">
+      <p class="banner"><span></span><span class="landmark"></span></p>
+      <div class="topic-name"><span class="tile">{{ icon("library") }}</span><h2></h2></div>
+      <p class="text"></p>
+      <ul class="facts"></ul>
+      <p class="draft">Draft: nobody has checked this answer against the official page yet.</p>
+      <div class="official">
+        <a class="dark button" target="_blank" rel="noopener">Open the official page{{ icon("out") }}</a>
+        <p class="checked">{{ icon("tick") }}<span></span></p>
+      </div>
+      <ul class="contacts"></ul>
+    </section>
+  </template>
+
+  <template id="contact">
+    <li><a>{{ icon("place") }}<span></span></a></li>
+  </template>
+
+  <template id="message-card">
+    <section class="message-card card">
+      <h2></h2>
+      <p></p>
+      <button class="soft button" type="button" data-action="topics">Pick a topic{{ icon("next") }}</button>
+    </section>
+  </template>
+
+  <template id="sign">
+    <li><button class="sign arm" type="button"><span class="tile">{{ icon("library") }}</span><span class="name"><strong></strong> <small></small></span>{{ icon("next") }}</button></li>
+  </template>
+
+  <template id="other-topics">
+    <section class="other-topics card">
+      <h3></h3>
+      <ul></ul>
+      <button class="soft button" type="button" data-action="topics">Pick another topic{{ icon("next") }}</button>
+    </section>
+  </template>
+
+  <template id="staff">
+    {% for contact in staff %}
+    <section class="staff card">
+      <h3>{{ contact.name }}</h3>
+      <p>{{ contact.details }}</p>
+      {% if contact.phone %}
+      <a class="dark button" href="{{ contact.call_link }}" aria-label="Call the {{ contact.name }}, {{ contact.phone }}">{{ icon("phone") }}{{ contact.phone }}</a>
+      {% endif %}
+      {% if contact.link %}{{ page_link(contact) }}{% endif %}
+    </section>
+    {% endfor %}
+  </template>
+
+  <template id="urgent">
+    <section class="urgent card">
+      <h2>{{ urgent.title }}</h2>
+      <p>{{ urgent.text }}</p>
+      <ul>
+        {% for contact in urgent.contacts if contact.phone %}
+        <li>
+          <p><strong>{{ contact.name }}</strong> <small>{{ contact.details }}{% if contact.link %}. <a href="{{ contact.link }}" target="_blank" rel="noopener" aria-label="Website of {{ contact.name }}">Website</a>{% endif %}</small></p>
+          <a class="number" href="{{ contact.call_link }}" aria-label="Call {{ contact.name }}, {{ contact.phone }}">{{ icon("phone") }}{{ contact.phone }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% for contact in urgent.contacts if not contact.phone %}
+    <section class="centre card" data-group="Health and wellbeing">
+      <span class="tile">{{ icon("counselling") }}</span>
+      <h3>{{ contact.name }}</h3>
+      <p>{{ contact.details }}</p>
+      {{ page_link(contact) }}
+    </section>
+    {% endfor %}
+  </template>
 </body>
 </html>
