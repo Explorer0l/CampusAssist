@@ -1,0 +1,22 @@
+{
+  "practice_questions": 750,
+  "off_topic_questions_for_threshold": 30,
+  "models": {
+    "Logistic regression": {
+      "accuracy": 0.837,
+      "accuracy_spread": 0.012,
+      "macro_f1": 0.836,
+      "macro_f1_spread": 0.012
+    },
+    "Neural network": {
+      "accuracy": 0.841,
+      "accuracy_spread": 0.013,
+      "macro_f1": 0.839,
+      "macro_f1_spread": 0.014
+    }
+  },
+  "better_model": "Neural network",
+  "threshold": 0.7,
+  "answered_correctly_at_threshold": 0.691,
+  "off_topic_turned_away_at_threshold": 0.88
+}

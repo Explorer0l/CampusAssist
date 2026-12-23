@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Written by us, stored in Git
+# Edited by hand, stored in Git
 PRACTICE_QUESTIONS = ROOT / "data" / "practice_questions.csv"
 ANSWERS = ROOT / "data" / "answers.csv"
 CONTACTS = ROOT / "data" / "contacts.csv"

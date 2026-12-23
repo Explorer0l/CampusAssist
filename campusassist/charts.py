@@ -17,6 +17,8 @@ INK = "#1f2d30"
 QUIET = "#5c6b6e"
 GRID = "#dfe6e6"
 LIGHT_TO_DARK = LinearSegmentedColormap.from_list("teal", ["#ffffff", "#8cc5c7", TEAL, "#0b474d"])
+# Keeps a number readable where it crosses the target line
+WHITE_BOX = {"facecolor": "white", "edgecolor": "none", "pad": 1}
 
 matplotlib.rcParams.update(
     {
@@ -58,7 +60,7 @@ def compare_models(scores: dict[str, dict[str, float]], path: Path) -> None:
         axes.bar(places, heights, width, color=colour, label=name)
         axes.errorbar(places, heights, spreads, fmt="none", ecolor=INK, elinewidth=1, capsize=3)
         for place, height, spread in zip(places, heights, spreads):
-            axes.text(place, height + spread + 0.02, f"{height:.0%}", ha="center", va="bottom")
+            axes.text(place, height + spread + 0.02, f"{height:.0%}", ha="center", va="bottom", bbox=WHITE_BOX)
     axes.axhline(config.TARGET_ACCURACY, color=INK, linewidth=1, linestyle=(0, (4, 3)))
     axes.text(1.52, config.TARGET_ACCURACY, f"Target\n{config.TARGET_ACCURACY:.0%}", va="center", color=QUIET)
     axes.set_xticks(range(len(groups)), groups.values())
@@ -101,9 +103,7 @@ def topic_scores(shares: dict[str, float], path: Path) -> None:
     values = [share for _, share in ranked]
     axes.barh(names, values, height=0.62, color=TEAL)
     for name, share in ranked:
-        # The white box keeps the number readable where it crosses the target line.
-        box = {"facecolor": "white", "edgecolor": "none", "pad": 1}
-        axes.text(share + 0.012, name, f"{share:.0%}", va="center", bbox=box)
+        axes.text(share + 0.012, name, f"{share:.0%}", va="center", bbox=WHITE_BOX)
     top = len(names) - 0.5
     axes.vlines(config.TARGET_ACCURACY, -0.5, top, color=INK, linewidth=1, linestyle=(0, (4, 3)))
     target = f"Target {config.TARGET_ACCURACY:.0%}"

@@ -65,7 +65,7 @@ def near_copies(questions: list[str]) -> list[list[str]]:
 def split_off_topic(table: pd.DataFrame) -> tuple[list[str], list[str]]:
     """Split the off-topic questions: half to set the threshold, half for the final test.
 
-    We take every second question, so both halves have questions from each of us.
+    We take every second question, so both halves have all kinds of questions.
     """
     questions = table.loc[table["topic"] == OFF_TOPIC, "question"].tolist()
     return questions[::2], questions[1::2]
