@@ -1,0 +1,137 @@
+question,topic,author
+How do I add a course after registration?,add_drop_courses,sample
+Can I drop a subject in week 3?,add_drop_courses,sample
+When is the last day to drop a module?,add_drop_courses,sample
+"I picked the wrong elective, can I change it?",add_drop_courses,sample
+How many credits can I take in one semester?,add_drop_courses,sample
+the system wont let me register for a course,add_drop_courses,sample
+What happens if I withdraw from a course late?,add_drop_courses,sample
+Can I swap to a different tutorial group?,add_drop_courses,sample
+When does the semester start?,academic_calendar,sample
+What date does the next term begin?,academic_calendar,sample
+When is the semester break?,academic_calendar,sample
+Is there a public holiday next week?,academic_calendar,sample
+How many weeks are there in this semester?,academic_calendar,sample
+When do classes end this year?,academic_calendar,sample
+Where can I find the academic calendar?,academic_calendar,sample
+When is orientation week for new students?,academic_calendar,sample
+When will the final exam timetable come out?,final_exams,sample
+Where is my exam hall?,final_exams,sample
+What can I bring into the exam?,final_exams,sample
+What if I am sick on the day of my final exam?,final_exams,sample
+"My two finals clash, what should I do?",final_exams,sample
+How long is the final exam?,final_exams,sample
+Can I take a make-up exam if I missed it?,final_exams,sample
+Do I need my student card to sit the exam?,final_exams,sample
+How do I appeal my grade?,result_review,sample
+"I think my exam was marked wrongly, can someone check it?",result_review,sample
+When are the results released?,result_review,sample
+Can I ask for my paper to be remarked?,result_review,sample
+How much does a result review cost?,result_review,sample
+What is the deadline to appeal a result?,result_review,sample
+How is my GPA calculated?,result_review,sample
+my grade looks wrong who can recheck it,result_review,sample
+How many classes can I miss?,attendance_leave,sample
+How do I apply for leave?,attendance_leave,sample
+What is the minimum attendance to sit the finals?,attendance_leave,sample
+"I was sick, where do I send my medical certificate?",attendance_leave,sample
+Do I need permission to go home for a family emergency?,attendance_leave,sample
+My attendance was marked absent but I was there,attendance_leave,sample
+Can I take a week off during the semester?,attendance_leave,sample
+What happens if my attendance is below 80 percent?,attendance_leave,sample
+How do I pay my tuition fees?,fees,sample
+When is the fee payment deadline?,fees,sample
+Can I pay my fees in instalments?,fees,sample
+Is there a penalty for late payment?,fees,sample
+How can I get a receipt for my tuition payment?,fees,sample
+Can my parents pay by bank transfer from overseas?,fees,sample
+How do I get a refund of my deposit?,fees,sample
+Where can I see how much I owe the university?,fees,sample
+What scholarships can I apply for?,scholarships,sample
+Do I qualify for a scholarship with my grades?,scholarships,sample
+What CGPA do I need to keep my scholarship?,scholarships,sample
+When do scholarship applications close?,scholarships,sample
+Is there financial aid for international students?,scholarships,sample
+How do I apply for a merit scholarship?,scholarships,sample
+Will I lose my scholarship if I fail a course?,scholarships,sample
+Are there any bursaries for students from poor families?,scholarships,sample
+How do I renew my student pass?,student_pass,sample
+"My visa expires next month, what should I do?",student_pass,sample
+What documents do I need for the student pass?,student_pass,sample
+How long does the EMGS process take?,student_pass,sample
+Can I travel while my student pass is being processed?,student_pass,sample
+Where do I submit my passport for the visa sticker?,student_pass,sample
+Can I work part time on a student visa?,student_pass,sample
+Do I need a medical check up for my student pass?,student_pass,sample
+How do I apply for a hostel room?,accommodation,sample
+Can I change my roommate?,accommodation,sample
+How much is a single room on campus?,accommodation,sample
+What time does the dormitory close at night?,accommodation,sample
+The air conditioner in my room is broken,accommodation,sample
+Can I stay on campus during the semester break?,accommodation,sample
+How do I move out of the hostel?,accommodation,sample
+Are guests allowed in the dorm?,accommodation,sample
+What time does the library open?,library,sample
+How many books can I borrow?,library,sample
+How do I renew a library book?,library,sample
+What is the fine for returning a book late?,library,sample
+Can I book a discussion room?,library,sample
+How do I find journal articles online?,library,sample
+Is the library open on weekends?,library,sample
+Can I print and scan in the library?,library,sample
+How do I connect to the campus Wi-Fi?,it_wifi,sample
+I forgot my student email password,it_wifi,sample
+The internet is not working in my block,it_wifi,sample
+How do I log in to Moodle?,it_wifi,sample
+"My account is locked, who can reset it?",it_wifi,sample
+How do I set up my university email on my phone?,it_wifi,sample
+wifi keeps disconnecting on my laptop,it_wifi,sample
+Do students get free Microsoft Office?,it_wifi,sample
+"I lost my student card, what do I do?",student_card,sample
+How do I get a new student ID card?,student_card,sample
+How much does it cost to replace my card?,student_card,sample
+My card does not open the door any more,student_card,sample
+Where do I collect my student card?,student_card,sample
+The photo on my student ID is wrong,student_card,sample
+How do I top up my campus card?,student_card,sample
+my id card is broken can i get another one,student_card,sample
+Where do I collect my parcel?,parcels,sample
+What address should I use for online shopping?,parcels,sample
+My package says delivered but I can't find it,parcels,sample
+What time does the parcel counter close?,parcels,sample
+Can my friend pick up my parcel for me?,parcels,sample
+How long do you keep a package before returning it?,parcels,sample
+How do I send a package from campus?,parcels,sample
+Where does Shopee deliver on campus?,parcels,sample
+Where is the campus clinic?,clinic,sample
+"I have a fever, can I see a doctor on campus?",clinic,sample
+What are the clinic opening hours?,clinic,sample
+Do I have to pay to see the doctor?,clinic,sample
+Does my student insurance cover the clinic?,clinic,sample
+How do I get a medical certificate from the doctor?,clinic,sample
+Which hospital is closest to campus?,clinic,sample
+Can I get medicine for a cold on campus?,clinic,sample
+How do I book a counselling appointment?,counselling,sample
+I feel very stressed about my studies,counselling,sample
+Is counselling free for students?,counselling,sample
+I feel lonely and I miss home,counselling,sample
+Is what I tell the counsellor confidential?,counselling,sample
+Where is the counselling centre?,counselling,sample
+I can't sleep because of anxiety,counselling,sample
+Can I talk to a counsellor online?,counselling,sample
+What is the capital of France?,off_topic,sample
+Who won the football match last night?,off_topic,sample
+Can you write my essay for me?,off_topic,sample
+What is the weather like today?,off_topic,sample
+Tell me a joke,off_topic,sample
+How do I cook fried rice?,off_topic,sample
+What is the best phone to buy?,off_topic,sample
+Who is the prime minister of Malaysia?,off_topic,sample
+Can you solve this equation for me?,off_topic,sample
+Recommend a good movie,off_topic,sample
+How far is the moon?,off_topic,sample
+What is the meaning of life?,off_topic,sample
+Where can I buy cheap concert tickets?,off_topic,sample
+Translate this sentence into Spanish,off_topic,sample
+How do I lose weight fast?,off_topic,sample
+What is the price of bitcoin?,off_topic,sample
