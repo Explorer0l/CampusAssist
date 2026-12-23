@@ -1,95 +1,111 @@
 ﻿question,topic,fact,author,model_chose,confidence
-Do courses with more credits count more?,result_review,GPA and CGPA,,add_drop_courses,1.0
 When can I register for the course that I failed?,result_review,If you fail,,add_drop_courses,1.0
-Can I retake a course to get a better grade?,result_review,Improving a grade,,add_drop_courses,0.99
-Which clinic does the medical check for new students?,student_pass,Medical check,,clinic,0.99
+Do courses with more credits count more?,result_review,GPA and CGPA,,add_drop_courses,1.0
+Which clinic does the medical check for new students?,student_pass,Medical check,,clinic,1.0
 Which grade counts when I retake a subject?,add_drop_courses,Retaking a course,,result_review,0.99
-Who can review my exam paper?,result_review,To appeal,,final_exams,0.98
+Can I retake a course to get a better grade?,result_review,Improving a grade,,add_drop_courses,0.99
 libary opening times during exam week,library,Opening hours,,final_exams,0.98
+Do I show my student card in the Parcel Room?,parcels,Rules for collecting,,student_card,0.98
+What is the minimum CGPA for a merit award?,scholarships,From Foundation to a degree,,result_review,0.97
 "I failed an elective, do I need to take it again?",final_exams,If you fail,,add_drop_courses,0.97
-Can our team reserve a room for a project?,library,Study rooms,,accommodation,0.96
-What is the minimum CGPA for a merit award?,scholarships,From Foundation to a degree,,result_review,0.95
+Who can review my exam paper?,result_review,To appeal,,final_exams,0.97
+Can I take the exam with 75% attendance?,final_exams,To be allowed in,,attendance_leave,0.96
+How can I retake a course that I failed?,add_drop_courses,Retaking a course,,result_review,0.96
+How much does the final exam count?,result_review,How your grade is made up,,final_exams,0.95
 I failed two subjects this semester,result_review,If you fail,,add_drop_courses,0.95
-How can I retake a course that I failed?,add_drop_courses,Retaking a course,,result_review,0.95
-Can I take the exam with 75% attendance?,final_exams,To be allowed in,,attendance_leave,0.95
-Do I have to repeat a failed course?,add_drop_courses,Retaking a course,,result_review,0.94
+Is the final open book?,final_exams,Not allowed,,library,0.95
+Will I be barred from the exam if my attendance is low?,attendance_leave,Minimum,,final_exams,0.95
+"I don't have a laptop, where can I use a PC?",library,Computers,,it_wifi,0.95
+Can our team reserve a room for a project?,library,Study rooms,,accommodation,0.95
+My grandmother wants to send me a letter,parcels,Address for online orders,,student_card,0.94
+Do you accept debit cards?,fees,Cards,,student_card,0.94
 Which subjects have only assignments?,final_exams,Courses without an exam,,add_drop_courses,0.94
-"I don't have a laptop, where can I use a PC?",library,Computers,,it_wifi,0.94
-How much does the final exam count?,result_review,How your grade is made up,,final_exams,0.93
-Are there public computers on campus?,library,Computers,,it_wifi,0.93
-Is the final open book?,final_exams,Not allowed,,library,0.92
+What is a conditional pass?,result_review,Conditional pass,,student_pass,0.94
+Can I change to another block?,accommodation,Changing rooms,,add_drop_courses,0.92
+Do I have to repeat a failed course?,add_drop_courses,Retaking a course,,result_review,0.91
+Can I work during the semester break?,student_pass,Part-time work,,academic_calendar,0.91
+How many weeks are left until the exams?,academic_calendar,September 2026 semester,,final_exams,0.91
 Where can I work on a computer?,library,Computers,,it_wifi,0.91
-What is a conditional pass?,result_review,Conditional pass,,student_pass,0.91
-How do I check out at the end of the year?,accommodation,Moving out,,fees,0.91
-There are no seats left in my elective,add_drop_courses,Full classes and timetable clashes,,final_exams,0.9
-Can I change to another block?,accommodation,Changing rooms,,add_drop_courses,0.9
-"I don't feel well, where can I go?",clinic,Opening hours,,counselling,0.9
-Will I be barred from the exam if my attendance is low?,attendance_leave,Minimum,,final_exams,0.88
-Is there a make-up test if I was ill?,attendance_leave,Missed tests and labs,,clinic,0.86
-How many hours does each paper take?,final_exams,,,library,0.86
-How much do I pay to take a failed course again?,result_review,If you fail,,add_drop_courses,0.86
-"I have a doctor's letter, where do I send it?",attendance_leave,How to ask for leave,,clinic,0.86
-"My attendance is 75 percent, can I still take the final?",attendance_leave,Minimum,,final_exams,0.86
-When do I have to upload my photo?,student_card,New students,,attendance_leave,0.85
-How many weeks are left until the exams?,academic_calendar,September 2026 semester,,final_exams,0.83
-Do I have to pass the final exam to pass the course?,result_review,Grades,,final_exams,0.82
-The invigilator says I looked at another student's paper,final_exams,Cheating,,result_review,0.81
-Will low attendance affect my visa?,student_pass,What you need,,attendance_leave,0.81
-What is the loan period?,library,Borrowing,,scholarships,0.77
-Where can I print my receipt?,fees,Receipts,,library,0.75
-Can I take a course again if I passed it?,add_drop_courses,Retaking a course,,result_review,0.74
-appeal letter for late payment,fees,If you can't pay on time,,result_review,0.73
-Can I work during the semester break?,student_pass,Part-time work,,academic_calendar,0.71
-How do I get my Campus ID?,it_wifi,Campus ID password,,student_card,0.71
-"I failed a subject, when can I take it again?",add_drop_courses,Retaking a course,,result_review,0.7
-"I'm back after being sick, what do I have to do?",attendance_leave,Illness or an emergency,,clinic,0.7
-How much is the international student fee?,student_pass,Cost,,fees,0.7
-Do I need to redo a course if I failed it?,result_review,If you fail,,add_drop_courses,0.69
-Can I move my lab to a different day?,add_drop_courses,Full classes and timetable clashes,,attendance_leave,0.69
-"My STPM results are good, can I pay less?",scholarships,With STPM or A-Level results,,result_review,0.69
-Do I have to pay for PowerPoint?,it_wifi,Office apps and Teams,,fees,0.68
-I was sick and need an MC for my lecturer,clinic,Medical certificates,,attendance_leave,0.67
-What happens if I miss the curfew?,accommodation,Curfew and visitors,,attendance_leave,0.66
-Do they check my assignments again too?,result_review,What is checked,,final_exams,0.65
-Where do I put my student card during the exam?,final_exams,Your seat,,student_card,0.62
-Results are out but one subject is missing,result_review,Your results,,add_drop_courses,0.62
-Is there a final for my project course?,final_exams,Courses without an exam,,result_review,0.62
-Does PTPTN cover the whole tuition fee?,scholarships,Loans,,fees,0.61
-When do I have to do the health screening?,student_pass,Medical check,,clinic,0.6
-Is being tired a good enough reason to stay home?,attendance_leave,Accepted reasons,,accommodation,0.59
-Does an A- in A-Level count?,scholarships,With STPM or A-Level results,,result_review,0.56
-Do I have to tell the international office before I fly home?,student_pass,Travel,,attendance_leave,0.56
-Can unpaid fees stop me from taking the finals?,final_exams,To be allowed in,,fees,0.54
-My name isn't on the class list,add_drop_courses,Problems with registration,,attendance_leave,0.53
-Is the visa fee paid every year?,student_pass,Cost,,fees,0.53
-"I missed my midterm, can I take it later?",attendance_leave,Missed tests and labs,,final_exams,0.52
-Where can I save my files online?,it_wifi,Online storage,,library,0.52
-Do I need my student card to pick up a package?,parcels,Rules for collecting,,student_card,0.51
-I feel lonely in my dorm,counselling,What it helps with,,accommodation,0.51
-My father is in hospital and I have to leave now,attendance_leave,Illness or an emergency,,clinic,0.51
-How do I check the status of my eVAL?,student_pass,EMGS,,result_review,0.51
-"I'm sick today, who do I inform?",attendance_leave,Illness or an emergency,,clinic,0.49
-What is an eVAL?,student_pass,Your first pass,,result_review,0.47
-I need to send documents to my embassy,parcels,Sending a parcel,,student_pass,0.45
-Do you accept debit cards?,fees,Cards,,student_card,0.43
-Do I get more time if I go to the toilet?,final_exams,Leaving the room,,accommodation,0.42
-When are the quiet hours?,accommodation,Noise,,academic_calendar,0.42
-I don't fit in here,counselling,What it helps with,,accommodation,0.41
-I got Covid right before my final,final_exams,If you can't take the exam,,clinic,0.41
-How long can I stay after graduation?,student_pass,When your studies end,,accommodation,0.41
-councelling centre opening hours,counselling,Opening hours,,library,0.39
-How much is the fine for overstaying?,student_pass,If you are too late,,fees,0.38
-When do I get my RM500 back?,accommodation,Deposit,,academic_calendar,0.37
-I can't get used to life in Malaysia,counselling,What it helps with,,student_pass,0.36
-How much is a consultation?,clinic,Cost,,fees,0.35
-I'm going to a conference in two weeks,attendance_leave,Planned leave,,final_exams,0.35
-Can I send my MC to my lecturer by email?,attendance_leave,How to ask for leave,,it_wifi,0.32
-When do I find out my seat number?,final_exams,Your seat,,library,0.31
-Where do I upload my MC?,attendance_leave,How to ask for leave,,it_wifi,0.31
-Are the sessions private?,counselling,Free and confidential,,it_wifi,0.3
-How expensive is the business programme?,fees,Tuition,,student_pass,0.3
-Can I work in a restaurant at weekends?,student_pass,Part-time work,,library,0.3
-How much of the fee is returned if I stop studying?,fees,Refunds,,student_pass,0.27
-"What is the RM2,650 for?",student_pass,Cost,,fees,0.17
-What is AskA?,it_wifi,IT Office,,student_pass,0.03
+Are there public computers on campus?,library,Computers,,it_wifi,0.91
+"My attendance is 75 percent, can I still take the final?",attendance_leave,Minimum,,final_exams,0.9
+How do I check out at the end of the year?,accommodation,Moving out,,fees,0.9
+Do I have to pass the final exam to pass the course?,result_review,Grades,,final_exams,0.89
+Is my eVAL ready?,student_pass,EMGS,,result_review,0.89
+"I don't feel well, where can I go?",clinic,Opening hours,,counselling,0.89
+Can unpaid fees stop me from taking the finals?,final_exams,To be allowed in,,fees,0.89
+There are no seats left in my elective,add_drop_courses,Full classes and timetable clashes,,final_exams,0.87
+My parents need an invitation letter for their visa,student_card,Proof that you're a student,,student_pass,0.86
+Can I move my lab to a different day?,add_drop_courses,Full classes and timetable clashes,,attendance_leave,0.86
+Where do letters for students go?,parcels,Where to collect,,student_card,0.85
+enrolment letter for a scholarship at home,student_card,Proof that you're a student,,scholarships,0.85
+What is the loan period?,library,Borrowing,,scholarships,0.84
+How do I check the status of my eVAL?,student_pass,EMGS,,result_review,0.84
+I'm waiting for a registered letter,parcels,Where to collect,,student_card,0.83
+How do I get my Campus ID?,it_wifi,Campus ID password,,student_card,0.82
+How many hours does each paper take?,final_exams,,,library,0.82
+Is there a make-up test if I was ill?,attendance_leave,Missed tests and labs,,clinic,0.81
+I was sick and need an MC for my lecturer,clinic,Medical certificates,,attendance_leave,0.8
+Can I take a course again if I passed it?,add_drop_courses,Retaking a course,,result_review,0.79
+"I have a doctor's letter, where do I send it?",attendance_leave,How to ask for leave,,clinic,0.79
+How much is the international student fee?,student_pass,Cost,,fees,0.78
+Is the visa fee paid every year?,student_pass,Cost,,fees,0.78
+Will low attendance affect my visa?,student_pass,What you need,,attendance_leave,0.78
+How much do I pay to take a failed course again?,result_review,If you fail,,add_drop_courses,0.78
+My new bank card is coming by post,parcels,Where to collect,,student_card,0.74
+Do I have to pay for PowerPoint?,it_wifi,Office apps and Teams,,fees,0.74
+Does PTPTN cover the whole tuition fee?,scholarships,Loans,,fees,0.71
+"I'm back after being sick, what do I have to do?",attendance_leave,Illness or an emergency,,clinic,0.69
+Do I need my student card to pick up a package?,parcels,Rules for collecting,,student_card,0.68
+Do I need to redo a course if I failed it?,result_review,If you fail,,add_drop_courses,0.68
+What happens if I miss the curfew?,accommodation,Curfew and visitors,,attendance_leave,0.68
+I need money for my studies,scholarships,Loans,,fees,0.67
+"I failed a subject, when can I take it again?",add_drop_courses,Retaking a course,,result_review,0.67
+"My STPM results are good, can I pay less?",scholarships,With STPM or A-Level results,,result_review,0.64
+"I just arrived, when is my medical check?",student_pass,Medical check,,clinic,0.6
+My name isn't on the class list,add_drop_courses,Problems with registration,,attendance_leave,0.6
+When do exam results come out?,result_review,Your results,,final_exams,0.59
+Where can I print my receipt?,fees,Receipts,,library,0.59
+Does an A- in A-Level count?,scholarships,With STPM or A-Level results,,result_review,0.59
+What is an eVAL?,student_pass,Your first pass,,result_review,0.58
+My parents need proof that I paid,fees,Receipts,,student_card,0.58
+Can I borrow money from the government to study?,scholarships,Loans,,fees,0.57
+I have to go home for a funeral,attendance_leave,Illness or an emergency,,counselling,0.57
+"I missed my midterm, can I take it later?",attendance_leave,Missed tests and labs,,final_exams,0.56
+I missed my final exam because I was in hospital,final_exams,If you can't take the exam,,attendance_leave,0.56
+When is the money for next semester due?,fees,Deadline,,academic_calendar,0.55
+I need silence to study,library,Quiet places,,counselling,0.55
+I got Covid right before my final,final_exams,If you can't take the exam,,clinic,0.55
+Is there a final for my project course?,final_exams,Courses without an exam,,result_review,0.54
+I can't sleep because of my exams,counselling,What it helps with,,final_exams,0.54
+How long can I stay after graduation?,student_pass,When your studies end,,accommodation,0.54
+When do I have to do the health screening?,student_pass,Medical check,,clinic,0.53
+Can I stay on campus over Chinese New Year?,accommodation,Semester breaks,,academic_calendar,0.52
+Can I sit the exam if I haven't paid my fees?,final_exams,To be allowed in,,fees,0.52
+Can I get a letter for my embassy?,student_card,Proof that you're a student,,parcels,0.52
+The invigilator says I looked at another student's paper,final_exams,Cheating,,result_review,0.51
+How much is a consultation?,clinic,Cost,,fees,0.5
+appeal letter for late payment,fees,If you can't pay on time,,result_review,0.5
+Does my old grade disappear when I retake a course?,result_review,Improving a grade,,add_drop_courses,0.5
+Where do I put my student card during the exam?,final_exams,Your seat,,student_card,0.5
+What is the full address of XMUM?,parcels,Address for online orders,,it_wifi,0.5
+Which office writes letters for students?,student_card,Proof that you're a student,,parcels,0.49
+Results are out but one subject is missing,result_review,Your results,,add_drop_courses,0.49
+I can't get used to life in Malaysia,counselling,What it helps with,,student_pass,0.47
+Who gets my letter from the hospital?,attendance_leave,How to ask for leave,,parcels,0.46
+Is there a helpline I can call at night?,counselling,If you can't wait,,clinic,0.45
+When are the quiet hours?,accommodation,Noise,,library,0.45
+I want to go home a week early,attendance_leave,Planned leave,,counselling,0.44
+Are the sessions private?,counselling,Free and confidential,,it_wifi,0.43
+councelling centre opening hours,counselling,Opening hours,,library,0.42
+Can I send my MC to my lecturer by email?,attendance_leave,How to ask for leave,,it_wifi,0.42
+I'm going to a conference in two weeks,attendance_leave,Planned leave,,final_exams,0.42
+Can I be kicked out of class for unpaid fees?,fees,Late payment,,attendance_leave,0.41
+Do I get more time if I go to the toilet?,final_exams,Leaving the room,,attendance_leave,0.38
+Can I work in a restaurant at weekends?,student_pass,Part-time work,,accommodation,0.37
+Where do I upload my MC?,attendance_leave,How to ask for leave,,it_wifi,0.34
+When do I find out my seat number?,final_exams,Your seat,,library,0.33
+When do I get my RM500 back?,accommodation,Deposit,,student_pass,0.28
+certificate of study,student_card,Proof that you're a student,,scholarships,0.24
+"What is the RM2,650 for?",student_pass,Cost,,fees,0.16
+What is AskA?,it_wifi,IT Office,,student_pass,0.01
 Do we have lessons on Thaipusam?,academic_calendar,Next public holidays,,scholarships,0.0
