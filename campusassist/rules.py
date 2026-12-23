@@ -1,7 +1,7 @@
-"""Fixed rules around the classifier: crisis, talk to a person, small talk and follow-up questions.
+"""Fixed rules around the classifier: crisis, emergency, talk to a person, small talk and follow-up questions.
 
-The crisis rule comes first and never depends on the model. When in doubt it says yes: showing
-helplines to someone who is joking does no harm, but missing someone who needs them does.
+The rules for a crisis and an emergency come first and never depend on the model. When in doubt they say
+yes: showing helplines to someone who is joking does no harm, but missing someone who needs them does.
 """
 
 import re
@@ -74,6 +74,82 @@ _CRISIS = _any_of(
 # We only answer in English, but someone in a crisis may not write in it.
 # Chinese for suicide, wanting to die, not wanting to live and self-harm.
 _CRISIS_CHINESE = re.compile("自杀|自殺|轻生|輕生|想死|不想活|自残|自殘")
+
+_SOMEONE = (
+    r"(?:he|she|they|someone|somebody|friend|roommate|housemate|classmate|neighbou?r|student|person|man|woman"
+    r"|guy|girl|boy|girlfriend|boyfriend)"
+)
+_THEM = r"(?:me|us|him|her|them|someone|somebody|my \w+)"
+_ROOM = r"(?:my |our |the |a )?(?:\w+ )?(?:room|house|hostel|dorm|unit|apartment|flat|building|block|car)"
+# "Is there a fire drill?" and "There is a smoke detector in my room" are ordinary questions.
+_NOT_A_THING = r"(?! (?:alarm|detector|drill|exit|extinguisher|door|escape|safety|station|hydrant|blanket|free)s?\b)"
+
+# Someone is in danger now, whatever else the message says.
+_DANGER = _any_of(
+    # Breathing, bleeding and not waking up
+    r"(?:not|isnt|stopped|barely|hardly) breathing",
+    r"(?:cant|cannot|can not|can barely|can hardly|struggling to|struggles to) breathe?",
+    r"(?:trouble|difficulty|problems) breathing",
+    r"choking|drowning|unconscious",
+    rf"(?:cant|cannot|couldnt) wake (?:{_THEM}|up {_THEM})",
+    rf"{_SOMEONE} (?:is )?(?:wont|isnt|not) wak(?:e|ing) up",
+    r"(?:lots?|loads|full|pool) of blood|blood everywhere",
+    r"bleeding (?:a lot|heavily|badly|everywhere|to death|so much|non ?stop)",
+    r"bleeding (?:wont|doesnt|isnt|is not|will not) stop\w*|(?:wont|cant|doesnt) stop (?:the )?bleeding",
+    rf"{_SOMEONE} (?:is )?dying|(?:hes|shes) dying",
+    # Fire and gas
+    rf"there(?:s| is| was)? (?:a |an )?(?:(?!no )\w+ )?(?:fire|smoke){_NOT_A_THING}",
+    rf"(?:see|smell|full of|lots of|a lot of) (?:\w+ )?smoke{_NOT_A_THING}",
+    rf"(?:in case of|if a) fire{_NOT_A_THING}",
+    r"fire (?:in|on|at|near|next to) (?:my|our|the|a|this)",
+    r"(?:on|caught|catching|catches) fire",
+    rf"(?:{_ROOM}|something|kitchen|pantry|lab|bed)(?:s| is)? burning",
+    r"gas leak\w*|explosion|smell(?:s|ing)? (?:like |of )?(?:gas|burning|something burning)",
+    r"(?:stuck|trapped|locked) in (?:the|a|an) (?:lift|elevator)",
+    # Violence. "My boyfriend hits me" is a crisis, with helplines for abuse.
+    rf"(?:attacking|strangling|stabbing|robbing|kidnapping|shooting) {_THEM}",
+    rf"(?:{_SOMEONE}(?: is)?|hes|shes|theyre) (?:following|chasing) {_THEM}",
+    rf"(?:{_SOMEONE}(?: is)?|hes|shes|theyre) (?:trying|going) to (?:kill|stab|shoot|strangle|attack|rob|kidnap) {_THEM}",
+    rf"{_SOMEONE} (?:has|with|has got|is holding) (?:a |an )?(?:\w+ )?(?:knife|gun|weapon)",
+    rf"breaking into {_ROOM}",
+    # Asking for help by name
+    r"ambulance|emergency (?:phone )?(?:numbers?|hotline|helpline|services)|^emergency$",
+    r"(?:this|it) is an emergency|(?:its|thats) an emergency",
+    # Malay for fire, ambulance, emergency, fainted and can't breathe
+    r"kebakaran|ambulans|kecemasan|pengsan|(?:tak|tidak) (?:boleh |dapat )?bernafas",
+)
+# Chinese for help, ambulance, fire, fainted, unconscious and can't breathe
+_DANGER_CHINESE = re.compile("救命|救护车|救護車|着火|著火|起火|昏倒|晕倒|暈倒|昏迷|不能呼吸|无法呼吸|無法呼吸|没有呼吸|沒有呼吸")
+_CALLS_999 = re.compile(r"\b(?:call|dial|phone|ring) (?:999|911)\b|^\W*(?:999|911)\W*$", re.IGNORECASE)
+
+# Something has happened that is urgent, unless the question is about what comes after it.
+_INCIDENT = _any_of(
+    r"faint(?:ed|ing)|(?<!be )passed out|blacked out|collapsed",
+    r"seizures?|convulsions|heart attack|(?:had|has|having) a stroke|heat ?stroke",
+    r"chest pains?|pain in (?:my|his|her) chest|chest hurts",
+    r"allergic reaction|anaphyla\w*|throat is (?:closing|swelling)",
+    r"electrocuted|electric shock|(?<!food )poisoned|(?:drank|swallowed) (?:bleach|poison|detergent)",
+    r"(?:bitten|bit) by a snake|snake ?bite",
+    r"(?:medical|in an) emergency",
+    r"(?:was|were|got|been|being|just) (?:robbed|mugged|stabbed|shot|kidnapped|attacked)",
+    rf"broke into {_ROOM}",
+    r"(?:there was|there is|there has been|theres been) an accident|(?:car|motorbike|motorcycle|bike|road) (?:accident|crash)",
+    r"(?:hit|run over|knocked down) by (?:a|an|the) (?:car|bus|lorry|truck|motorbike|motorcycle|van)",
+    r"(?:fell|fallen|jumped) (?:off|from|out of|down) (?:the|a|an|my|our) (?:\w+ )?(?:stairs|balcony|roof|window|building|ladder|floor)",
+)
+_AFTER_AN_INCIDENT = _any_of(
+    r"insurance|claim|certificate|mc|refund|postpone|extra time|absent|leave(?! (?:him|her|them)\b)|fly (?:home|back)",
+    r"miss(?:ed)? (?:\w+ )?(?:class|classes|lectures?|exams?|finals?|quiz|test|midterm|lab|deadline)",
+    r"(?<!since )(?:yesterday|last (?:week|month|semester|year))|(?:days|weeks|months|years) ago",
+)
+
+
+def _is_emergency(message: str) -> bool:
+    text = _simplify(message)
+    if _DANGER.search(text) or _DANGER_CHINESE.search(message) or _CALLS_999.search(message):
+        return True
+    return bool(_INCIDENT.search(text) and not _AFTER_AN_INCIDENT.search(text))
+
 
 _ANYONE = (
     r"(?:(?:a|an|the|your|real|actual|live|human|member of) )*"
@@ -155,10 +231,12 @@ def fits_any_topic(message: str) -> bool:
 
 
 def match_rule(message: str) -> str | None:
-    """Return "crisis", "person", "about", "greeting" or "thanks" if a rule matches, otherwise None."""
+    """Return "crisis", "emergency", "person", "about", "greeting" or "thanks" if a rule matches, otherwise None."""
     text = _simplify(message)
     if _CRISIS.search(text) or _CRISIS_CHINESE.search(message):
         return "crisis"
+    if _is_emergency(message):
+        return "emergency"
     if _PERSON.search(text):
         return "person"
     if _ABOUT.search(text):

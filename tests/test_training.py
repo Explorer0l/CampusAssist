@@ -171,7 +171,15 @@ def test_a_missing_or_broken_model_is_explained(tmp_path):
     with pytest.raises(ModelError, match="python train.py"):
         Classifier.load(tmp_path / "model.joblib")
     (tmp_path / "model.joblib").write_bytes(b"not a model")
-    with pytest.raises(ModelError, match="can't be loaded"):
+    with pytest.raises(ModelError, match="can't be used"):
+        Classifier.load(tmp_path / "model.joblib")
+
+
+def test_a_model_made_with_another_ready_made_model_is_explained(trained, tmp_path, monkeypatch):
+    trained.save(tmp_path / "model.joblib")
+    # Our first ready-made model gave 384 numbers for each text.
+    monkeypatch.setattr("campusassist.meaning.embed", lambda texts: np.zeros((len(texts), 384)))
+    with pytest.raises(ModelError, match="another ready-made model. Run: python train.py"):
         Classifier.load(tmp_path / "model.joblib")
 
 

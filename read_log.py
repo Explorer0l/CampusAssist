@@ -20,7 +20,7 @@ def main() -> None:
     log = ChatLog(config.LOG)
 
     [(replies,)] = log.run("SELECT COUNT(*) FROM replies")
-    print(f"{replies} replies (crisis messages are never logged)")
+    print(f"{replies} replies (messages from someone in a crisis or in danger are never logged)")
     # Only the questions that went through the model: buttons and greetings are faster.
     times = [milliseconds for (milliseconds,) in log.run("SELECT reply_ms FROM replies WHERE confidence IS NOT NULL")]
     if times:

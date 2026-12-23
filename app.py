@@ -13,7 +13,7 @@ from flask import Flask, jsonify, render_template, request
 
 from campusassist import config
 from campusassist.answers import load_answers, load_contacts
-from campusassist.chatbot import Chatbot
+from campusassist.chatbot import URGENT, Chatbot
 from campusassist.classifier import Classifier, ModelError
 from campusassist.csvfiles import DataError
 from campusassist.log import ChatLog
@@ -35,7 +35,7 @@ def create_app(chatbot: Chatbot, log: ChatLog) -> Flask:
             "index.html",
             groups=topics_by_group(),
             staff=chatbot.contacts["staff"],
-            urgent=chatbot.urgent_help(),
+            urgent=[chatbot.urgent_help(kind) for kind in URGENT],
             max_length=config.MAX_QUESTION_LENGTH,
         )
 

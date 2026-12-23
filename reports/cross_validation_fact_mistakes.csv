@@ -1,306 +1,224 @@
 ﻿question,topic,fact,author,model_chose,confidence
-mental health hotline,counselling,If you can't wait,,To book,0.92
-When is the last day to request a review of my results?,result_review,To appeal,,Your results,0.91
-How do I change my tutorial class?,add_drop_courses,Full classes and timetable clashes,,How to do it,0.89
-Can I order things online to the campus?,parcels,Address for online orders,,Sending a parcel,0.87
-When do I have to return my books?,library,Borrowing,,Returning books,0.87
-Can I swap one subject for another?,add_drop_courses,How to do it,,Full classes and timetable clashes,0.86
-How do I know my parcel is here?,parcels,Rules for collecting,,Missing or damaged parcels,0.85
-I need a doctor at 3 am,clinic,Open 24 hours nearby,,Opening hours,0.85
-I need a place to live on campus,accommodation,How to apply,,Living off campus,0.82
-I had an allergic reaction,clinic,In an emergency,,Opening hours,0.81
-I need a counsellor right now,counselling,If you can't wait,,To book,0.81
-What is an eVAL?,student_pass,Your first pass,,EMGS,0.81
-The delivery driver can't find the campus,parcels,Address for online orders,,Missing or damaged parcels,0.8
-How much is the hostel deposit?,accommodation,Deposit,,Cost,0.8
-How do I apply for a deferred exam?,final_exams,If you can't take the exam,,Deferred exams,0.79
-Do we have a holiday in May?,academic_calendar,Later holidays in 2027,,Next public holidays,0.79
-I found my lost card after I got a new one,student_card,If you find a card,,If you lose it,0.79
-How long is the break between semesters?,academic_calendar,September 2026 semester,,Semesters in a year,0.78
-When do the doors of the exam hall close?,final_exams,On the day,,Dates,0.77
-add drop deadline,add_drop_courses,Deadline,,After the deadline,0.77
-"I'm from a Chinese independent school, can I get a scholarship?",scholarships,With UEC results,,International students,0.76
-Where do letters for students go?,parcels,Where to collect,,Address for online orders,0.75
-Do we get a day off for Nuzul Al-Quran?,academic_calendar,Next public holidays,,Later holidays in 2027,0.74
-"I missed the add/drop deadline, what can I do?",add_drop_courses,After the deadline,,Deadline,0.73
-Where do I submit a medical certificate for missed classes?,attendance_leave,How to ask for leave,,Illness or an emergency,0.73
-When do lectures finish this semester?,academic_calendar,September 2026 semester,,February 2027 semester,0.73
-When do the January exams start?,academic_calendar,September 2026 semester,,February 2027 semester,0.72
-"My passport expires soon, do I need a new one first?",student_pass,What you need,,Lost or new passport,0.71
-Where do I get my visa sticker?,student_pass,How long it takes,,What the sticker shows,0.71
-When can I go home after the semester?,academic_calendar,September 2026 semester,,February 2027 semester,0.7
-What are the holidays this semester?,academic_calendar,Next public holidays,,September 2026 semester,0.7
-Is a cheat sheet allowed?,final_exams,Not allowed,,Cheating,0.7
-Can I receive letters at the university?,parcels,Address for online orders,,Sending a parcel,0.7
-How many times can I enter Malaysia with my visa?,student_pass,What the sticker shows,,Travel,0.7
-Can I lose my study grant?,scholarships,Keeping it,,Study grants,0.69
-Do I have to write my room number on the parcel?,parcels,Address for online orders,,Rules for collecting,0.69
-Can I enrol first and pay later?,fees,Deadline,,If you can't pay on time,0.69
-Is the clinic open at night?,clinic,Opening hours,,Open 24 hours nearby,0.69
-How much do I pay for an appeal?,result_review,To appeal,,The decision,0.68
-How do I track my parcel?,parcels,Missing or damaged parcels,,Rules for collecting,0.68
-When are the exams of the short semester?,academic_calendar,February 2027 semester,,September 2026 semester,0.67
-Can I still drop a course in the middle of the semester?,add_drop_courses,After the deadline,,Before you drop a course,0.67
-How can counselling help me?,counselling,What it helps with,,To book,0.67
-parcel collection time,parcels,Opening hours,,Rules for collecting,0.65
-Do I have to be one of the best students to keep my scholarship?,scholarships,Keeping it,,Merit scholarships,0.65
-I registered for the wrong module by mistake,add_drop_courses,How to do it,,Problems with registration,0.65
-Is an appeal risky?,result_review,What is checked,,The decision,0.65
-Do I get money off Foundation with 5 As?,scholarships,With SPM or O-Level results,,From Foundation to a degree,0.64
-I'm ill and want to drop one course now,add_drop_courses,After the deadline,,How to do it,0.64
-Can I pay in instalments?,fees,If you can't pay on time,,How to pay,0.63
-How will I get the appeal result?,result_review,The decision,,To appeal,0.63
-Where do I pay the RM50 for the appeal?,result_review,To appeal,,The decision,0.62
-"I have 52 marks, is that okay?",result_review,Conditional pass,,Grade table,0.62
-What do I do if I'm ill during the exams?,final_exams,If you can't take the exam,,If something affects your exam,0.62
-When do lectures start again after the break?,academic_calendar,February 2027 semester,,September 2026 semester,0.61
-When did this semester start?,academic_calendar,September 2026 semester,,February 2027 semester,0.61
-Where do I upload my photo for the card?,student_card,New students,,Wrong photo or name,0.61
-They found my phone in my pocket during the exam,final_exams,Cheating,,Not allowed,0.6
-Where do I hand in my passport?,student_pass,Office hours,,Lost or new passport,0.6
-moodle login,it_wifi,Moodle,,Problems with Moodle,0.59
-When do I have to be back on campus after the break?,academic_calendar,February 2027 semester,,September 2026 semester,0.59
-Do I have to move out between two semesters?,accommodation,Semester breaks,,Moving out,0.58
-How do I get a new photo on my student card?,student_card,Wrong photo or name,,New students,0.57
-What do they look at when I appeal?,result_review,What is checked,,The decision,0.57
-Where can I get mental health support?,counselling,To book,,If you can't wait,0.56
-Can I extend the loan of my book?,library,Renewing or reserving a book,,Borrowing,0.56
-Can I reserve a book that is on loan?,library,Renewing or reserving a book,,Borrowing,0.56
-"I felt sick during the exam, what now?",final_exams,If something affects your exam,,If you can't take the exam,0.55
-Can I bring a Wi-Fi router to the hostel?,it_wifi,Your own router,,Internet in the hostel,0.55
-When does my student pass expire?,student_pass,What the sticker shows,,Renewal,0.55
-"My GPA is low, how can I raise it?",result_review,Improving a grade,,Low CGPA,0.55
-Where do I put my phone during the exam?,final_exams,Not allowed,,Your seat,0.54
-Is it too late to add a class now?,add_drop_courses,Deadline,,Full classes and timetable clashes,0.54
-How long is the break after the July exams?,academic_calendar,April 2027 semester,,September 2026 semester,0.53
-My student pass ran out last week,student_pass,If you are too late,,Renewal,0.53
-I passed but I want a higher mark,result_review,Improving a grade,,Grades,0.53
-My mark for this course is lower than I expected,result_review,To appeal,,Improving a grade,0.53
-What photo do I need for my student card?,student_card,New students,,Wrong photo or name,0.53
-It says my account is disabled,it_wifi,IT Office,,Campus ID password,0.53
-Can I lose my student pass if I miss too many classes?,attendance_leave,International students,,Minimum,0.52
-"I picked the wrong elective, how do I change it?",add_drop_courses,How to do it,,Full classes and timetable clashes,0.52
-Can I collect my parcel on Saturday?,parcels,Opening hours,,Rules for collecting,0.52
-public holidays 2027,academic_calendar,Later holidays in 2027,,Next public holidays,0.52
-Can I leave the hostel before the semester ends?,accommodation,Moving out,,Semester breaks,0.52
-When can I pick up my parcel?,parcels,Opening hours,,Rules for collecting,0.52
-Can I lose marks if I appeal?,result_review,What is checked,,The decision,0.52
-Can couriers deliver to my dorm?,parcels,Where to collect,,Sending a parcel,0.52
-The bus was late and I missed the first 20 minutes of class,attendance_leave,Coming late,,Illness or an emergency,0.52
-How much does a room change cost?,accommodation,Changing rooms,,Cost,0.51
-My elective clashes with a core subject,add_drop_courses,Full classes and timetable clashes,,Choosing electives,0.51
-cant register for modules online,add_drop_courses,Problems with registration,,How to do it,0.51
-I lost the receipt of my payment,fees,Receipts,,Problems with a payment,0.51
-I forgot my student card today,student_card,Always carry it,,If you lose it,0.51
-Which postcode do I use for online orders?,parcels,Address for online orders,,Sending a parcel,0.51
-Can you tell me the start and end date of next semester?,academic_calendar,February 2027 semester,,September 2026 semester,0.51
-The internet in my dorm is down,it_wifi,Slow or no internet,,Internet in the hostel,0.51
-I can't access my account after changing my phone,it_wifi,IT Office,,Campus ID password,0.51
-Is there group counselling?,counselling,Free and confidential,,To book,0.51
-Is a D a pass?,result_review,Grade table,,Grades,0.51
-How many people share one room?,accommodation,The rooms,,Roommates,0.5
-How many teaching weeks are in the April semester?,academic_calendar,Semesters in a year,,April 2027 semester,0.5
-How do I drop a course?,add_drop_courses,How to do it,,Before you drop a course,0.5
-My passport is with immigration but I need to fly,student_pass,Travel,,Lost or new passport,0.5
-Who can help me pick my courses?,add_drop_courses,How to do it,,Choosing electives,0.5
-How long does my passport have to be valid?,student_pass,What you need,,What the sticker shows,0.49
-Where do I report a missing card?,student_card,If you lose it,,If you find a card,0.49
-Is there a form for counselling?,counselling,To book,,Free and confidential,0.49
-How do I work out my average grade?,result_review,GPA and CGPA,,How your grade is made up,0.49
-How do I return an online order?,parcels,Sending a parcel,,Missing or damaged parcels,0.49
+How do I apply for sick leave?,attendance_leave,Illness or an emergency,,How to ask for leave,0.84
+"I'm from a Chinese independent school, can I get a scholarship?",scholarships,With UEC results,,International students,0.82
+The delivery driver can't find the campus,parcels,Address for online orders,,Missing or damaged parcels,0.81
+Can I order things online to the campus?,parcels,Address for online orders,,Sending a parcel,0.8
+When do I have to return my books?,library,Borrowing,,Returning books,0.78
+Can I bring a Wi-Fi router to the hostel?,it_wifi,Your own router,,Internet in the hostel,0.78
+How many teaching weeks are in the April semester?,academic_calendar,Semesters in a year,,April 2027 semester,0.77
+I forgot my student card today,student_card,Always carry it,,If you lose it,0.77
+How many times can I enter Malaysia with my visa?,student_pass,What the sticker shows,,Travel,0.77
+What are the holidays this semester?,academic_calendar,Next public holidays,,September 2026 semester,0.76
+How much is the hostel deposit?,accommodation,Deposit,,Cost,0.74
+How do I apply for a deferred exam?,final_exams,If you can't take the exam,,Deferred exams,0.74
+Is there a psychologist on campus?,counselling,Free and confidential,,To book,0.74
+How do I change my tutorial class?,add_drop_courses,Full classes and timetable clashes,,How to do it,0.73
+Do we have a holiday in May?,academic_calendar,Later holidays in 2027,,Next public holidays,0.73
+Do I have to write my room number on the parcel?,parcels,Address for online orders,,Rules for collecting,0.73
+Where do I pay the RM50 for the appeal?,result_review,To appeal,,The decision,0.73
+"I have 6 As in my O-Levels, how much do I save?",scholarships,With SPM or O-Level results,,With STPM or A-Level results,0.71
+When is the last day to request a review of my results?,result_review,To appeal,,Your results,0.7
+I had an allergic reaction,clinic,In an emergency,,Opening hours,0.7
+I need a doctor at 3 am,clinic,Open 24 hours nearby,,Opening hours,0.7
+"My passport expires soon, do I need a new one first?",student_pass,What you need,,Lost or new passport,0.69
+Where do I submit a medical certificate for missed classes?,attendance_leave,How to ask for leave,,Illness or an emergency,0.68
+How long is the break between semesters?,academic_calendar,September 2026 semester,,Semesters in a year,0.66
+I need a counsellor right now,counselling,If you can't wait,,To book,0.64
+When did this semester start?,academic_calendar,September 2026 semester,,February 2027 semester,0.64
+Can I swap one subject for another?,add_drop_courses,How to do it,,Full classes and timetable clashes,0.64
+Where do letters for students go?,parcels,Where to collect,,Address for online orders,0.62
+Do we get a day off for Nuzul Al-Quran?,academic_calendar,Next public holidays,,Later holidays in 2027,0.61
+My wallet is gone and my student card was in it,student_card,If you lose it,,Free replacement,0.61
+Is attendance taken in every lecture?,attendance_leave,How attendance is taken,,Minimum,0.59
+Is the clinic open at night?,clinic,Opening hours,,Open 24 hours nearby,0.59
+Where is the lost and found for cards?,student_card,If you find a card,,If you lose it,0.58
+Is 50 marks enough to pass?,result_review,Conditional pass,,Grades,0.58
+What are the important dates this semester?,academic_calendar,September 2026 semester,,February 2027 semester,0.58
+There is no wifi in my hostel room,it_wifi,Slow or no internet,,Internet in the hostel,0.58
+They found my phone in my pocket during the exam,final_exams,Cheating,,Not allowed,0.56
+"I missed the add/drop deadline, what can I do?",add_drop_courses,After the deadline,,Deadline,0.56
+Can I come to counselling with a friend?,counselling,Free and confidential,,To book,0.55
+Where on campus can I pay with my card?,student_card,What you use it for,,Topping up,0.54
+mental health hotline,counselling,If you can't wait,,To book,0.54
+How many electives do I have to take?,add_drop_courses,Choosing electives,,Credits per semester,0.54
+Am I allowed to move out of the hostel after my first year?,accommodation,Living off campus,,Moving out,0.53
+Can you tell me the start and end date of next semester?,academic_calendar,February 2027 semester,,September 2026 semester,0.53
+Can I use a LAN cable in my room?,it_wifi,Internet in the hostel,,Your own router,0.53
+Is there a doctor on campus?,clinic,Opening hours,,Other services,0.52
+My email storage is full,it_wifi,Online storage,,Campus email,0.52
+Can I swap rooms with a friend?,accommodation,Changing rooms,,Roommates,0.52
+How much do I pay for an appeal?,result_review,To appeal,,The decision,0.52
+Can foundation students add an elective?,add_drop_courses,Foundation students,,Choosing electives,0.52
+Is an appeal risky?,result_review,What is checked,,The decision,0.52
+What do I do if I'm ill during the exams?,final_exams,If you can't take the exam,,If something affects your exam,0.51
+I broke my arm,clinic,In an emergency,,Opening hours,0.51
+Is there a phone number for emotional support?,counselling,If you can't wait,,To book,0.51
+How long can I keep a library book?,library,Borrowing,,Renewing or reserving a book,0.5
+"I have 3 As in STPM, how much do I get?",scholarships,With STPM or A-Level results,,With SPM or O-Level results,0.5
+Where is the course registration page?,add_drop_courses,How to do it,,Problems with registration,0.5
+Which clinics are near the campus?,clinic,Open 24 hours nearby,,Where it is,0.5
+I registered for the wrong module by mistake,add_drop_courses,How to do it,,Problems with registration,0.49
+I'm ill and want to drop one course now,add_drop_courses,After the deadline,,How to do it,0.49
 Can I take books home?,library,Borrowing,,Returning books,0.49
-In which month does the next semester begin?,academic_calendar,February 2027 semester,,September 2026 semester,0.49
-Is 16 September a holiday?,academic_calendar,Later holidays in 2027,,Next public holidays,0.49
-I want to see a psychologist,counselling,To book,,Free and confidential,0.48
-How do I apply for sick leave?,attendance_leave,Illness or an emergency,,How to ask for leave,0.48
-Is there a doctor on campus?,clinic,Opening hours,,Other services,0.48
-When does the new semester start?,academic_calendar,February 2027 semester,,September 2026 semester,0.48
-Who do I ask about a lost package?,parcels,Missing or damaged parcels,,Rules for collecting,0.48
-scholarship renewal requirements,scholarships,Keeping it,,Merit scholarships,0.48
-Do I get my rent back if I move out early?,accommodation,Moving out,,When to pay the rent,0.47
-Do you have scholarships for STPM students?,scholarships,With STPM or A-Level results,,Merit scholarships,0.47
-Where on campus can I pay with my card?,student_card,What you use it for,,Topping up,0.47
-I broke my arm,clinic,In an emergency,,Opening hours,0.47
-I need my library book for another week,library,Renewing or reserving a book,,Late or lost books,0.47
-Where is the library catalogue?,library,Finding a book,,Where it is,0.47
-I can't find my parcel in the parcel room,parcels,Missing or damaged parcels,,Where to collect,0.46
-My flight is delayed and I can't be back for the first week,attendance_leave,Illness or an emergency,,Planned leave,0.46
-Who can I talk to when I feel bad?,counselling,To book,,What it helps with,0.46
-Is there a Pos Laju on campus?,parcels,Sending a parcel,,Address for online orders,0.46
-How much of the fee is returned if I stop studying?,fees,Refunds,,Tuition,0.46
-hostel check in date,accommodation,Moving in,,Moving out,0.46
-My parents want to send me a box from home,parcels,Address for online orders,,Sending a parcel,0.46
-Do I need a medical certificate if I miss one class?,attendance_leave,Illness or an emergency,,Accepted reasons,0.45
-Do I need a multiple entry visa?,student_pass,Travel,,What you need,0.45
-"I'm Bumiputera, how much support do I get?",scholarships,Study grants,,Loans,0.45
-Where is the course registration page?,add_drop_courses,How to do it,,Problems with registration,0.45
-Are there extra costs for international students?,fees,Fees besides tuition,,Tuition,0.45
-"My plane lands at night, can I still get into my room?",accommodation,Moving in,,Curfew and visitors,0.45
-fees due date,fees,Deadline,,Late payment,0.45
-Can I see a counsellor this week?,counselling,To book,,If you can't wait,0.45
-Which clinics are near the campus?,clinic,Open 24 hours nearby,,Where it is,0.44
-When is revision week?,academic_calendar,September 2026 semester,,April 2027 semester,0.44
-There are cockroaches in my unit,accommodation,Repairs,,"Pets, smoking and alcohol",0.44
-How many weeks does the visa renewal take?,student_pass,How long it takes,,Renewal,0.44
-Can I swap rooms with a friend?,accommodation,Changing rooms,,Roommates,0.44
-"There was an accident on campus, who do I call?",clinic,In an emergency,,Insurance,0.44
-Where is my statement of account?,fees,What you still have to pay,,Bank transfer,0.44
+"My mum sent me a package, where is it?",parcels,Where to collect,,Missing or damaged parcels,0.49
+When is the Chinese New Year break?,academic_calendar,Next public holidays,,September 2026 semester,0.49
+mental health help for students,counselling,To book,,What it helps with,0.48
+Can I lose my study grant?,scholarships,Keeping it,,Study grants,0.48
+How do I track my parcel?,parcels,Missing or damaged parcels,,Rules for collecting,0.48
+Is there a parcel locker?,parcels,Where to collect,,Rules for collecting,0.48
+How long is the break in January?,academic_calendar,September 2026 semester,,Next public holidays,0.48
+When do the doors of the exam hall close?,final_exams,On the day,,Dates,0.47
+Do I need a medical certificate if I miss one class?,attendance_leave,Illness or an emergency,,Accepted reasons,0.47
+Where do I find my courses on Moodle?,it_wifi,Moodle,,Problems with Moodle,0.47
+When can I pick up my parcel?,parcels,Opening hours,,Rules for collecting,0.47
+I want to return my Shopee order,parcels,Sending a parcel,,Missing or damaged parcels,0.47
+How can counselling help me?,counselling,What it helps with,,Free and confidential,0.47
+When do I have to be back on campus after the break?,academic_calendar,February 2027 semester,,September 2026 semester,0.47
+When do the January exams start?,academic_calendar,September 2026 semester,,February 2027 semester,0.46
+cant register for modules online,add_drop_courses,Problems with registration,,How to do it,0.46
+What can I take into the exam room?,final_exams,What to bring,,Not allowed,0.46
+Is there a second chance if I miss the final exam?,final_exams,Deferred exams,,If you fail,0.46
+How long is the break after the July exams?,academic_calendar,April 2027 semester,,September 2026 semester,0.46
+My student card was stolen,student_card,Free replacement,,If you lose it,0.46
+I got a message that my parcel was delivered but where is it?,parcels,Where to collect,,Missing or damaged parcels,0.45
+Can I get a package sent to my block?,parcels,Where to collect,,Sending a parcel,0.45
+Can I receive letters at the university?,parcels,Address for online orders,,Sending a parcel,0.45
+When are the exams of the short semester?,academic_calendar,February 2027 semester,,September 2026 semester,0.45
+check out time hostel,accommodation,Moving out,,Moving in,0.44
+"My passport is still at the immigration office, when do I get it back?",student_pass,How long it takes,,Lost or new passport,0.44
 Do I have to sign in every class?,attendance_leave,How attendance is taken,,Minimum,0.44
-Can I choose an elective from another faculty?,add_drop_courses,Choosing electives,,How to do it,0.44
-"I overslept and missed my tutorial, does it count as absent?",attendance_leave,Accepted reasons,,Minimum,0.44
-My parents need proof that I paid,fees,Receipts,,If you can't pay on time,0.44
-What is the date of the first lecture?,academic_calendar,February 2027 semester,,September 2026 semester,0.43
-Can I write my exam in pencil?,final_exams,What to bring,,Not allowed,0.43
-Is there someone I can talk to about my problems?,counselling,To book,,If you can't wait,0.43
-Is my eVAL ready?,student_pass,EMGS,,Your first pass,0.43
-My student pass runs out in March,student_pass,Renewal,,If you are too late,0.43
-I forgot to renew my visa,student_pass,If you are too late,,Renewal,0.43
-"My brother studies here too, do we get a discount?",scholarships,Study grants,,With STPM or A-Level results,0.43
-What is the library fine per day?,library,Late or lost books,,Opening hours,0.43
-What are the important dates this semester?,academic_calendar,September 2026 semester,,February 2027 semester,0.42
-Does the library have this book?,library,Finding a book,,Suggesting a book,0.42
-"The campus doctor has gone home, where can I go now?",clinic,Open 24 hours nearby,,Where it is,0.42
-Can I skip a tutorial?,attendance_leave,Minimum,,Missed tests and labs,0.42
-When does the short semester start?,academic_calendar,February 2027 semester,,September 2026 semester,0.42
-What is my username?,it_wifi,Campus ID password,,IT Office,0.41
-I think I left my student card on the bus,student_card,If you lose it,,Always carry it,0.41
-Where can I find all semester dates?,academic_calendar,The official calendars,,February 2027 semester,0.41
-visa renewal documents,student_pass,What you need,,How long it takes,0.41
-How much can I save with a scholarship?,scholarships,Merit scholarships,,Keeping it,0.41
-Can I read a textbook online?,library,E-books and articles,,Suggesting a book,0.41
-Did I fail if I got a D?,result_review,Grade table,,If you fail,0.41
-scholarship for diploma students,scholarships,From Foundation to a degree,,Merit scholarships,0.4
-Is there a second chance if I miss the final exam?,final_exams,Deferred exams,,If you fail,0.4
-How long does it take to renew my pass?,student_pass,How long it takes,,Renewal,0.4
-Do all subjects end with an exam?,final_exams,Courses without an exam,,If you fail,0.4
-How do I find the campus doctor?,clinic,Where it is,,Open 24 hours nearby,0.4
-My wallet is gone and my student card was in it,student_card,If you lose it,,Free replacement,0.4
-How do I ask for a later payment date?,fees,If you can't pay on time,,Deadline,0.4
-Where do I hand in the Add/Drop Form?,add_drop_courses,Foundation students,,How to do it,0.4
-Where can I get a new student card?,student_card,If you lose it,,New students,0.4
-What grade is 72 marks?,result_review,Grade table,,Grades,0.39
-Is 50 marks enough to pass?,result_review,Conditional pass,,Grades,0.39
-There are no seats left in my elective,add_drop_courses,Full classes and timetable clashes,,Problems with registration,0.39
-how much does the visa renewal cost,student_pass,Cost,,Renewal,0.39
-Do I need a visa to study in Malaysia?,student_pass,Your first pass,,Travel,0.39
-What results do I need to get a scholarship?,scholarships,Merit scholarships,,How to apply,0.39
-I lost a library book,library,Late or lost books,,Finding a book,0.39
-What does the sticker in my passport mean?,student_pass,What the sticker shows,,How long it takes,0.39
-What time does the clinic close?,clinic,Opening hours,,Open 24 hours nearby,0.38
-How many days do I have to send my medical certificate?,attendance_leave,Illness or an emergency,,How to ask for leave,0.38
-My parents can't pay this semester's fees on time,fees,If you can't pay on time,,Late payment,0.38
-Can I buy stamps on campus?,parcels,Sending a parcel,,Address for online orders,0.38
-I can't find the book that I borrowed,library,Late or lost books,,Finding a book,0.38
-Is there a free room in the hostel?,accommodation,How to apply,,Who can get a room,0.37
-Does my card open the doors?,student_card,What you use it for,,Always carry it,0.37
-mental health help for students,counselling,To book,,What it helps with,0.37
-Can I challenge the mark for my assignment?,result_review,What is checked,,To appeal,0.37
-What type of visa do I have?,student_pass,What the sticker shows,,Your first pass,0.37
-Where can I get my mail?,parcels,Where to collect,,Sending a parcel,0.37
-Somebody is bleeding a lot,clinic,In an emergency,,Opening hours,0.37
-Can my visa renewal be refused because of bad grades?,student_pass,What you need,,If you are too late,0.36
-Is the dorm only for first-year students?,accommodation,Who can get a room,,Living off campus,0.36
-Will I get a message when my parcel arrives?,parcels,Rules for collecting,,Opening hours,0.36
-Does the university close on Labour Day?,academic_calendar,Later holidays in 2027,,September 2026 semester,0.36
-When do I have to apply for a room?,accommodation,How to apply,,Who can get a room,0.35
-When does the academic year start?,academic_calendar,September 2026 semester,,February 2027 semester,0.35
-The guard asked for my student card,student_card,Always carry it,,Free replacement,0.35
-Can I leave the book at the counter?,library,Returning books,,Renewing or reserving a book,0.35
-How do I make an appointment with the doctor?,clinic,Other services,,Opening hours,0.35
-How early do I have to apply for a new visa?,student_pass,Renewal,,Your first pass,0.35
-"I missed my midterm, can I take it later?",attendance_leave,Missed tests and labs,,Coming late,0.35
-Can I re-enter Malaysia with my student visa?,student_pass,Travel,,Your first pass,0.35
-Can my parents pay from abroad?,fees,How to pay,,If you can't pay on time,0.34
-Is the scholarship for one year or for the whole degree?,scholarships,Keeping it,,From Foundation to a degree,0.34
-How long can I keep a library book?,library,Borrowing,,Renewing or reserving a book,0.34
-The book I need is checked out by someone else,library,Renewing or reserving a book,,Late or lost books,0.34
-When is the semester holiday?,academic_calendar,September 2026 semester,,Next public holidays,0.34
-How do I reset my email password?,it_wifi,Campus email,,Campus ID password,0.34
-"My visa ends in three months, what should I do?",student_pass,Renewal,,When your studies end,0.34
-Is there an eye doctor on campus?,clinic,Other services,,Opening hours,0.33
-What do I do with my visa when I graduate?,student_pass,When your studies end,,Your first pass,0.33
-How long will immigration keep my passport?,student_pass,How long it takes,,What you need,0.33
-How do I get internet in my dorm room?,it_wifi,Internet in the hostel,,Slow or no internet,0.33
-Is there a penalty for paying after the deadline?,fees,Late payment,,Deadline,0.33
-What happens if I fail the final exam?,final_exams,If you fail,,Deferred exams,0.32
-"Is the RM1,000 deposit refundable?",fees,Fees besides tuition,,Refunds,0.32
-How many marks do I need for a B?,result_review,Grade table,,Grades,0.32
-How do I know if I passed?,result_review,Grades,,Improving a grade,0.32
-The lecturer added up my points wrong,result_review,To appeal,,How your grade is made up,0.32
-How do I ask for a re-mark?,result_review,To appeal,,What is checked,0.32
-How do I find my exam venue?,final_exams,Dates,,Your seat,0.32
-I haven't received my student card yet,student_card,New students,,Always carry it,0.32
-Where can I recharge my card?,student_card,Topping up,,If you lose it,0.32
-Who do I tell if I can't come to my exam?,final_exams,If you can't take the exam,,To be allowed in,0.32
-which room is my final paper in,final_exams,Dates,,What to bring,0.32
-Am I allowed to move out of the hostel after my first year?,accommodation,Living off campus,,Moving out,0.32
-There was a student card on the floor in the canteen,student_card,If you find a card,,What you use it for,0.32
-Do I still owe the university money?,fees,What you still have to pay,,Refunds,0.32
-Can I connect my PlayStation to the campus network?,it_wifi,Your own router,,Internet in the hostel,0.31
-What else do I have to pay in my first year?,fees,Fees besides tuition,,What you still have to pay,0.31
-Where do I send my payment slip?,fees,Bank transfer,,How to pay,0.31
-"I live near the campus, can I still get a room?",accommodation,Who can get a room,,How to apply,0.31
-clinic open on weekends,clinic,Opening hours,,Open 24 hours nearby,0.31
-Where do I pay for a new student card?,student_card,If you lose it,,What you use it for,0.31
-What does Education Malaysia do?,student_pass,EMGS,,Your first pass,0.31
-Are lectures cancelled on Labour Day?,academic_calendar,Later holidays in 2027,,September 2026 semester,0.3
-I can't afford to pay the full amount now,fees,If you can't pay on time,,What you still have to pay,0.3
-Is there a book drop box?,library,Returning books,,Finding a book,0.3
-What is not allowed in the hostel?,accommodation,"Pets, smoking and alcohol",,Cooking and appliances,0.3
-How do I reach the campus network when I'm not on campus?,it_wifi,VPN,,Internet in the hostel,0.3
-deferment form final exam,final_exams,If you can't take the exam,,Deferred exams,0.3
-Can I add one more course to my timetable?,add_drop_courses,How to do it,,Full classes and timetable clashes,0.29
-Can I postpone my final exam?,final_exams,If you can't take the exam,,Deferred exams,0.29
-Do I have to come to every lecture?,attendance_leave,Minimum,,How attendance is taken,0.29
-Can I share a room with my friend?,accommodation,Roommates,,The rooms,0.29
-Is there a kitchen in the hostel?,accommodation,Cooking and appliances,,The rooms,0.29
-Is there a make-up exam?,final_exams,Deferred exams,,What to bring,0.29
-Can I save a place in the library for my friend?,library,Keeping a seat,,Returning books,0.28
-"I left my card at home, how do I get into the building?",student_card,Always carry it,,If you find a card,0.28
-I missed my exam without telling anyone,final_exams,Deferred exams,,If something affects your exam,0.28
-I added a course but it isn't in my timetable,add_drop_courses,Problems with registration,,How to do it,0.28
-What do I do with a card that isn't mine?,student_card,If you find a card,,Free replacement,0.28
-Is there an award for the best students?,scholarships,Merit scholarships,,With STPM or A-Level results,0.27
-My lecturer marked me absent by mistake,attendance_leave,How attendance is taken,,Missed tests and labs,0.27
-"I got an F, what can I do?",result_review,If you fail,,What is checked,0.27
-A-Level scholarship,scholarships,With STPM or A-Level results,,From Foundation to a degree,0.27
-My flight is on the day of my exam,final_exams,If you can't take the exam,,On the day,0.27
-Is my student pass ready?,student_pass,How long it takes,,Your first pass,0.27
-"I'm not going home in the break, can I stay in my room?",accommodation,Semester breaks,,Curfew and visitors,0.27
-Can I get a package sent to my block?,parcels,Where to collect,,Sending a parcel,0.27
-How do I open the databases of the library?,library,E-books and articles,,Where it is,0.27
-Where can I see my tuition bill?,fees,What you still have to pay,,Receipts,0.26
-When can I leave the exam hall?,final_exams,Leaving the room,,On the day,0.26
-What are the requirements to take the final exam?,final_exams,To be allowed in,,If you can't take the exam,0.26
-Who can answer my visa questions?,student_pass,Office hours,,Your first pass,0.26
-"I'm away this week, who can get my parcel?",parcels,Rules for collecting,,Sending a parcel,0.26
-I can't log in to my student account,it_wifi,Campus ID password,,Campus email,0.26
+When does the summer break start?,academic_calendar,April 2027 semester,,September 2026 semester,0.44
+My i-Kad has expired,student_pass,i-Kad,,If you are too late,0.44
+Does the university have a psychologist?,counselling,Free and confidential,,To book,0.44
+What is the last week to withdraw from a course?,add_drop_courses,After the deadline,,Deadline,0.43
+I broke my hand and can't write in the exam,final_exams,If something affects your exam,,If you can't take the exam,0.43
+Do I have to come to every lecture?,attendance_leave,Minimum,,How attendance is taken,0.42
+Can I use a calculator in the finals?,final_exams,What to bring,,Not allowed,0.42
+What payment methods are there?,fees,How to pay,,Cards,0.42
+"I felt sick during the exam, what now?",final_exams,If something affects your exam,,If you can't take the exam,0.42
+"I live near the campus, can I still get a room?",accommodation,Who can get a room,,How to apply,0.42
+Does my card open the doors?,student_card,What you use it for,,Always carry it,0.42
+How do I find the campus doctor?,clinic,Where it is,,Other services,0.42
+What photo do I need for my student card?,student_card,New students,,Wrong photo or name,0.42
+How will I get the appeal result?,result_review,The decision,,To appeal,0.42
+How do I book a seat?,library,Keeping a seat,,Study rooms,0.41
+clinic open on weekends,clinic,Opening hours,,Open 24 hours nearby,0.41
+Is there a Pos Laju on campus?,parcels,Sending a parcel,,Where to collect,0.41
+Is a cheat sheet allowed?,final_exams,Not allowed,,Cheating,0.41
+Where do I hand in my passport?,student_pass,Office hours,,Lost or new passport,0.41
+Who do I ask about financial aid?,scholarships,Loans,,How to apply,0.41
+Can I lose my student pass if I miss too many classes?,attendance_leave,International students,,Minimum,0.4
+What do they look at when I appeal?,result_review,What is checked,,The decision,0.4
+I'm stuck in traffic and will be late for my exam,final_exams,On the day,,If you can't take the exam,0.4
+The library staff removed my things,library,Keeping a seat,,Late or lost books,0.4
+When does my student pass expire?,student_pass,What the sticker shows,,Renewal,0.4
+Is there someone I can talk to at the weekend?,counselling,If you can't wait,,Opening hours,0.4
+How do I work out my average grade?,result_review,GPA and CGPA,,How your grade is made up,0.39
+How do I reset my email password?,it_wifi,Campus email,,Hacked or strange emails,0.39
+"My plane lands at night, can I still get into my room?",accommodation,Moving in,,Curfew and visitors,0.39
+eservices.xmu.edu.my not working,it_wifi,E-Services,,Problems with Moodle,0.39
+Where can I see which courses I am registered for?,add_drop_courses,How to do it,,Problems with registration,0.39
+When should I come back to Malaysia for the new semester?,academic_calendar,February 2027 semester,,September 2026 semester,0.39
+Where do I upload my photo for the card?,student_card,New students,,Wrong photo or name,0.39
+Where do I get my visa sticker?,student_pass,How long it takes,,What the sticker shows,0.38
+How many weeks does the visa renewal take?,student_pass,How long it takes,,Renewal,0.38
+Where do I put my phone during the exam?,final_exams,Not allowed,,Your seat,0.38
+It says my account is disabled,it_wifi,IT Office,,Campus ID password,0.37
+The courier says he left my parcel at the guardhouse,parcels,Missing or damaged parcels,,Where to collect,0.37
+I dropped my card somewhere on campus,student_card,If you lose it,,If you find a card,0.37
+I think I left my student card on the bus,student_card,If you lose it,,Always carry it,0.37
+how long are packages stored,parcels,Rules for collecting,,Where to collect,0.37
+I returned my book a week late,library,Late or lost books,,Returning books,0.37
+Can I leave the book at the counter?,library,Returning books,,Renewing or reserving a book,0.37
+Is there a make-up exam?,final_exams,Deferred exams,,What to bring,0.37
+deferment form final exam,final_exams,If you can't take the exam,,Deferred exams,0.36
+My passport is with immigration but I need to fly,student_pass,Travel,,Lost or new passport,0.36
+Will I get a message when my parcel arrives?,parcels,Rules for collecting,,Where to collect,0.36
+I added a course but it isn't in my timetable,add_drop_courses,Problems with registration,,Deadline,0.35
+Where do I hand in the Add/Drop Form?,add_drop_courses,Foundation students,,How to do it,0.35
+Is the scholarship for one year or for the whole degree?,scholarships,Keeping it,,Merit scholarships,0.35
+Can I appeal a second time?,result_review,The decision,,What is checked,0.35
+Is there a free room in the hostel?,accommodation,How to apply,,Who can get a room,0.35
+Is the dorm only for first-year students?,accommodation,Who can get a room,,Living off campus,0.35
+How long does my passport have to be valid?,student_pass,What you need,,What the sticker shows,0.35
+Can second-year students live in the hostel?,accommodation,Who can get a room,,Living off campus,0.35
+I can't find my parcel in the parcel room,parcels,Missing or damaged parcels,,Where to collect,0.35
+Can I reserve a book that is on loan?,library,Renewing or reserving a book,,Borrowing,0.35
+Do I have to move out between two semesters?,accommodation,Semester breaks,,Moving out,0.34
+How do I reach the campus network when I'm not on campus?,it_wifi,VPN,,Wi-Fi,0.34
+Is it too late to add a class now?,add_drop_courses,Deadline,,Full classes and timetable clashes,0.34
+I missed my exam without telling anyone,final_exams,Deferred exams,,If you can't take the exam,0.34
+Can I skip a tutorial?,attendance_leave,Minimum,,Missed tests and labs,0.34
+Which room is the cheapest?,accommodation,Cost,,Changing rooms,0.33
+I couldn't come to my presentation,attendance_leave,Missed tests and labs,,Coming late,0.33
+scholarship for diploma students,scholarships,From Foundation to a degree,,Merit scholarships,0.33
+"I overslept and missed my tutorial, does it count as absent?",attendance_leave,Accepted reasons,,Missed tests and labs,0.33
+What counts as a good reason to miss an exam?,final_exams,If you can't take the exam,,Deferred exams,0.33
+How long do the finals last?,final_exams,Dates,,On the day,0.33
+"The library doesn't have my textbook, can they order it?",library,Suggesting a book,,Late or lost books,0.33
+How do I know my parcel is here?,parcels,Rules for collecting,,Where to collect,0.33
+How many marks do I need for a B?,result_review,Grade table,,Grades,0.33
+how much does the visa renewal cost,student_pass,Cost,,Renewal,0.33
+How do I get internet in my dorm room?,it_wifi,Internet in the hostel,,Wi-Fi,0.32
+"I have 52 marks, is that okay?",result_review,Conditional pass,,Grade table,0.32
+Do I need a visa to study in Malaysia?,student_pass,Your first pass,,Travel,0.32
+Can I get my tuition fee back if I withdraw?,fees,Refunds,,Late payment,0.32
+My parents can't pay this semester's fees on time,fees,If you can't pay on time,,Late payment,0.32
+Is there a penalty for paying after the deadline?,fees,Late payment,,Deadline,0.32
+"I have 60 in coursework but 35 in the final, did I pass?",result_review,Grades,,How your grade is made up,0.32
+How long does it take to renew my pass?,student_pass,How long it takes,,Renewal,0.32
+Is there an eye doctor on campus?,clinic,Other services,,Opening hours,0.32
+Can I see a counsellor this week?,counselling,To book,,If you can't wait,0.31
+When does the academic year start?,academic_calendar,September 2026 semester,,The official calendars,0.31
+When do I have to apply for a room?,accommodation,How to apply,,Who can get a room,0.31
+Where do I pay for a new student card?,student_card,If you lose it,,New students,0.31
+My student pass ran out last week,student_pass,If you are too late,,Renewal,0.31
+Who can answer my visa questions?,student_pass,Office hours,,What the sticker shows,0.31
+Does the university close on Labour Day?,academic_calendar,Later holidays in 2027,,Next public holidays,0.3
+"The campus doctor has gone home, where can I go now?",clinic,Open 24 hours nearby,,Where it is,0.3
+How do I make an appointment with the doctor?,clinic,Other services,,Opening hours,0.3
+Can someone else use my student card?,student_card,Always carry it,,What you use it for,0.3
+I can't find the book that I borrowed,library,Late or lost books,,Finding a book,0.3
+My lecturer marked me absent by mistake,attendance_leave,How attendance is taken,,Missed tests and labs,0.3
+I need a letter from a doctor,clinic,Medical certificates,,Other services,0.29
+There are insects in my room,accommodation,Repairs,,The rooms,0.29
+"I missed a class, what should I do?",attendance_leave,Illness or an emergency,,Missed tests and labs,0.29
+The book I need is checked out by someone else,library,Renewing or reserving a book,,Late or lost books,0.29
+I can't access my account after changing my phone,it_wifi,IT Office,,Campus ID password,0.28
+My elective clashes with a core subject,add_drop_courses,Full classes and timetable clashes,,Choosing electives,0.28
+Can I add one more course to my timetable?,add_drop_courses,How to do it,,Deadline,0.28
+What type of visa do I have?,student_pass,What the sticker shows,,Your first pass,0.27
+Who do I tell if I can't come to my exam?,final_exams,If you can't take the exam,,If something affects your exam,0.27
+Do you have scholarships for STPM students?,scholarships,With STPM or A-Level results,,Merit scholarships,0.26
+Where can I recharge my card?,student_card,Topping up,,If you lose it,0.26
+Can I connect my PlayStation to the campus network?,it_wifi,Your own router,,VPN,0.26
+Can I share a room with my friend?,accommodation,Roommates,,The rooms,0.26
+Does the library have this book?,library,Finding a book,,Suggesting a book,0.26
+Do I still owe the university money?,fees,What you still have to pay,,Late payment,0.25
+How do I tell my lecturer that I can't come to class?,attendance_leave,How to ask for leave,,Coming late,0.25
+I can't log in to my student account,it_wifi,Campus ID password,,Campus email,0.25
 Where can I see until when my visa is valid?,student_pass,What the sticker shows,,How long it takes,0.25
-"I have 6 As in my O-Levels, how much do I save?",scholarships,With SPM or O-Level results,,Merit scholarships,0.25
-"I cut my finger, where can I get a bandage?",clinic,Opening hours,,Dentist,0.25
-Can a friend sleep in my room?,accommodation,Curfew and visitors,,"Pets, smoking and alcohol",0.25
-Does the library have e-books?,library,E-books and articles,,Finding a book,0.24
-How much credit is on my campus card?,student_card,Topping up,,What you use it for,0.24
-Can I study in the library at night?,library,Opening hours,,Food and drinks,0.24
-How do I tell my lecturer that I can't come to class?,attendance_leave,How to ask for leave,,Coming late,0.24
-What are the exam rules?,final_exams,On the day,,Courses without an exam,0.23
-Can I get my prescription at the clinic?,clinic,Medicine and tests,,Cost,0.23
-How do I use the e-payment portal?,fees,How to pay,,Problems with a payment,0.23
-Can I rent an apartment outside?,accommodation,Living off campus,,When to pay the rent,0.23
-What is XMDrive?,it_wifi,Online storage,,IT Office,0.23
-How do I get online on campus?,it_wifi,Wi-Fi,,E-Services,0.22
-The library staff removed my things,library,Keeping a seat,,Late or lost books,0.21
-How late can I play music in the dorm?,accommodation,Noise,,Moving out,0.21
-How do I log in to Teams?,it_wifi,Office apps and Teams,,E-Services,0.21
-Can I get extra time in the exam because of my dyslexia?,final_exams,If something affects your exam,,On the day,0.21
-Can I have a hamster?,accommodation,"Pets, smoking and alcohol",,The rooms,0.2
-How much is added for each late week?,fees,Late payment,,Deadline,0.2
-scolarship requirements,scholarships,Merit scholarships,,How to apply,0.2
-There are insects in my room,accommodation,Repairs,,The rooms,0.2
-Where do I go for an X-ray?,clinic,Hospitals,,Other services,0.19
-I forgot to pay my fees on time,fees,Late payment,,Problems with a payment,0.19
-Is alcohol allowed in the dorm?,accommodation,"Pets, smoking and alcohol",,Curfew and visitors,0.18
-"The class I want is already full, can I still get in?",add_drop_courses,Full classes and timetable clashes,,Retaking a course,0.17
-"I have a job interview next month, can I miss class?",attendance_leave,Planned leave,,Minimum,0.16
-supplementary exam,final_exams,If you fail,,If you can't take the exam,0.15
-Can I keep a cat in my room?,accommodation,"Pets, smoking and alcohol",,Semester breaks,0.13
+What is the library fine per day?,library,Late or lost books,,Opening hours,0.24
+hostel rent deadline,accommodation,When to pay the rent,,Moving in,0.24
+How early do I have to apply for a new visa?,student_pass,Renewal,,Your first pass,0.24
+How late can I play music in the dorm?,accommodation,Noise,,Curfew and visitors,0.24
+Do the canteens take my student card?,student_card,What you use it for,,Always carry it,0.24
+I'm in Foundation and want to drop a subject,add_drop_courses,Foundation students,,After the deadline,0.24
+"I got an F, what can I do?",result_review,If you fail,,To appeal,0.24
+Where can I see how my course is graded?,result_review,How your grade is made up,,Your results,0.23
+My flight is on the day of my exam,final_exams,If you can't take the exam,,On the day,0.23
+Can I be deported if my pass has expired?,student_pass,If you are too late,,Travel,0.23
+"I cut my finger, where can I get a bandage?",clinic,Opening hours,,Medicine and tests,0.23
+Is there a book drop box?,library,Returning books,,Finding a book,0.23
+Is my student pass ready?,student_pass,How long it takes,,What the sticker shows,0.22
+My mark for this course is lower than I expected,result_review,To appeal,,Improving a grade,0.21
+Is there an award for the best students?,scholarships,Merit scholarships,,With UEC results,0.21
+"I'm Bumiputera, how much support do I get?",scholarships,Study grants,,Loans,0.2
+Is a hostel place guaranteed?,accommodation,Who can get a room,,Deposit,0.2
+When does the hostel gate close?,accommodation,Curfew and visitors,,Moving out,0.19
+How do I log in to Teams?,it_wifi,Office apps and Teams,,Campus ID password,0.18
+Where do I go for an X-ray?,clinic,Hospitals,,Dentist,0.18
+What are the exam rules?,final_exams,On the day,,Dates,0.16
+Can I have a hamster?,accommodation,"Pets, smoking and alcohol",,Cooking and appliances,0.14
+Can I get extra time in the exam because of my dyslexia?,final_exams,If something affects your exam,,If you can't take the exam,0.13
+Can I keep a cat in my room?,accommodation,"Pets, smoking and alcohol",,The rooms,0.12

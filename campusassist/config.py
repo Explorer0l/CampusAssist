@@ -16,8 +16,8 @@ STUDENT_QUESTIONS = ROOT / "data" / "student_questions.csv"
 # Only for trying the code out and for the tests, never for the report
 SAMPLE_QUESTIONS = ROOT / "tests" / "sample_questions.csv"
 
-# Ready-made model for the meaning of a text, from huggingface.co/sentence-transformers/all-MiniLM-L6-v2
-SENTENCE_MODEL = ROOT / "models" / "all-MiniLM-L6-v2"
+# Ready-made model for the meaning of a text, from huggingface.co/BAAI/bge-large-en-v1.5
+SENTENCE_MODEL = ROOT / "models" / "bge-large-en-v1.5"
 
 # Made by our scripts
 MODEL = ROOT / "models" / "model.joblib"

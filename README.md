@@ -4,8 +4,8 @@ CampusAssist is a web chatbot that answers new students' questions about univers
 
 ## How it works
 
-1. **Fixed rules** handle greetings, questions about the chatbot, requests to talk to a person and crisis messages.
-2. **A ready-made language model**, [all-MiniLM-L6-v2](models/all-MiniLM-L6-v2/README.md), turns the question into 384 numbers that stand for its meaning. "Can I keep a cat in my room?" and "Are pets allowed?" share no words, but they get similar numbers. The model is free and runs on our laptop, without the internet.
+1. **Fixed rules** handle greetings, questions about the chatbot, requests to talk to a person and urgent messages. Someone who is in danger or in a crisis gets phone numbers at once, and these messages are never logged.
+2. **A ready-made language model**, [bge-large-en-v1.5](models/bge-large-en-v1.5/README.md), turns the question into 1024 numbers that stand for its meaning. "Can I keep a cat in my room?" and "Are pets allowed?" share no words, but they get similar numbers. The model is free and runs on our laptop, without the internet.
 3. **A topic model**, trained on our practice questions, picks one of 15 topics or sees that the question is about something else. It learns from the meaning, the words and groups of letters (TF-IDF), so spelling mistakes do little harm.
 4. **A fact model** for that topic, also trained on our questions, picks the fact that answers the question.
 5. **Two confidence checks** choose the reply:
@@ -20,14 +20,17 @@ The chatbot never writes its own sentences. Every answer is a fact from our CSV 
 
 ## Run the chatbot
 
-Do the [setup](#setup) once. The models that we train are not stored in Git, so train them before the first start. This takes about a minute:
+Do the [setup](#setup) once. The models that we train are not stored in Git. If you don't have `models/model.joblib` from the zip file of our project, train them before the first start. This takes about a minute and a half:
 
 ```
 python train.py
-python app.py
 ```
 
-Then open http://127.0.0.1:8000. Press Ctrl+C to stop the chatbot.
+Start the chatbot, then open http://127.0.0.1:8000. Press Ctrl+C to stop it.
+
+```
+python app.py
+```
 
 To let testers open the chatbot on their phones, start it with `python app.py --host 0.0.0.0` and open `http://<IP address of the laptop>:8000` on the same Wi-Fi.
 
@@ -52,7 +55,7 @@ Edit these in Google Sheets or Excel and save them as CSV. In Excel, choose "CSV
 | `practice_questions.csv` | `question`, `topic`, `fact`, `author` | The questions that our models learn from, about 100 for each topic. `fact` is the label of the fact that answers the question. It is empty if none does |
 | `answers.csv` | `topic`, `fact_1` to `fact_5`, `contact`, `link`, `source`, `written_by`, `checked_by` | One row for each topic, with its 3 to 5 main facts |
 | `details.csv` | `topic`, `fact`, `source`, `written_by`, `checked_by` | More facts, one in each row. The chatbot picks its answers from the facts in both files |
-| `contacts.csv` | `used_for`, `name`, `phone`, `details`, `link`, `source`, `checked_by` | Shown for crisis messages and behind the "Urgent help" button (`crisis`), and when we are not sure (`staff`). Compare each one with its source |
+| `contacts.csv` | `used_for`, `name`, `phone`, `details`, `link`, `source`, `checked_by` | Shown when someone is in danger (`emergency`), for crisis messages and behind the "Urgent help" button (`crisis`), and when we are not sure (`staff`). Compare each one with its source |
 | `student_questions.csv` | `question`, `topic`, `fact` | The 150 questions from testers. Without `fact`, the final test can only score the topics. Git ignores this file, so that nobody trains on it before the final test |
 
 Questions that are not about our 15 topics have one of two special topics:
@@ -74,7 +77,7 @@ In `contact`, put commas between the place, the phone number and the email addre
 | --- | --- | --- |
 | `campusassist/` | The chatbot's logic: rules, models, answers and log | Shahzod and Ali |
 | `data/` | Practice questions, facts and contacts, as CSV files | Kailas and Adinka |
-| `models/` | The ready-made language model with its license, and our own models, made by `train.py` (not stored in Git) | Shahzod |
+| `models/` | The ready-made language model with its license, and our own models, made by `train.py`. Git ignores both model files, `model_quantized.onnx` and `model.joblib` | Shahzod |
 | `reports/` | Scores and charts for the report | Shahzod |
 | `templates/` and `static/` | The chat page: HTML, CSS, JavaScript, pictures, icons and the font Sofia Sans, which is free to use under the license beside it. A new topic needs an icon with its short name in `static/icons.svg` | Ali |
 | `tests/` | Tests, run with pytest | Everyone |
@@ -103,10 +106,22 @@ pip install -r requirements.txt
 
 If PowerShell refuses to run `Activate.ps1`, skip that line and use `.venv\Scripts\python` instead of `python` in every command, for example `.venv\Scripts\python -m pip install -r requirements.txt`.
 
+Then get the ready-made language model. Its file, `model_quantized.onnx` (337 MB), is too big for GitHub. Take it from the zip file of our project or [download it](models/bge-large-en-v1.5/README.md), and put it into `models/bge-large-en-v1.5/`.
+
 ## Tests
 
-Run all tests after a change. They take about 10 seconds.
+Run all tests after a change. They take about 15 seconds.
 
 ```
 python -m pytest
 ```
+
+## Zip file of the project
+
+To pass the project on with both model files, commit your changes, run `python train.py` if the questions or facts have changed, and then make a zip file beside the project folder:
+
+```
+git archive -o ../CampusAssist.zip --prefix=CampusAssist/models/bge-large-en-v1.5/ --add-file=models/bge-large-en-v1.5/model_quantized.onnx --prefix=CampusAssist/models/ --add-file=models/model.joblib --prefix=CampusAssist/ HEAD
+```
+
+It has everything from the last commit and the two model files, but no chat log and no files that only you have.

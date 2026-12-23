@@ -7,6 +7,7 @@ import pytest
 from app import create_app
 from campusassist import config
 from campusassist.answers import Contact
+from campusassist.chatbot import URGENT
 from campusassist.log import ChatLog
 from campusassist.topics import TOPICS
 
@@ -23,10 +24,17 @@ def page(chatbot, tmp_path):
 
 
 def test_the_page_already_has_every_contact_for_urgent_help(page, contacts):
-    for contact in contacts["crisis"]:
+    for contact in contacts["emergency"] + contacts["crisis"]:
         assert contact.name in page
         if contact.phone:
             assert f'href="{contact.call_link}"' in page
+
+
+def test_each_kind_of_urgent_help_has_a_card(page):
+    # chat.js finds the card by the kind of the reply.
+    for kind in URGENT:
+        assert f'<template id="{kind}">' in page
+        assert f'"{kind}"' in SCRIPT
 
 
 def test_a_phone_number_becomes_a_link_that_calls_it():

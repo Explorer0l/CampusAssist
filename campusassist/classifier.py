@@ -20,14 +20,16 @@ def _question_features() -> FeatureUnion:
     """The words of a question, groups of 3 to 5 letters, and its meaning.
 
     The letters make spelling mistakes do less harm. Without the stop word list, common pairs like
-    "how do" and "can I" drown out the topic.
+    "how do" and "can I" drown out the topic. The meaning counts double: that way fewer questions about
+    other things got an answer in our cross-validation.
     """
     return FeatureUnion(
         [
             ("words", TfidfVectorizer(ngram_range=(1, 2), stop_words="english", sublinear_tf=True)),
             ("letters", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)),
             ("meaning", FunctionTransformer(embed)),
-        ]
+        ],
+        transformer_weights={"meaning": 2},
     )
 
 
@@ -109,10 +111,12 @@ class Classifier:
             with warnings.catch_warnings():
                 warnings.simplefilter("error", InconsistentVersionWarning)
                 classifier = cls(**joblib.load(path))
-        except Exception as error:  # a model from other library versions can fail in many ways
+            classifier.rank("Hello")  # finds problems now, and makes the first real question faster
+        except ModelError:  # the ready-made model is missing, and training would not help
+            raise
+        except Exception as error:  # a model that doesn't fit can fail in many ways
             raise ModelError(
-                f"{path.name} can't be loaded, probably because it was saved with other library versions. "
-                "Run: python train.py"
+                f"{path.name} can't be used, probably because it was made with other library versions "
+                "or another ready-made model. Run: python train.py"
             ) from error
-        classifier.rank("Hello")  # finds missing files now, and makes the first real question faster
         return classifier

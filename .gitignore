@@ -14,6 +14,9 @@ Thumbs.db
 # Saved models: rebuilt with python train.py
 models/*.joblib
 
+# The ready-made model is too big for GitHub. The README.md in its folder says where to get it
+models/bge-large-en-v1.5/model_quantized.onnx
+
 # The chat log can hold students' questions, so it stays on each laptop
 *.db
 

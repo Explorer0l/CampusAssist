@@ -178,7 +178,7 @@ function addExchange(said) {
 // beside it with the next step.
 function showReply(exchange, reply) {
   let card, side = [];
-  if (reply.kind === "crisis") [card, ...side] = copy("urgent");
+  if (["crisis", "emergency"].includes(reply.kind)) [card, ...side] = copy(reply.kind);
   else card = reply.topic ? topicCard(reply) : messageCard(reply);
   if (reply.kind === "answer") side = [otherTopics(reply)];
   if (["unwritten", "fallback", "outside", "person", "problem"].includes(reply.kind)) side = copy("staff");

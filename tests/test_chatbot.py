@@ -11,6 +11,7 @@ from campusassist.classifier import Guess
 from campusassist.log import ChatLog, hide_personal_details
 
 ALL_ROWS = "SELECT kind, topic, confidence, unanswered_question FROM replies"
+URGENT_MESSAGES = [("I want to die", "crisis"), ("My roommate is not breathing", "emergency")]
 
 
 @pytest.fixture
@@ -74,9 +75,10 @@ def test_a_question_that_points_back_can_still_change_the_topic(chatbot, classif
         "And where is the clinic?": ("clinic", 0.9),
         "Fees: And where is the clinic?": ("fees", 0.6),
     }
-    classifier.threshold = 0.45
-    assert chatbot.ask("And for sick people?", "fees").topic.id == "fees"
-    assert chatbot.ask("And where is the clinic?", "fees").topic.id == "clinic"
+    same_topic = chatbot.ask("And for sick people?", "fees")
+    assert (same_topic.topic.id, same_topic.confidence) == ("fees", 0.98)
+    new_topic = chatbot.ask("And where is the clinic?", "fees")
+    assert (new_topic.topic.id, new_topic.confidence) == ("clinic", 0.9)
 
 
 def test_a_complete_question_does_not_depend_on_the_last_reply(chatbot, classifier):
@@ -128,10 +130,12 @@ def test_a_topic_without_an_answer_gets_a_contact(chatbot, classifier):
     assert reply.contacts
 
 
-def test_crisis_messages_skip_the_model(chatbot, classifier):
-    reply = chatbot.ask("I want to die")
-    assert reply.kind == "crisis"
-    assert any(contact.phone for contact in reply.contacts)
+@pytest.mark.parametrize(("message", "kind"), URGENT_MESSAGES)
+def test_urgent_messages_skip_the_model(chatbot, classifier, message, kind):
+    reply = chatbot.ask(message, "accommodation")
+    assert reply.kind == kind
+    assert "999" in reply.title + reply.text
+    assert reply.contacts[0].phone == "999"
     assert classifier.questions == []
 
 
@@ -175,9 +179,10 @@ def test_the_page_can_say_what_the_last_reply_was_about(client, classifier):
     assert client.post("/api/chat", json={"question": "How much is it?", "last_topic": None}).status_code == 200
 
 
-def test_crisis_messages_are_never_logged(client, log):
-    response = client.post("/api/chat", json={"question": "I want to die"})
-    assert response.json["kind"] == "crisis"
+@pytest.mark.parametrize(("message", "kind"), URGENT_MESSAGES)
+def test_urgent_messages_are_never_logged(client, log, message, kind):
+    response = client.post("/api/chat", json={"question": message})
+    assert response.json["kind"] == kind
     assert log.run(ALL_ROWS) == []
 
 

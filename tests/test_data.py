@@ -13,6 +13,7 @@ ANSWER_COLUMNS = "topic,fact_1,fact_2,fact_3,fact_4,fact_5,contact,link,written_
 DETAIL_COLUMNS = "topic,fact,source,written_by,checked_by\n"
 CONTACT_COLUMNS = "used_for,name,phone,details,link\n"
 STAFF = "staff,Helpdesk,03-1234,,\n"
+EMERGENCY = "emergency,Ambulance,999,,\n"
 CRISIS = "crisis,Helpline,999,,\n"
 
 
@@ -211,11 +212,12 @@ def test_wrong_answers_are_refused(csv_file, rows, message):
 @pytest.mark.parametrize(
     ("rows", "message"),
     [
-        (STAFF, "no crisis contact with a phone number"),
-        (STAFF + "crisis,Counselling,,,https://example.edu\n", "no crisis contact with a phone number"),
-        (CRISIS, "no staff contact"),
-        (STAFF + CRISIS + "crisis,Nobody,,,\n", "needs a name and a phone number or link"),
-        (STAFF + CRISIS + "other,Someone,1,,\n", "used_for must be"),
+        (STAFF + CRISIS, "no emergency contact with a phone number"),
+        (STAFF + EMERGENCY, "no crisis contact with a phone number"),
+        (STAFF + EMERGENCY + "crisis,Counselling,,,https://example.edu\n", "no crisis contact with a phone number"),
+        (EMERGENCY + CRISIS, "no staff contact"),
+        (STAFF + EMERGENCY + CRISIS + "crisis,Nobody,,,\n", "needs a name and a phone number or link"),
+        (STAFF + EMERGENCY + CRISIS + "other,Someone,1,,\n", "used_for must be"),
     ],
 )
 def test_the_chatbot_does_not_start_without_its_contacts(csv_file, rows, message):
@@ -226,7 +228,10 @@ def test_the_chatbot_does_not_start_without_its_contacts(csv_file, rows, message
 def test_our_own_files_can_be_read():
     answers = load_answers(config.ANSWERS, config.DETAILS)
     assert [topic for topic, answer in answers.items() if len(answer.facts) < 3] == []
-    names = [contact.name for contact in load_contacts(config.CONTACTS)["crisis"]]
+    contacts = load_contacts(config.CONTACTS)
+    # The page makes the first number stand out.
+    assert contacts["emergency"][0].phone == contacts["crisis"][0].phone == "999"
+    names = [contact.name for contact in contacts["crisis"]]
     assert "XMUM Counselling Centre" in names
     assert "Befrienders KL" in names
     questions, _ = read_questions(config.PRACTICE_QUESTIONS)
